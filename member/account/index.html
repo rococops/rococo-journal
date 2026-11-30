@@ -46,7 +46,7 @@
 .sub-btn:hover { border-color: var(--accent); color: var(--accent); }
 .danger-btn { width: 100%; padding: .85rem; background: #fff; color: #c0392b; border: 1.5px solid #f0d4d0; border-radius: 12px; font-size: .85rem; font-weight: 700; font-family: inherit; cursor: pointer; }
 .danger-btn:hover { background: #fdf3f2; border-color: #c0392b; }
-.danger-note { font-size: .76rem; color: var(--gray-400); line-height: 1.7; margin-bottom: .75rem; }
+.danger-note { word-break: keep-all; font-size: .76rem; color: var(--gray-400); line-height: 1.7; margin-bottom: .75rem; }
 </style>
 </head>
 <body>
@@ -94,7 +94,7 @@
         <div class="acct-row"><span>로그인 방식</span><span id="acct-provider">-</span></div>
         <div class="acct-row"><span>닉네임</span><span id="acct-name">-</span></div>
         <div class="acct-row"><span>가입일</span><span id="acct-created">-</span></div>
-        <p class="danger-note" style="margin-top:1rem;text-align:left">저널은 카카오·네이버 회원번호와 닉네임만 보관합니다. 닉네임은 카카오·네이버에서 바꾸시면 다음 로그인 때 함께 바뀝니다.</p>
+        <p class="danger-note" style="margin-top:1rem;text-align:left">저널은 회원번호와 닉네임만 보관합니다.<br>닉네임은 카카오·네이버에서 바꾸면 다음 로그인 때 바뀝니다.</p>
       </div>
 
       <div class="rsec">
@@ -102,7 +102,7 @@
       </div>
 
       <div class="rsec">
-        <p class="danger-note">탈퇴 시 저널에 보관된 회원번호·닉네임이 즉시 삭제됩니다. 카카오·네이버 쪽 연결은 각 서비스의 '연결된 서비스 관리'에서 끊으실 수 있습니다.</p>
+        <p class="danger-note">탈퇴하면 회원번호와 닉네임이 바로 삭제됩니다.<br>카카오·네이버 쪽 연결은 각 앱에서 끊을 수 있습니다.</p>
         <button class="danger-btn" id="btn-delete">회원탈퇴</button>
       </div>
 

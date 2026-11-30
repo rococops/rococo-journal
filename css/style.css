@@ -2158,7 +2158,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-bottom: 1.5rem;
 }
 .paywall-title { font-size: 1.05rem; font-weight: 800; color: var(--black); margin-bottom: .6rem; }
-.paywall-desc { font-size: .85rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
+.paywall-desc { word-break: keep-all; font-size: .85rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
 .paywall-btn {
   display: inline-block;
   padding: .85rem 2rem;
