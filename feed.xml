@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>코재수술을 여러 번 해도 오똑해지지 않는 이유, 일자얼굴</title>
+    <link>https://journal.rococops.com/guide/revision-rhinoplasty-flat-face/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/revision-rhinoplasty-flat-face/</guid>
+    <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>코재수술</category>
+    <description>코재수술을 여러 번 받아도 원하는 입체적인 코가 나오지 않는 분들이 있습니다. 원인이 코가 아니라 코가 놓인 얼굴의 기울기, 일자얼굴에 있는 경우를 설명합니다.</description>
+  </item>
   <item>
     <title>광대축소술 후 뒷광대, 모든 사람이 줄여야 할까</title>
     <link>https://journal.rococops.com/guide/cheekbone-reduction-rear/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>광대성형</category>
     <description>퀵광대 흉터는 관자 쪽 두피 1~1.5cm 절개 하나입니다. 여성과 남성의 절개 위치 차이, 3주와 3개월째 모습, 드물게 비어 보일 때 가리는 방법을 정리했습니다.</description>
-  </item>
-  <item>
-    <title>코재수술 후 염증, 코가 붓는 것이 첫 신호입니다</title>
-    <link>https://journal.rococops.com/guide/revision-rhinoplasty-inflammation/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/revision-rhinoplasty-inflammation/</guid>
-    <pubDate>Thu, 29 Oct 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>코재수술</category>
-    <description>코성형이나 코재수술 후 염증은 아픈 것보다 붓는 것으로 먼저 나타나는 경우가 많습니다. 보형물 거부반응과 염증의 차이, 초기 증상, 바로 해야 할 대처를 정리했습니다.</description>
   </item>
 </channel>
 </rss>
