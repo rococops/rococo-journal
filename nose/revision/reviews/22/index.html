@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,58 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요!!!</p>
-        <p>6월 24일날 수술받았는데요.</p>
-        <p>원래 후기 잘 안쓰는데 너무 감사한 마음에</p>
-        <p>냉큼 올려봅니다~ ㅋㅋ</p>
-        <p>저는 코가 낮고 입은 또 돌출형이라서 코를 높히고 싶은데</p>
-        <p>주변에서는 다들 이교정을 하라고 이교정을 해도 코가 약간</p>
-        <p>높아보인다는 소릴 많이 들은터라 늘 고민을 많이 했었어요.</p>
-        <p>성형 하기도 무섭고 부작용때문에도...</p>
-        <p>그러길 몇년......</p>
-        <p>신문에 나온 돌출입코성형 기사를 보고 김상호 원장님을 알게 됐어요.</p>
-        <p>그런데 순간 아 이거다! 라는 생각이 들더라구요.</p>
-        <p>그래서 바로 가서상담을 받았는데요.</p>
-        <p>상담도 친절하게 잘 해주시고 믿음이 막 생기더라구요 ㅋ</p>
-        <p>그래서 저는 상담하는날 날짜 잡고 이틀후에 바로 수술하게 되었는데요.</p>
-        <p>상담할때 원장님께서 턱도 같이 했으면 좋겠다고 하시더라구요~</p>
-        <p>그래서 가상성형한 사진을 들고 친구들한테 물어봤더니</p>
-        <p>턱은 안한게 더 난거 같다고..</p>
-        <p>또 귀얇은 저는 수술 당일날 코만 하겠다고 했져..ㅋㅋ</p>
-        <p>그러니깐 김상호 원장님께서 차라리 코를 하지말고</p>
-        <p>턱만 해도 훨~씬 이뻐질거라고 하시면서</p>
-        <p>턱은진짜 해야된다고 하시는거예요 ㅠ 전정말 줏대없이</p>
-        <p>턱도 같이 하기로 했답니다...ㅋㅋㅋㅋㅋ</p>
-        <p>그런데 그 선택이 정말 탁월했던거 같아요 ㅋㅋ</p>
-        <p>정말 얼굴이 너무 맘에들어서 하루에도 열번은 거울을</p>
-        <p>보는것 같아요 ㅋㅋㅋㅋㅋ</p>
-        <p>코모양을 잘 몰라서 김상호 원장님께 모든걸 맡겼거든요ㅠ</p>
-        <p>&quot; 제 얼굴에 어울리면서 최대한 티안나고 자연스럽게 높혀주세요 .</p>
-        <p>원장님만 믿을게요 &quot; 하고 잠들었었답니다 ㅋㅋ</p>
-        <p>아직 미간부분에 붓기가 덜빠졌다고 조금 지나면</p>
-        <p>콧대가 약간 더 높아보일거라고 하시던데요~</p>
-        <p>전 멍이 좀 잘 드는 편이라서 열흘정도 후에 일상생활이 가능했구요.</p>
-        <p>제얼굴을 처음 보는 사람들은 제가 코성형한지 모를정도로</p>
-        <p>자연스럽고 예쁘게 잘됐어요 ㅋㅋ</p>
-        <p>지금까지 커오면서 귀엽게 생겼다 동안이다~ 라는 소리는 많이 들었지만,</p>
-        <p>예쁘다는 소리는 잘 못들어봤거든요ㅠ</p>
-        <p>그런데 지금은 좀 성숙해 보이면서 너무 예쁘다고 주변에서 난리랍니다.ㅎ</p>
-        <p>한채영과 박시연삘이 난다는? ㅋㅋㅋ</p>
-        <p>기뻐서 오바좀 해봅니다~ ㅎㅎ</p>
-        <p>주변을 둘러보면 정말 많은 성형외과들이 있잖아요~</p>
-        <p>그런데 저는 처음 상담간 이 병원에서 성형을 한 셈인데요..</p>
-        <p>정말 잘 선택한거 같아요.</p>
-        <p>많은 사람들이 여기저기서 수술 잘못받고 재수술 해야 되는 사람들이</p>
-        <p>많잖아요. ㅋ 김상호원장님께 수술받으시면 정말 후회는 안하실거예요~</p>
-        <p>정말 새롭게 태어난 기분이예요.</p>
-        <p>김상호 원장님!! 정말 감사합니다 ^^</p>
-        <p>그리고 언니들께도 너무 감사해요♡</p>
-        <p>무섭다고 찡찡대는데도 잘 받아주시고~ 친절하시고!!ㅎ</p>
-        <p>이뻐졌다고 칭찬도많이 해주시고 ㅋㅋ</p>
-        <p>이병원을 선택한건 정말 제겐 큰 행운이었던거 같아요 ^^</p>
-        <p>이제 얼굴에 자신감좀 가지고 살아볼게요!! ㅋ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="22"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">코재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=코재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

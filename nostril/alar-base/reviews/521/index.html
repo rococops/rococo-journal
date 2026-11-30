@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,16 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>원체 콧볼자체가 많이 크진 않지만 셀카만 찍으면 유난히 도드라져 보이는 콧볼탓에 스트레스 많이 받았었어요!</p>
-        <p>지방에 사는지라 아침 9시 상담 예약 맞추려고 전날 밤 12시 버스타고(하필 동서울터미널 버스가 다 끊겨서 수원가는 버스 탔어요ㅠㅠ) 4시간 걸려서 수원에서 또 서울까지 버스타고 와서는 버스에 지갑 두고 내려서 길가는 시민분께 도움받아서 겨우겨우 고생해서 왔었네요ㅠㅠ</p>
-        <p>수술중간에는 아픈거 하나 없었고요 저는 싸이 신곡들으면서 침대에 누워서 롤러코스터 타는 신기한 꿈을 꿨었어요ㅋㅋ</p>
-        <p>실밥뽑기 전날까지는 전보다 커보이는 콧볼에 콧볼을 줄이긴 줄인건가 부워서 전보다 더 커져보이는건가 하는 고민에 글까지 남겼었는데</p>
-        <p>10일이 지난 지금은 확실히 전보다 줄었다는 느낌이 드네요ㅋㅋ 셀카찍을때 콧볼 안줄여도 되는거에서 느꼈어요!</p>
-        <p>욕심내서 더 줄일수도 있었지만 오히려 너무 많이 줄인게 아닌가 하는 생각을 하셨다는 원장님말에 안심됬습니다ㅋㅋ 제 표정에서 느끼셨다지요?</p>
-        <p>아참! 콧볼 여쭤볼때 광대뼈도 여쭤볼걸 그랬나봐요~ 학기중에 아르바이트 열심히 해서 올 여름에는 변형광대도 받아볼까요? 한번 천천히 생각해봐야겠어요!</p>
-        <p>날이 아직 추운데 감기 조심하시고요~ 다음에는 광대로 한번 찾아뵐게요!</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="521"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">콧볼축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=콧볼축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

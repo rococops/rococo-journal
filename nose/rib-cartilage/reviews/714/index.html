@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,37 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 원장님!!</p>
-        <p>6월 8일 1시에 코수술,눈밑지방재배치+이식 했던 환자입니다!</p>
-        <p>먼저 원장님,실장님께 감사하단말씀드리고싶어요~아무래도 재재재수술이다보니 고민과 걱정이많아 계속 여쭤봤는데 항상 빠른 피드백 주셔서 감사합니다!</p>
-        <p>염증 구축이 왔던 코라서 진짜 오랜 고민끝에 수술을 하게되었어요</p>
-        <p>제 코는 10년전쯤 실리콘 제거하고 들린거 비중격으로 내리고 귀연골만 코끝에 남겨져있던상태였는데 총체적난국이었습니다 ㅋㅋ..</p>
-        <p>1 짧은코,들린코,찝힌코 개선이되는지</p>
-        <p>2 비대칭 콧구멍 개선가능한지</p>
-        <p>3 1인 원장님인지</p>
-        <p>4 사후관리가 되는 병원인지</p>
-        <p>5 자가늑 사용시 수면마취로 안전한 수술이 가능한지</p>
-        <p>이 조건들 위주로 보았고 로코코성형외과는 해당 조건에 다 부합되는 병원이었습니다.</p>
-        <p>제가 콧구멍에 신경을 많이 쓰던 터라 원장님께선 비공내리기,콧날개올리기만 해도 콧구멍개선은 많이 될거라고 오히려 자가늑 수술을 권하시진 않으셨어요..실장님도 마찬가지셨구요^^..</p>
-        <p>근데 전 짧고 들린코모양을 너무 개선하고싶었기때문에 수술을 원했고</p>
-        <p>자가늑으로 수술을 했습니다! 결과는 대성공이에요!</p>
-        <p>염증이 무서워 무보형물을 원했습니다. 다만 콧대에 보형물 사용을 안할경우 경계가 생길 수 있고 울퉁불퉁해질 수 있는 부분을 안내해주셔서 참 고민을 많이했던거같아요ㅠ</p>
-        <p>수술날까지 고민을 했는데</p>
-        <p>원장님께서 수술시 보고 결정하신다고 해주셨습니다 ㅎㅎ</p>
-        <p>결국 전 실리콘 사용은 안했어요</p>
-        <p>아직 3주차라 붓기가 있어서 정확한 모양은 기다려봐야겠지만</p>
-        <p>경계없이 아주 매끈하고 예쁜 라인으로 재탄생 되었어요 ㅠㅠ</p>
-        <p>그리고 정말 코 솜 2일 끼고있는거 빼고..</p>
-        <p>자가늑도 코도 귀도 안아팠습니다..ㅎ원장님의 실력이 좋으셔서 그런거겠죠 너무신기했어요..</p>
-        <p>하는김에 신경쓰였던 눈밑지방재배치도 같이했습니다</p>
-        <p>붓기와 약간의 불편함은 당연히 있었지만 다른 자가늑 후기보면 한달 두달 아프고 마취때문에 힘든 케이스 정말 많은거같던데 전혀 없었습니다.흉터도 적어요..</p>
-        <p>너무너무 감사하고 앞으로 잘 관리하고 살겠습니다 ㅎㅎ</p>
-        <p>한달차 경과때 뵐게요!!</p>
-        <p>말보단 결과이죠ㅎㅎ 로코코 최고입니다 김상호원장님 감사합니다!!</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_202206271897332885.png" alt="min님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_202206271897332885.png" alt="min님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="714"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

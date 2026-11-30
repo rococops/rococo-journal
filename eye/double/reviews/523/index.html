@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,27 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요~ 3일전 화욜 11시30분에</p>
-        <p>자연유착 수술받은 여인네랍니당 ㅋ</p>
-        <p>쌍커풀 후기가 많이 없는듯하여</p>
-        <p>저의 자연유착 3일 후기를 먼저 올려보아요~</p>
-        <p>전 7년 전 매몰로 수술을 했는데 얼마전 특히 왼쪽 눈이 거의 풀리듯 라인만 &amp;#46945; 있고 쳐져버려서 눈이 무거운 상태였어여;;</p>
-        <p>원장쌤께서 자연유착 매몰을 권유하시며 세심하게 라인을 잡아주셨지용~</p>
-        <p>라인 그리고 수술실로-----</p>
-        <p>쌍꺼풀 마무리 중일거라고 하셨어요~ 눈을 떠봐야하기 때문에요~</p>
-        <p>정말 푹 자고 일어났더니 왼쪽 눈을 떠보라고 하더라구요~ 비몽사몽에 시키는대로 깜빡깜빡;;</p>
-        <p>근데 오른 쪽 눈은 한건가요? 여쭤봤더니 이미 끝났대요-;;</p>
-        <p>마취에서 깨고 1시간정도 얼음 찜질한 뒤 귀가하는데 원장쌤을 잠시 만났어요~ 원장쌤 혼자 모든 상담과 수술을 집도하시니 정말 바쁘시더라구요~ 대단하세요!!</p>
-        <p>암튼 원장쌤이 수술 잘됐으니 걱정마세요~~ 하시는데 상담시 무뚝뚝하고 냉철하기만 해보이던 쌤의 따뜻한 미소에 순간 녹았네요 ㅋㅋㅋㅋㅋㅋ</p>
-        <p>집에 돌아오는 길엔 눈이 생각보다 많이 부었더라구요; 근데 그게 마취약 때문였나봐요~ 저녁에 보니 정말 수술한건가 싶을정도로 가라앉았어요~</p>
-        <p>신랑도 수술한지 모르겠다고; 사진이 1일, 2일, 3일째예요~</p>
-        <p>전 집이 멀어서 7일째에 경과보러 가요~~</p>
-        <p>그럼 전 2주 뒤에 눈 후기 들고 또 찾아올게용~~^^</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201602251662326847.jpeg" alt="이0영님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_201602251662326847.jpeg" alt="이0영님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_201602251662326847.jpeg" alt="이0영님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="523"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">쌍커풀 자연유착법에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=쌍커풀 자연유착법후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

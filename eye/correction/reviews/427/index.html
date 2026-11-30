@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,35 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요원장님~~ 이름을 공개안했지만</p>
-        <p>어제 엄마와 오랜기다림끝에 원장님께서 화려한눈을 가져보자!라고</p>
-        <p>해주셨던 ㅎㅎ..아시겠죠~~~?</p>
-        <p>처음 2011년도에했을땐 자연스럽고 티안나고 이런것만 생각했던터라</p>
-        <p>그때도 물론 너무너무 맘에들었었어요! ㅎㅎ</p>
-        <p>시간이 지날수록 라인이얇아지고 살짝풀려서 상담을 받으러갔더니</p>
-        <p>보시자마자 해야겠구나~~하셨어요 ㅎㅎㅎ</p>
-        <p>광대와 밑,뒷트임도 생각했던지라 여쭤봤더니 역시나</p>
-        <p>안된다고 솔직하게 말씀해주시고! 예전부터 원장님의 이런</p>
-        <p>솔직함이 너무나도 좋고 무한신뢰였답니다~~~</p>
-        <p>라인잡으실때 원장님께서 보시기에 이쁜눈으로 해주세요~하고</p>
-        <p>맘 놓고 원장님께 맡겼지요~~~~ㅎㅎ</p>
-        <p>라인을 예전보단 두껍게잡아서 아직 적응은 안되지만!</p>
-        <p>그래도 붓기빠지는날이 기다려져요~~~ㅎㅎㅎ눈이 훨씬커진느낌이고</p>
-        <p>특히나 좀 걱정했던 애교살도 너무자연스럽고 여기서 더해도?&amp;#46124;겠네?</p>
-        <p>라고 생각 들정도로 너무나도 만족했답니다!</p>
-        <p>어제 저 기다린다고 많이 바쁘셨죠~~ㅠㅠ너무나도 죄송했답니다!</p>
-        <p>개인적인 사정으로인해 어제밖에 수술을할수가 없어서...ㅎㅎ...</p>
-        <p>실장님, 간호사분들 모두모두 너무나도 한결같이 친절하시고</p>
-        <p>잘 챙겨주시고 하는모습에 너무나도 감동받았습니다! 직원분들</p>
-        <p>정말 짱이에요~~ㅎㅎㅎㅎ</p>
-        <p>집에와서 엄마랑 한 얘기가 정말 병원이 너무너무 괜찮고</p>
-        <p>원장님도 한결같이 최고시고 직원분들도 너무좋다~ 이얘기였어요^^</p>
-        <p>붓기빠지면 또 후기쓰러오겠습니다 원장님~~ㅎㅎ2주뒤에</p>
-        <p>병원에서 뵙겠습니다~~~^^</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20150224364562284.jpg" alt="감사합니다원장님님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20150224364562284.jpg" alt="감사합니다원장님님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="427"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">눈매교정술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=눈매교정술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,29 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 원장님 8월2일 어머니와 함께갔었던 부산여자예요ㅋㅋ</p>
-        <p>저 기억하실려나요 수술도중에 엄청 조잘거렸던ㅎㅎ</p>
-        <p>효과가 크지않다고 말씀하셨는데 요즘 셀카찍는맛에 살고있어서</p>
-        <p>감사한마음에 글을 써보아요 :D 수술전에 후기글이 도움이 되어서</p>
-        <p>혹시나 떨고있을분들을 위해서도ㅋㅋ</p>
-        <p>미니리프팅에 아큐광대까지 했는데 전혀 아프지가 않아서 정말 신기하네요</p>
-        <p>저 지방 많이나왔나요? 이게 왜이렇게 궁금한건지ㅋㅋㅋ</p>
-        <p>혹시 수술후에 많이먹으면 지방이 다시 차오르는지도 궁금해요</p>
-        <p>비포에프터 사진을 올리고싶은데 사진이 자꾸 안올라가서ㅠㅠ</p>
-        <p>부산에 살아서 스테이플러도 동네 정형외과가서 뺀지라 현재사진을</p>
-        <p>보여드려야 속이 시원할것같은데 언젠가 보여드릴 날이 오겠죠??</p>
-        <p>제가 타병원에서 눈수술도중에 통증을 길게 느끼며 수술을? 한적이</p>
-        <p>있어서 정말 두려웠는데 수면마취주사말고는 따끔하는 것조차</p>
-        <p>없더라구요 왜 그렇게 무서워했는지 부끄러울 정도로요 !</p>
-        <p>당일날도 아프지않아요 욱씬거리는 것조차 없고 신기방기..</p>
-        <p>심지어 2주안되서 고기먹으러 갔는데 무리감은 썩 없더라구요</p>
-        <p>아직까지는 눕거나 일어날때 조금 쏠리는 느낌은 들지만요</p>
-        <p>아프지않게 수술해주시고 친절한 간호사 분들께도 정말 감사드려요</p>
-        <p>스테이플러 뽑는것도 정말 따끔조차 안하네요^^</p>
-        <p>친구가 볼밑쪽은 통통한데 광대가 들어갔다고ㅋㅋ</p>
-        <p>어서 3개월이 흘렀으면 좋겠어요 로코코최고 ♥</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="398"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

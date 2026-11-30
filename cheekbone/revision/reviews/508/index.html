@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,38 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>저는 광대수술 생각을 하고 상담을 받으러왔었으나</p>
-        <p>원장님께서 효과가 너무 미비하다고 하셔서</p>
-        <p>(솔직..감동) 심부볼+애교+팔자+앞볼 지방이식</p>
-        <p>수술과 함께 5년전 절개 수술 후 라인을 찾아보기 힘들었던 쌍커풀 수술까지 하기로 마음먹었어요</p>
-        <p>아! 저는 앞트임 뒤트임 없이 비절개눈매교정으로 재수술했답니다.</p>
-        <p>사실 눈은 고민이 많았으나(매력있는 눈이라&amp;#44280;ㅋㅋ)</p>
-        <p>남들과 다르게 눈매가 날카로운지라 저는 조금 유해보이고 싶어서 재수술을 결정했어요^_^</p>
-        <p>1월 13일 오전 아홉시가 조금 넘은 시간에 내원해서</p>
-        <p>원장님 뵙고 눈+지방 디자인 하시고는 저는 바로 수술들어갔어요. 수술방에서 마취준비 때 간호사언니랑 나름 에피소드도 생겼답니다 하하-</p>
-        <p>우주여행하듯 머리가 팽팽 돌더니 눈떠보니 회복실이였어요.</p>
-        <p>저는 마냥 누워있는게 더 힘들어서 바로 일어나서</p>
-        <p>사후 관리 설명듣고 다음 내원일 예약하고 집에 왔답니다. 수술 직후엔 눈을 뜨기가 너무 힘들고</p>
-        <p>엄청 붓는구나 했는데 3시간 정도가 지나니 눈떠질 정도로 붓기가 빠지고 이후엔 더 편해졌어요</p>
-        <p>멍은 스멀스멀 찐해지긴 했지만!</p>
-        <p>지방은 어련히 빠질건 빠지고 생착이 될 아이들은</p>
-        <p>내 얼굴에 남겠구나 하면서 편하게 예뻐지길 기다리고 있답니다.</p>
-        <p>수술을 위해 병원결정을 할 때 사실 후기가 정말 많은 영향을 주더라구요.</p>
-        <p>아무리 긴 후기도 다 읽어보고 또 읽어보고 한다는..</p>
-        <p>저도 다른 곳에서 이런 저런 시술들을 받아봤지만</p>
-        <p>실망한 적이 한두번이 아니여서 이렇게 굳이</p>
-        <p>후기를 남김적은 없었어요.</p>
-        <p>조금 더 경과를 지켜봐야하겠지만</p>
-        <p>원장님의 신뢰가는 솔직한 상담과 수술실력은</p>
-        <p>엄지 척!하게 하고 귀차니즘 심한 제가 이렇게</p>
-        <p>후기까지 남길 정도로 최고이신 것 같아요.</p>
-        <p>수술 고민하시는 분들 위해 기회가 된다면</p>
-        <p>이후 경과도 올리도록 할게요&gt;.&lt;</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20160114263569328.jpg" alt="로코코님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20160114263569328.jpg" alt="로코코님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_20160114263569328.jpg" alt="로코코님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="508"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">광대 재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=광대 재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

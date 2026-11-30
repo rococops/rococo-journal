@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,21 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>어제 부산에서 올라온 ***기억 하실려는지요</p>
-        <p>큰 수술이 중간에 잡혀잇어서 늦게 할 줄 알고 시간 때문에 이런 저런 걱정 많이 하고 잇엇는데 다행히도 병원 들어가고 상담 끝나고 결정이 끝나고 바로 할 수 있어서 다행 이었습니다^^</p>
-        <p>마음 잡고 올라왓는데 못하고 내려가면 어떡하지 햇지만 다행이도 햇네요 호호호호 몇 번이나 로코코 사이트 들어와서 많은 정보들을 계속 보앗지요 원장님도 실제로 보니 신기 햇어요ㅋㅋㅋㅋㅋㅋ</p>
-        <p>상담도 마음 편하게 잘해주시고 아무래도 수술이다 보니 걱정이 많이 되엇지만 막상 들어가서 상담 받고 간호사 언니들께서 챙겨주시고 먼가 엄청 편햇어요 하나도 안 무서&amp;#50911;어요 재밋엇어요 그냥 ㅋㅋㅋㅋ역시나 올라 가서 상담 받을 때 별로 많은 효과를 못보신다고 하셔서 에잇 햇지만 그래도 매끄러워진다는 생각으로 바로 결정 내렷지요 변형 광대로다가~~~ 충격먹은게 내 두상을 깍을 수는 없다는..ㅋㅋㅋㅋㅋㅋㅋ나 이말 너무 웃겻어요 볼 살이 없어서 그렇게 보인다는 볼에 지방 이식을 추천 하셧는데 이건 나중에 빠진다는 생각이 드니 하기 싫엇어요 그냥 어차피 할 꺼 매끄러워진다는 느낌도 괜찮으니!!! 선택 잘한거 같아용</p>
-        <p>어제 하고 배가 고파서 돈까스 먹엇습니다- - 먹으면서 양념에도 질긴 고기 같은것도 잇고 해서 이거 먹고 어긋 나는 건 아니겟지라는 생각 많이 햇는데 괜찮은 거겟죠? 집에와서는 족발도 먹엇어요..ㅠㅠ부드러&amp;#50911;는데 괜찮겟죠 ㅠㅠ 제가 식탐이 많아서 큰일이에요 도대체가 딱딱한건 알겟지만 질긴 정도가 얼마나 질긴건지-0-</p>
-        <p>오늘 2일째 일어낫는데 붓기가 너무 없어요 허얼ㅋㅋㅋㅋㅋㅋㅋㅋ</p>
-        <p>수술 안한거 같애요 아픈거도 없고 ㅠㅠ너무 생각 보다 아무렇지않으니 기분이 쫌 묘하네요 ㅋㅋㅋㅋㅋㅋㅋㅋㅋ저 한거 맞죠?ㅋㅋ</p>
-        <p>붓기가 너무 없어요 덜덜덜 많이 돌아 다녀서 이런건지;;</p>
-        <p>많이 걸어 다녀도 붓기 빠지는데 도움이 되는건가 흐음</p>
-        <p>저도 이런 거 적는 아이는 아닌데 묘한 매력이 잇네요 로코코</p>
-        <p>적게 만들어 버린다는..ㅋㅋㅋㅋ엄청 고민하다가 적엇어요 푸하하</p>
-        <p>아무튼 감사 햇습니당 지방이라서 올라 가야 될 때 못올라가네요ㅠ</p>
-        <p>그래도 시간을 어떻게든 내서 한번 들릴께용!!</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="300"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

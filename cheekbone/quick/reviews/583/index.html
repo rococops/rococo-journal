@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,24 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요~</p>
-        <p>문득 일년전 이맘때쯤 이 게시판에서 다른 분들의 수술후기를 꼼꼼히 읽어보며 수술을 결정했던 기억이 나서 저도 후기를 적어보고자 합니다.</p>
-        <p>그당시 후기를 올리신 분들마다</p>
-        <p>원래는 어디에도 성형후기를 올린적이 없는데 처음으로 올린다라는 말씀을 하셨어서 신기했는데.. 저도 마찬가지입니다^^;;</p>
-        <p>보통 성형외과 게시판에 의사선생님께서 직접 답변을 달아주시는 경우가 드문데 김상호원장님은 환자들 글 하나하나를 읽고 답변을 달아주시는 것 같더라고요. 그래서 더 후기를 쓰고 싶은 마음이 드는거 같아요.ㅎㅎ</p>
-        <p>제가 로코코에서 수술을 하게 된 계기는</p>
-        <p>원장님 그림중 태극광대 그림을 봤던 게 시작이었습니다. 처음엔 그림은 매우 진지한데 태극광대라고 하시니 웃겨서 더 자세히 원장님의 글을 읽어보게 됐고, 원장님께서 미술적 감각이 뛰어나신 걸 알게 되었죠. 성형수술이야말로 의사의 미적 감각에 크게 좌우되는 분야니까 믿고 맡길 수 있겠다는 생각에 수술을 결정하게 됐습니다.</p>
-        <p>저는 변형 말고 15분만 했는데요.</p>
-        <p>변형광대를 안한 이유는.. 수술이 너무 무서워서 그냥 최소한으로^^; 하고 싶었어요. 그래서 패키지였던 광대지방흡입도 안했습니다. 그리고 15분만 해야 볼처짐도 더~더 안 올 것 같았구요.</p>
-        <p>그래서 45도광대는 여전히 있습니다. 근데 제 얼굴이 원래 긴편이라 이정도가 딱 낫다 하며 만족하고 살고 있어요 ㅎㅎ</p>
-        <p>저는 성형하기 전에</p>
-        <p>오래된 친구도 성형여부를 모를 만큼 자연스러운 걸 일순위로 뒀던 터라</p>
-        <p>지금은 매~우~ 만족합니다. 저만 알아챌 정도의 변화에요. 원장님께서는 제 광대는 너무 작아서 해도 큰 변화가 없을 거라고 하셨지만 미묘하게 조금 예뻐집니다.(저만의생각일수도)</p>
-        <p>하지만 대부분의 수술을 생각하시는 분의 경우 미적인 변화를 원하실 테니 변형15 분 광대를 추천합니다.</p>
-        <p>아직 광대 11개월 차라 볼처짐을 판단하는 건 이르지만 아마 없을거 같습니다.</p>
-        <p>후기 쓰는것도 어렵네요~ㅠㅠ 몇 문단 안 썼는데 한시간이 훌쩍.. 중간에 힘들고 귀찮아서 지워버릴까 몇번 고민하다가 인내심을 가지고 완성했어용.ㅎㅎ 수술 망설이는 분 있으시다면 믿고 하셔도 될 것 같습니다.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="583"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

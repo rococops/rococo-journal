@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,62 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>저는 5월에 광대수술을 했고요,</p>
-        <p>6월 중순에 눈 수술을 하였어요~</p>
-        <p>우선 광대는 만족해요*^^*</p>
-        <p>아주 2달뿐이 되지 않아서 잔붓기가 좀 남아있어요</p>
-        <p>큰 붓기는 다른 분들보다 빨리 빠지는 듯한데</p>
-        <p>잔붓기가 정말 천천히 빠지더라고요 ㅜ.ㅜ</p>
-        <p>지금도 붓기가 있어서 붓기주사를 2번이나 맞았어요</p>
-        <p>마취약도 안 바르고 주사맞는 동안 잘 참으니까</p>
-        <p>정말 잘 참는다고.. ㅎㅎ</p>
-        <p>저는 사실 병원을 여기저기 알아보지도 않았어요</p>
-        <p>제가 쉬는 날 없이 거의 일하거든요</p>
-        <p>그래서 정말 간단하고, 금방 끝나는 수술을 원했었는데</p>
-        <p>여기 로코코~가 딱이더라고요~</p>
-        <p>그래서 상담하자마자 수술날짜 바로 잡았습니다.</p>
-        <p>아~상담하던날</p>
-        <p>원장님께서 그러시더라고요~</p>
-        <p>'똑같은 수술을 하지만 더 크게 효과를 볼 거라고~~ㅎㅎ'</p>
-        <p>수술은 정말 금방 끝났고요</p>
-        <p>마취에서 깨어나는데 몽롱한 느낌이 아주 좋더라고요~</p>
-        <p>저는 수술 후 멍도 별로 없었고요</p>
-        <p>앞에서 말씀드렸듯이 정말 큰 붓기는 금방금방 빠졌어요</p>
-        <p>저는 수술당일에랑 3일까지는 많이 부었는데요</p>
-        <p>그래도 일하러 갔어요</p>
-        <p>그냥 사람들에게는 '좀~아파서 그래' 이러고 말았는데요</p>
-        <p>처음에는 '아~이거 정말 수술 잘 된거 맞아? 왜 이렇게 얼굴에</p>
-        <p>효과가 없는 거 같지? 아~나 나중에 수술 다시해야하나?'</p>
-        <p>이런 생각이 들었어요~</p>
-        <p>그런데 한 달 정도 지나니까 확실히 다른 모습이 보이더라고요</p>
-        <p>수술하신 분들~ 한 달 정도는 붓기가 덜 빠질수있으니</p>
-        <p>끈기를 가져보시고요 *^^*</p>
-        <p>저는 아직 옆광대쪽에 말캉말캉한 붓기가 남아있답니다.</p>
-        <p>그런데 제가 중간점검 갔을 때</p>
-        <p>원장님께서 '아직~덜 빠졌네요~그래도 끝까지 제가 봐드릴 테니까</p>
-        <p>우리 좀 더 지켜봅시다~'하는데</p>
-        <p>역시 믿음이 가더라고요</p>
-        <p>제가 처음 상담 후 병원을 선택한 이유중 하나도</p>
-        <p>원장님의 솔직한 성격</p>
-        <p>되는 건 된다, 안되는 건 안된다</p>
-        <p>정확히 얘기해주시고, 끝까지 책임져주신다는~ㅎㅎ</p>
-        <p>솔직히 수술이 잘못되어서 나 몰라라 하는 병원이 많다고 들었는데</p>
-        <p>원장님은 믿을 수 있어요</p>
-        <p>강추!!!!</p>
-        <p>쌍꺼풀은 제가 지금 붓기가 늦게 빠지는 걸 수도 있고 해서</p>
-        <p>경과를 보고 있어요</p>
-        <p>원장님께 이번에도 조금 더 시간을 두고 살펴보고 안되면</p>
-        <p>원장님께서 다른 방법으로도 해결해주신다고 하셔서</p>
-        <p>우선 시간이 가기를 기다리고 있어요</p>
-        <p>많이 망설이시는 분들은..</p>
-        <p>한 번 원장님과 직접 상담해보세요</p>
-        <p>믿을 수 있답니다. ㅎㅎㅎ</p>
-        <p>저 다시 한 번 점검 받으러 갈게요~</p>
-        <p>이번에는 붓기주사~빡~많이 놔주세욤~~ㅎㅎ</p>
-        <p>그리고 눈도 다시 한 번 검사해주세요~~~</p>
-        <p>그 때 뵈어욤</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="98"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

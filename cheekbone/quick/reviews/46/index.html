@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,39 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>원장님, 안녕하세요~ 지금 12월이라 수능 끝나고 한참 바쁜 시즌이시죠?</p>
-        <p>저번주에,시술후 3주 경과 확인차 찾아뵙고 이렇게 인터넷상으로 인사 드립니다.</p>
-        <p>요즘 연말 송년 모임이 많은데여..이래저래 저의 수술 소식을 접한 친구들과 가족들이 수술한지 얼마 안됐는데 모임에 나올 수 있냐며 걱정을 많이 하더라구요.</p>
-        <p>하지만 모임에서 저의 모습을 본 친구들은 너무 깜짝 놀라더라구요...수술한지 불과 몇주 안지났는데</p>
-        <p>너무 자연스럽다며..수술은 하고 싶지만 막연한 불안감과 수술한 후 한참동안 정상적인 사회 생활을 하는데 영향을 받을까 라는 걱정에..</p>
-        <p>선뜻 용기들을 못내고 있었는데..저를 보더니..이렇게 수술이 간단하고 회복이 빠르냐며 용기를 갖더라구요..</p>
-        <p>저보고 성형 전도사가 되었다며..원장님이 몇명 데리고 오면 수수료 주시기로 했냐며 농담을 하더라구여..ㅋㅋ</p>
-        <p>근데 해보신 분들은 알거여요..다군다나 저처럼 수술 결과에 만족하신 분들은 더더욱 느끼실텐데...</p>
-        <p>같이 이뻐지면 좋쟎아요~~ 간혹 어떤 분들은 이뻐졌다고 하면 성형 사실을 숨기고,,혼자만 이뻐지실려고 하는 분들도 물론 계실텐데..</p>
-        <p>저는 성격상 좋은 물건이건 좋은 가게건 제가 만족을 느낀거는 꼭 말을 해야 직성이 풀리는지라,,</p>
-        <p>전 당당히 소문내고 다닌답니다..ㅋㅋ</p>
-        <p>무작정 10월말에 원장님을 찾아가..저의 얼굴에 문제점이 무엇인지를 물어보았죠...</p>
-        <p>막연한 질문에 대해 (사실 15년전에 한 쌍꺼풀 재수술과 남들이 말하는 복코..이 두부분을 손보고 싶었거든여) 원장님께서는 전혀 의외의 제안을 하셨습니다.</p>
-        <p>쌍꺼풀은 아직 재수술 할때가 안되었고..코도 그 정도면 손안대고 훌륭하다고,,,</p>
-        <p>대신,,턱이 뒤로 들어가 있고,,이마가 꺼져있어서 활기가 없어보이고,</p>
-        <p>광대가 나와 인상이 강해보인다는 처방을 해주시더라구여..</p>
-        <p>사람이 이뻐 보이는거는,,눈코입 하나하나가 아니라 전체적인 균형과 윤곽이 중요 한거라며...</p>
-        <p>제가 평소에 느끼지 못한 얼굴 윤곽에 대한 문제를 집어 주셨죠.</p>
-        <p>전 반신반의 했지만 원장님의 설득력있는 설명과 자신에 찬 제안에 대해 받아들이고 바로 그 다음주로 수술 예약을 했습니다.</p>
-        <p>회사 사정상 금,월,화,수 이렇게 4일뿐이 휴가를 못내서 지방이식+턱실리삽입+옆광대 이렇게 세곳을 하게 되면 한달 휴가 내야 되는거 아닌가 급 불안해지드라구요..</p>
-        <p>주말 되니까,,얼굴도 더 부어오르고,,멍도 들고,,겁이 나기 시작했어요..근데,,정말 원장님이 말씀하신대로 화요일부터 신기하리 만큼 붓기도 빠지고..멍도 빠지면서..수요일이 되니 출근 할수 있을 정도로 회복이 되드라구요~</p>
-        <p>원장님께서 언제 출근하냐며 신경써서 직접 주사도 놔주시고, 관리도 더 받게 해주시고,,너무 감사했었습니다.</p>
-        <p>제친구는 작년에 지방이식 후 2주동안을 거의 외부 활동을 할수 없을 정도로 딴사람 얼굴이었다고 하는데,,</p>
-        <p>김상호 원장님 의술이 정말 좋으신건지..전 5일만에 제 얼굴 찾았습니다.</p>
-        <p>대신 적당히 뽈록한 이마와 얼굴전체적으로 볼륨이 들어간 10년전의...아니 ..10년전 저보다 이쁜 모습으로요..ㅋㅋㅋ</p>
-        <p>17일날 리터치 하는 날인데요,,1차땐 베이스 얼굴 깔아주는 느낌이고 2차때는 더 이쁘게 윤곽 살려주신다고 하셔서 더 기대가 되요~</p>
-        <p>너무 바쁜 시즌이라,,수술도 많구 힘드실텐데..</p>
-        <p>원장님 손길을 거쳐서 이뻐진 환자들을 보면 넘 뿌듯하실거 같아여~</p>
-        <p>그래도 건강 챙기시면서 진료보시기 바랍니다~</p>
-        <p>※저번에 말씀드린 동생이 이번 저 리터치 할때 같이 가려고 했는데..포항에 근무 하는 장교인지라..아직 군비상상태라 못나온다고 하네요~</p>
-        <p>서울 올라오면 동생 혼자가더라도 상담 잘 부탁드립니다~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="46"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

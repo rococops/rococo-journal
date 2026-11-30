@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,31 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>20대 후반이되면서 나이가 든것도 있고</p>
-        <p>유전적으로 외가쪽이 다 눈밑 지방이 심하게 있어요..</p>
-        <p>그래서 고민하다가 스트레스 받는 시간이 아까워서 바로 수술결정하게 되었습니다.</p>
-        <p>5년전에 옆광대도 여기서 했었는데 굉장히 만족했었거든요..</p>
-        <p>그래서 별 고민없이 수술날짜 잡았습니다.</p>
-        <p>저는 눈밑지방재배치 수술이 굉장히 간단한 수술인줄알고(?) 했는데</p>
-        <p>여기저기 찾아보다보니 굉장히 복잡한 수술이더군요..</p>
-        <p>그래도 로코코답게 흉터 없이 잘 해주셨습니다.</p>
-        <p>제가 회복기간을 너무 짧게 일주일로 잡아서 명과 붓기때문에 맘고생을 좀 했는데요</p>
-        <p>2주정도로 잡으시면 정말 충분하게 화장으로 가려집니다.. 일주일은 조금 짧았어요 저에게는요 ㅎㅎ</p>
-        <p>붓기가 적으신분들은 일주일만으로도 괜찮을것같아요.</p>
-        <p>하고나서는 만족도가 정말정말 높습니다.. 이게 주변사람들은 잘 눈치채지 못하는 수술이긴한데</p>
-        <p>저 혼자서는 정말정말 너무너무 좋았어요. 거울보면서 계속 만족하고 있어요</p>
-        <p>다들 뭔지는 모르는데 인상이 어려졌다 밝아졌다 하시구요.</p>
-        <p>눈밑에 보이자마자 바로 수술한건데도 이렇게 만족도가 높은데</p>
-        <p>이걸로 오래 고민하신분들은 더 만족하겠다 싶어요.</p>
-        <p>아 그리고 저는 지방도 추가로 같이 받았습니다.</p>
-        <p>지방 넣으면 얼굴어색해질까봐 걱정많이했는데 그냥 자연스럽고 너무 좋은것같아요</p>
-        <p>원장님 너무 감사하구요</p>
-        <p>얼굴에 엄청난 변화를 원하지는 않지만 그래도 이렇게 저렇게 앞으로도 수술받을일이 생기지 않을까 생각하는데</p>
-        <p>그때마다 로코코만 찾게되는것같아요.. 늘 안정적으로 이쁘게 해주셔서 너무 감사합니다.</p>
-        <p>마음의 큰 근심이 덜어지곤 해요.</p>
-        <p>5년전에도 올해도 감사합니다 :)</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="672"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">눈밑지방 재배치에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=눈밑지방 재배치후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

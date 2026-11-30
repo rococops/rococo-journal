@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,31 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>김상호 원장님!</p>
-        <p>메부리코와 무턱이였던~겁많은 아가씨입니다^^</p>
-        <p>제가 진짜 겁이 많은데</p>
-        <p>수술당일날 혈압이 정상으로 나와서 놀랬어요!</p>
-        <p>근데 전 엄청 긴장했는데;</p>
-        <p>제가 마취가 깰까봐 걱정이였는데 깨지도 않고 푹~자고왔습니다~ㅎㅎ</p>
-        <p>그리고 신기한게 정말 하나두 안아팠습니다!</p>
-        <p>마취깨고나서두 아프지않았구요~</p>
-        <p>가족들도 안아프다고하니 신기하다구하구~</p>
-        <p>턱은 당일날부터 효과가 난것같아요~</p>
-        <p>물론 붓기와 테이핑때문에 입도 다물지못하고 음식도 제대로 못먹어서</p>
-        <p>살이 쪽빠졌네요~~~!</p>
-        <p>어쩌다보니 다이어트가 되었네요~</p>
-        <p>숨도 입으로 숨셔서 입안은 가뭄이였지만^^;</p>
-        <p>코라인이 진짜 예전에 강한느낌이 났는데</p>
-        <p>지금은 여자코로 바뀌었구요!!</p>
-        <p>비포사진하구 에프터사진하구 비교했는데 와~언빌리버블!!</p>
-        <p>아,아직 코끝에 붓기가있지만 곧 빠지겠죠?^^</p>
-        <p>진짜 원장님께 감사드려요!!ㅠㅠ</p>
-        <p>원장님 정말 제가 물어보는 질문에 하나하나 친절하게 대답해주시고ㅠ</p>
-        <p>인사두 항상 해주시구!!원장님 부드러운 남자~~ㅎㅎ</p>
-        <p>친구들도 다들 잘됐다구 그러니 기분이 더욱 좋네요</p>
-        <p>한달되는날 찾아뵐께요~^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="34"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">무턱성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=무턱성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

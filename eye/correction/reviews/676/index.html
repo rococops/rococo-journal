@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,22 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 원장님^^</p>
-        <p>코로나 바이러스로 온 나라가 뒤숭숭한데 건강히 지내시나요? 원장님께 2018년 10월에 비절개 눈매교정및 지방이식 수술받고, 이듬해 2월에 눈밑지방 재배치와 지방이식을 했었는데 기억하시려나요^^?</p>
-        <p>후기가 많이 늦었네요ㅎㅎ</p>
-        <p>아이들 낳고 키우다 어느 순간부터 눈이 덜 떠진것 같은 느낌이 들어 고민하던중 제 친척 언니 소개로 생각나서 상담받으러 갔던게 시작이었네요ㅎㅎㅎ(실력이 좋으시다고...)</p>
-        <p>홈피를 둘러보다 비절개로 눈매교정 할수 있단거가 제겐 큰 메리트였는데, 하고나니 눈도 똑 떠져보이고 너무 만족했더랬죠ㅎㅎ붓기랑 멍이 잘드는 편이라 한 2주정도 사람들 안만나고 최대한 집에 있었지만 후엔 자유롭게 다녔었네요ㅎㅎ</p>
-        <p>수술후 체크받으러 갔을때 원장님께서 나중에 눈밑지방재배치 하면 좋겠다고 하셔서 (역쉬 원장님ㅎㅎ눈꺼풀을 교정하니까 눈밑이 거슬리긴했었거든요ㅎㅎ) 고민하다 4개월정도 후에 다시 방문하고 눈밑지방재배치/지방이식 받았어요.</p>
-        <p>근데 솔직히 비절개 눈매교정은 하고 나서 바로 너무너무 만족했는데...눈밑지방재배치는 수술 직후에는 볼록한 주머니가 없어지니 좋았는데 붓기가 점점 빠지니, 푹 꺼져보이고, 다크닝이 도드라져 보여서 너무 속상하고 괜히 했다...욕심부리지말껄...너무 후회했었어요ㅠㅠ 그래서 원장님께 follow up 방문때도 말씀드리고...근데 비포, 에프터 사진 보여주시니 또 안한거보단 나아보이고...</p>
-        <p>제가 좀 까만 피부라 눈밑지방으로 안보이던 애교살이 수술후 도드라지면서 그늘처럼 그밑이 보일수 있다고 하셨는데 6개월 뒤에도 맘에 안들거나 하면 연락달라고 하시더라구요~ 수술실패한건가 싶어 너무 걱정되서 원장님께 톡도 드리고, 바로 걱정말라고 답주시긴 하셨지만ㅎㅎ</p>
-        <p>그렇게 시간이 흘러 바쁘게 살다보니 어느새 두 수술을 한지 1년이 훌쩍 넘었네요^^</p>
-        <p>지금은 두가지 수술했던거 다 만족하고 잇어요^^ 눈밑지방재배치는 시간이 지남에 다크닝한거 많이 완화되어서 지금은 수술 직후보다 꽤 밝아졌어요ㅎㅎ역시 사람은 침착하게 기다려야하나봐요^^</p>
-        <p>원장님께서 제 걱정에 대응해주실때 다그치지않으시고, 토닥토닥 달라가며 마음 잡아주셔서 감사했습니다!!! 물론 수술 잘해주시리라는 강한 믿음이 있었기에 소심한 걱정도 서서히 물러갔지만요ㅎㅎ</p>
-        <p>암튼 쓰다보니 너무 길어졌는데...수술 잘해주셔서 너무 감사드리구요, 나중에 얼굴쪽으로 상담받을 일이 있으면 또 방문할께요^_^ 아 그리고 원장님 블로그에 남겨주신 영화들 넘 좋은것들 많더라구요~</p>
-        <p>특정장르 구분없이 여러 영화가 있던데 원장님 추천덕에 고민없이 픽하게 됩니다~그것도 감사해요ㅎㅎ</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20200516578901552.jpeg" alt="ㅇㅇㅈ님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="676"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">눈매교정술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=눈매교정술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

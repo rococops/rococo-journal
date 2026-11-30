@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,92 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>1월21일 4시 수술대에 누운 J양입니다.</p>
-        <p>광대 고민이라는것이..하루아침에 생기는것이 아니 듯</p>
-        <p>저 역시 중학교때부터 고민에 고민을...</p>
-        <p>20대 후반..지금 아니면 정말 기회가 없겠지 싶었네요...^^</p>
-        <p>상담없이 수술예약잡고.</p>
-        <p>드라마틱한 효과는 없을거라는 쌤의 말씀은 귓등으로도 안 듣고,</p>
-        <p>수술날뵈요~하고 나왔습니다.</p>
-        <p>개인적으로 제 체질을 말씀드리면..</p>
-        <p>스치기만해도 멍이 잘들어요...잘붓는 스타일은 아니지만..</p>
-        <p>서론이 길었네욤..이제 수술후기 본론 들어갑니다!!ㅎㅎ</p>
-        <p>수술대에 눕고 너무 신속하게 3명의 간호사분들이..</p>
-        <p>머리묶고 링겔 놓고 손 침대에 고정하고..등등...</p>
-        <p>숨쉴틈없이 이뤄져서 심장뛰는거도 못느끼고</p>
-        <p>시계를보니 4시 10분...</p>
-        <p>의사 쌤 들어오시고..</p>
-        <p>&quot; 마취 합니다~</p>
-        <p>1부터 숫자 말하세요~&quot;</p>
-        <p>1.2.3.....21.22..어어어 나왜이래...23.24....</p>
-        <p>ZZzzzz</p>
-        <p>묵직하게 잠이깨어 회복실에서 무작정나왔습니다.</p>
-        <p>마취도덜깨고 몸도 천근만근 정신도없고...</p>
-        <p>현기증에 옷도못갈아입고 탈의실에 앉아있다가 나왔어요..</p>
-        <p>회복실이 이상하게 무서워서 후다닥 나와서....얼굴을보니</p>
-        <p>남들은 다음날 피자도 먹고...붓지도 않았다던데...</p>
-        <p>전...얼굴이 2배는 된느낌...</p>
-        <p>기다리던 친구 2명과...(지금까지도 수술사실으 2명만 알고있습니다)</p>
-        <p>근처 호텔에서 1박....집에갈수가없었네요..</p>
-        <p>다음날 스폰지 밖으로 엄지손만한 피멍과...턱쪽 퍼런멍이..ㅠ.ㅠ</p>
-        <p>3-4일이면 빠지겠지~~룰루랄라</p>
-        <p>왠걸요 당장 2일후면 출근인데....</p>
-        <p>더 빵빵하게 부웠어요.ㅠ.ㅠ</p>
-        <p>밥은 베스킨라빈스 숟가락으로 조금...</p>
-        <p>하루 더 붙이라는 의사쌤 말씀을 달나라로 보내고..</p>
-        <p>얼굴 멍이 걱정되서 스펀지 6일만에 띄었는데</p>
-        <p>왠걸요...스펀지 부분은 멍이 하나도 없었어요..ㅠ.ㅠ</p>
-        <p>스펀지 외곽만 멍이..ㅠ.ㅠ흑흑...</p>
-        <p>폴라티에 최대한 가리고 어둡게화장하고 회사갔는데..</p>
-        <p>ㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎ</p>
-        <p>다들 출근해서는 몰랐습니다..</p>
-        <p>설연휴가 지나고 온터라...다들 업무에바빠서..</p>
-        <p>11시경 차마시자고 팀사람들이 오는데...</p>
-        <p>허걱 다들 뭐야 왜이래!!!얼굴오ㅐ이래....</p>
-        <p>아 좌절........</p>
-        <p>집에 가고싶고 짜증나고 슬프고 돈아깝고 괜히 수술해고..</p>
-        <p>등등 오만 생각을하며...</p>
-        <p>사랑니에 염증이 있어서 부웠다는 말도안되는 핑계를 만들고..</p>
-        <p>하루하루 보냈어요..</p>
-        <p>저는 붓기가 아주 늦게 빠졌어요..</p>
-        <p>2주차 딱지나니까 거짓말처럼 밖에 안가려도 될만큼 빠지더라구요..</p>
-        <p>지방이식한사람정도??</p>
-        <p>그래도 남들은 이상하다하더라구요..</p>
-        <p>지방에서 회사를 다니는 지라...</p>
-        <p>집에는 바쁘다고하고 4주나 안갔습니다...</p>
-        <p>4주만에 갔는데 엄마가 얼굴에 무슨짓을했냐하십니다..</p>
-        <p>난..붓기가 많이 빠진거같은데...</p>
-        <p>이제 7주차가 됩니다.</p>
-        <p>사람들은 10명중 1-2명 살쪘냐고 물어보고 8명은 모릅니다.</p>
-        <p>아직도 웃으면 볼 전체가 동시에 움직입니다..</p>
-        <p>붓기때문에...</p>
-        <p>곧 빠지리라 믿음은 갑니다..</p>
-        <p>제눈에는 보이니까요..</p>
-        <p>제사진 보시고 힘내시고요!!!</p>
-        <p>혹시 수술 고민중이신분들..</p>
-        <p>하세요.</p>
-        <p>근데 제발 2주정도 시간을 내고 하세요...</p>
-        <p>2주시간내면 사람들 진짜 몰라요...</p>
-        <p>시간없이 하시면 본인도 스트레스로 힘들고</p>
-        <p>병원에 전화를 불이나도록 하게됩니다..</p>
-        <p>그러지마세요...</p>
-        <p>제발 시간적 여유가 있을때하세욤..</p>
-        <p>그리고 산책 많이하세요..</p>
-        <p>산책하고와서 샤워했더니 붓기빠진게 보입니다...정말..</p>
-        <p>어쩌다보니 얘기가 너무 길었습니다...</p>
-        <p>결과에 100%만족은아니지만...90% 만족합니다..</p>
-        <p>전 광대하면 연예인처럼 이뻐지는 줄 알았습니다..ㅋㅋㅋㅋㅋㅋ</p>
-        <p>그냥 제 얼굴에서 선해보이고,어려보입니다.</p>
-        <p>어떤 머리스타일도 왠만하면 어울립니다.</p>
-        <p>앞머리에 실핀 추하게 꼽고 귀뒤로 머리 넘겨도</p>
-        <p>괜찮습니다...</p>
-        <p>이정도의 장점이라면 전 후회없이 수술을 해도 되리라 믿습니다.</p>
-        <p>여러분 마음과 시간의 여유를 갖고 수술대에 누우시길 바랍니다~</p>
-        <p>사진으로 효과가 보일런지 모르겠으나...</p>
-        <p>구경하세요^^ 왼쪽이 수술전 입니다.</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201203051564035085.jpg" alt="제0양님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="160"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

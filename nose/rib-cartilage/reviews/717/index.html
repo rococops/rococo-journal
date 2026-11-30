@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,35 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>2개월이 넘어 붓기가 충분히 빠진거같아 늦은 후기 남깁니다</p>
-        <p>혹시 이 글 보시는 분이 계시다면 도움이 됐으면 좋겠습니다</p>
-        <p>꽤 오래전부터 수술을 고려했었는데 마음에 드는 병원을 찾지 못해서 수술하지 못하고 있었습니다</p>
-        <p>제가 병원을 고려할 때 중시했던 부분은</p>
-        <p>모양, 코수술 전문병원 여부, 원장님의 사후관리였습니다</p>
-        <p>1. 모양</p>
-        <p>먼저 제 이전 코는 코가 아주 낮지는 않았지만 코끝이 낮고 콧날개가 퍼져서 정면으로 봤을때 퍼져보이는 복코였습니다</p>
-        <p>그리고 제가 원하는 코는 정면으로 봤을때는 콧대가 아주 얄쌍하기보다는 약간 도톰하고 코끝은 둥글지만 오똑한 코를 원했습니다</p>
-        <p>연예인으로 치면 블랙핑크 지수 같은 코를 선호했어요 코끝이 너무 뾰족하면 성형티가 많이 난다고 생각했거든요</p>
-        <p>수술 전 원장님께서 블로그에 올려주신 많은 수술후기 사진들보고 여기다 하고 바로 로코코에 상담왔습니다</p>
-        <p>그리고 상담을 하고 원장님 미적감각 믿고 여기서 해야겠다고 생각을 했어요</p>
-        <p>상담에서는 원장님께서 가상성형을 해서 여러가지 케이스를 만들어 주신후에 1,2,3 뭐가 맘에 들어요? 난 2가 제일 나은거같은데 라고 보여주셨어요 제가 봐도 2번이 제일 낫더라고요 3번은 요즘 유행하는 직선코였는데 제가 하면 바로 남상된다고 이렇게 하지말라고 만류하셨어요</p>
-        <p>미적감각은 전적으로 원장님께 맡기셔도 될 것 같습니다 꼭 원하는 모양이 있다면 말씀드리면 할수있는지 없는지도 현실적으로 알려주세요</p>
-        <p>2. 코수술 전문 병원</p>
-        <p>저는 재수술 전문병원을 선호했습니다</p>
-        <p>모두 코수술 한번에 끝내길 원하잖아요? 비싸더라도 첫수술에 제대로 해야한다고 생각했어요 재수술을 잘하는 병원은 첫수술도 잘할거라고 생각했습니다</p>
-        <p>로코코는 성형카페에서 유명한 재수술 병원이더라구요</p>
-        <p>그것도 중요한 결정요인이었습니다</p>
-        <p>마지막으로 원장님 사후관리입니다</p>
-        <p>수술후에 제가 이렇게 많이와야하냐고 물어볼정도로 자주 불러서 꼼꼼하게 확인해주셨어요</p>
-        <p>붓기나 피부관련해서 궁금한ㄱㅓ 생길때마다 병원에 연락했는데 다 친절하게 답변해주셨습니다</p>
-        <p>대형병원 상담다닐때는 as나 사후관리 관해서 언급 피하는 경우가 많아서 찜찜했는데 여기는 상담시 먼저 다 말씀해주셨어요</p>
-        <p>수술실 cctv도 있습니다</p>
-        <p>그렇게 로코코에서 수술결심했고 아주 잘됐습니다 제 얼굴에 맞게 조화롭게 잘 됐어요</p>
-        <p>워낙 잘붓고 붓기도 늦게빠지는 편이라 걱정했는데 붓기가 빠지면 빠질수록 마음에 들어요</p>
-        <p>수술 예쁘게 해주셔서 감사합니다 원장님</p>
-        <p>꼭 오래오래 병원하시면 좋겠어요~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="717"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

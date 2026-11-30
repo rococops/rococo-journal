@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,20 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요</p>
-        <p>지금 거울보다가 갑자기 생각나서 글을 적습니다.</p>
-        <p>광대수술은 8년정도 되었구요,</p>
-        <p>그당시 20대 후반이었는데 지금은 30중반을 넘어섰네요.</p>
-        <p>갑자기 글을쓰는 이유는 옆광대뼈로인한 스트레스가 지금은 없어지고 너무나도 제 본래였던것으로 인지하고 살고 있다가 정말 문득 생각났어요! 그만큼 불편함도 없었다는거겠죠. 그리고 저도 수술당시 수술 후 1,2년 후기가 아닌, 정말 오래된 후기가 궁금했고 매일검색하고, 별의별 후기 찾아보며 하루하루 걱정했던 마음들이 떠올라서 몇년만에 로코코 홈피들어와서 적어봅니다.</p>
-        <p>로코코를 제나이 20살 초중반쯤에만 알았어도 너무 좋았을거같이요. 더빨리 수술하고 컴플렉스를 극복할수 있었을텐데 그부분이 아쉬워요ㅠ</p>
-        <p>수술 잔 붓기 빠지기까지 4개월정도 걸린것 같고</p>
-        <p>지금은 나이도있고 볼살도있는편인데 볼쳐짐 느낌은 없습니다. 시리거나 아프거나 한적은 단한번도 없구요! 이런 부분 궁금하실거같아요.</p>
-        <p>지금은 제나이보다 동안소리 듣습니다~^^;</p>
-        <p>수술 후 변한 가장 큰 부분은 머리를 언제든 귀 뒤로 넘길 수 있고, 머리 묶어도 옆에 잔머리 안내려도 되고, 광대밑 그늘지지 않는점.. 이제는 익숙해져버린 제 평생의 컴플렉스였던 부분들이 편리해졌다는 것입니다.</p>
-        <p>저 또한 일반사람으로써 뼈에 손을 댄다는것이 너무 무섭고 걱정되고 두려웠는데, 몇 년이 지나고나서의 후기도 필요할듯 싶어 적어봅니다.</p>
-        <p>강추드립니다!</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="675"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

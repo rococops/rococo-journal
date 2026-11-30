@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,22 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>김상호쌤한테서 늑연골로 코수술 받은지 6개월이 다돼어가는데</p>
-        <p>이제야 후기를 올리게 됐네용</p>
-        <p>우선 코를 너무너무 예쁘게 만들어주신 김상호원장님께 감사하단 말씀부터 할게요 ㅋ 쌤 코넘맘에들어요 시간이지날수록 더욱더 느끼게된답니다 감사해요♥ㅎㅎ</p>
-        <p>제가 코수술 두번의 실패로인해 주위에 입소문을 듣고 처음 김상호원장님을찾게돼었어요 ..주위에서 하도 극찬을 많이 들어서인지 뭔가모를 믿음이 생기더라고요 그래서 병원 이곳저곳을 다니고 상담을받아봤지만 이미 마음이 가버린탓인지 바로 결정을 해버렸어요 김상호원장님과 상담을 받고나서부턴 여기다하는 확신이 더 생기더라구요 ㅋㅋ</p>
-        <p>내인생에 다시는 코수술은 없다 생각하며 김상호원장님께 믿고 맡기기로 마음을 먹었답니다 ㅜ</p>
-        <p>수술전날부터 수술걱정에 잠도 못자고 걱정이 이만저만아니었어요</p>
-        <p>과연 내가 잘선택한것일까 너무 성급하게 선택한건 아닌가 ..</p>
-        <p>당일날 돼어서 수술준비 끝내고 수술대에 누워있는데 너무 걱정되고 겁먹은 제표정을 읽으셨는지 쌤이 다정하게 선정씨 걱정말고 저만 믿으세요 하며 말을 꺼내시는데 그말을듣고 정말 안심이 돼더라구요 그말이 아직도 생생해요^^ㅎㅎ</p>
-        <p>수술이끝나고 원장님께서 예쁘게 됐다고 또한번안심을 시켜주시고 저는 집으로 돌아가서 시간이 지나기만을 기다렸습니다</p>
-        <p>일주일이 지나고 실밥도 풀고 반창고도 다떼었는데 솔직히 그땐 제가 원하던 그코가아니었어요 ㅜㅜ 너무달라진 코모양이 맘에 안들었어요 ㅜ 너무높기도하고 코끝모양도 너무달라졌고 ,,너무 속상해서 선생님앞에서 울기도 했었죠,, 아직붓기땜에 그런거라고 걱정말고 하시는데도 그게 귀에 잘들어오지 않더라구요 속상한맘으로 시간이 빨리가길기다리면서 2주째부턴 슬슬 모양이 나오기시작하더라구요 ㅋㅋ 거울을보며 혼자 만족해하며 아 내가 너무성급했구나 고작일주일밖에 안돼서 설레발을 치다니 ..</p>
-        <p>쌤앞에서 울었던게 챙피해 죽는줄알았어요 ㅋ</p>
-        <p>이마지방이식도 빠지지도 않고 시간이지난지금도 라인이 아직까지 쭉~살아있답니다 ㅎ 주변에친한 친한친구,언니들이 어디서했냐며 너무이쁘게 잘됐다고 부러워들합니다 ㅎㅎ그리고 제가 김상호쌤 자랑도좀 늘어놓거든여 ㅋㅋㅋ같이 몇번갔었는데 다들 김상호원장님의 상담에 만족해하고 수술도 했는데 대만족들합니다 ㅎㅎ쌤이 자랑스러워요 ^^ㅎㅎㅎ</p>
-        <p>지금 수술결과에 너무 만족합니다 제가입으로 말하기좀그렇지만 이마랑코라인 예술입니다 ^^다시한번감사드려요 원장님 ~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201104111324242240.jpg" alt="우0정님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="50"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

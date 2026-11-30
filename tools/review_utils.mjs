@@ -21,37 +21,63 @@ export function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// 수술후기 열람 게이트 — 로그인 전에는 본문을 가리고 로그인 안내를 덮어씌움.
+// 수술후기 열람 게이트.
 //
-// 예전에는 로그인 페이지로 즉시 리다이렉트했는데, 구글이 JS를 실행하면 noindex인 로그인
-// 페이지로 튕겨서 후기 502페이지가 검색 색인에서 빠지는 문제가 있었음. 구글이 공식 안내하는
-// 페이월(로그인 필요 콘텐츠) 방식으로 바꿔, 색인은 유지하면서 일반 방문자는 못 보게 함.
-// 본문에는 data-nosnippet을 붙여 검색 결과 미리보기에도 인용되지 않도록 함.
+// 2026-11-30부터 후기 본문은 페이지 HTML에 없음. 개별 후기 페이지에는 빈 자리
+// (<div class="paywalled" data-review="번호">)만 있고, 로그인한 회원의 토큰을 서버
+// (api/member?action=review-body)가 서명·회원 여부까지 확인한 뒤에만 본문을 내려줌.
+// 그래서 소스 보기·가짜 토큰으로는 본문을 볼 수 없음. 목록 페이지는 제목·앞부분만 있어
+// 예전처럼 화면에서만 흐리게 가림.
 //
-// <head>에서 body에 클래스를 미리 걸어 콘텐츠가 그려지기 전에 가려지도록 함(깜빡임 방지).
+// 로그인 페이지로 튕기지 않는 이유: 구글이 noindex 로그인 페이지로 리디렉션된 것으로 보고
+// 후기 페이지를 색인에서 빼기 때문(구글 공식 페이월 방식 유지, data-nosnippet).
+export const MEMBER_API = 'https://rococo-journal-api.vercel.app/api/member';
+
 export const MEMBER_GATE = (root) => `<script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="${root}member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="${root}member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="${root}member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>`;

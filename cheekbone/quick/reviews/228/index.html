@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,74 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>대략적인 설명은 사진에 첨부합니다 ㅋ</p>
-        <p>오늘 실밥풀르고 아직 일상으로 복귀할 얼굴은 아니지만</p>
-        <p>기분이 너무 좋네요 ㅋ 이제 찜질 열심히하고 산책 스트레칭</p>
-        <p>열심히 하면서 붓기빠지고 자리잡기만 기다려야죠~</p>
-        <p>그동안 후기 올리려고 사진 열심히 찍었어요</p>
-        <p>로코코에서 수술잘받아서 감사해서요~ 수술 준비하시는 분들에게</p>
-        <p>조금이나마 도움이 되시길..</p>
-        <p>참!! 제가 몇번(?)눈수술하면서 느낀건데요 눈수술하실때는</p>
-        <p>눈에 힘을 주시면 안됩니다ㅋ 어차피 안아픈데 긴장해서 눈에</p>
-        <p>힘을 주면 더 멍이 많이 들고 붓는다는 저만의 결론이 나왔어요 ㅋ</p>
-        <p>옛날에 매몰로 첫수술했는데 마취가 약간 덜되서 정말 아팠거든요</p>
-        <p>정말 많이 울고 한쪽하고 안한다고 도망가려고 했었죠ㅋ</p>
-        <p>너무 아파서 힘을 엄청줬죠 결국 팬더같이 시컴한 멍이 팬더같이</p>
-        <p>크게 들었어요 매몰법임에도 불구하고 그뒤에 절개로 할때는</p>
-        <p>눈에 힘을 풀려고 노력했더니 그때보다 훨~씬 덜들었구요</p>
-        <p>이번에는 뒤트임이지만 만족 -_-v</p>
-        <p>근데 저는 힘빼려고 노력했는데 수술중에 원장님께 힘빼라는 소리</p>
-        <p>몇번 들었어요 ㅋㅋ아마 저도 모르게 힘을 줬나봐요ㅋ</p>
-        <p>머 이론적인거 이런건 잘모르지만 제 생각이 그렇네요 ㅋ</p>
-        <p>뒤트임 - 몇년전에 다른 성형외과에서 상담할때 뒤에 공간이 없어서</p>
-        <p>조금밖에 못한다고 했었는데 그때 안하길 정말 다행인듯..</p>
-        <p>그 시절에 했던 사람들 거의 다 붙고 안이쁘게 되고</p>
-        <p>솔직히 로코코 뒤트임 가격이 다른곳보다 고가여서 조금 고민했었는데</p>
-        <p>잘 생각해보면 확실한곳에서 한번에 하는게 이득이라는 결론이 ㅋ</p>
-        <p>다른 곳에선 절대 붙지 않는다는 확신을 주지 않아요</p>
-        <p>그런곳에서 저렴하게 했다해도 다시 붙거나 모양이 이상하게 나오면</p>
-        <p>또 재수술해야 하는데 한번 잘못한 곳에서 다시 할 수도 없는일이고</p>
-        <p>다시 병원알아보고 다시 수술하면 그 비용에 회복기간에 스트레스에</p>
-        <p>광대도 로코코지만 뒤트임도 로코코입니다 ㅋ</p>
-        <p>저 무슨 광신도 같나요ㅋㅋ 저 깐깐한 사람인데요 수술과정에서부터</p>
-        <p>경과까지 좋으니 무슨 홍보하는 사람같네요</p>
-        <p>광대수술할때요 전에 스펀지에서 테이프로 업그레이드된것처럼</p>
-        <p>나중에는 이 테이프가 스킨컬러였으면 좋겠다는 생각을 했어요</p>
-        <p>그럼 눈에 좀 덜띄일것 같아서 혼자 생각했다는..ㅋㅋ</p>
-        <p>예전에 다른병원에서 얼굴에 맞으려고 허벅지에서 지방뺐었는데</p>
-        <p>그때 너무 많이 빼서 허벅지가 푹~~파였어요 2차 맞을때 너무 많이</p>
-        <p>뺀걸 인정하시고 남은 지방이 많아서 다시 허버지에 놔주었죠-_-;</p>
-        <p>결국 울퉁불퉁하고 딱딱하게 뭉치고 착색이 심해서 색깔도</p>
-        <p>까매졌구요 이번에 얼굴 성형한김에 그 병원을 찾아가서 얘길했더니</p>
-        <p>다시 배에서 빼서 허벅지에 이식해준다고 하더군요</p>
-        <p>이미 신뢰를 잃은 입장이지만 치료비용을 지원해줄것 같지도 않아서</p>
-        <p>다시 한번 그 병원에 맡겼어요 이번엔 정말 울퉁불퉁 안되게</p>
-        <p>잘해주신다고..하지만 의사선생님에 대한 신뢰가 없는 상황에서</p>
-        <p>수술실에 들어간다는게 참 찝찝하고 무섭더군요</p>
-        <p>더 기분이 안좋았던건 과실을 인정하지 않고 다시 해주겠다는데</p>
-        <p>고마워해야하는거 아니냐 같은 뉘앙스</p>
-        <p>차라리 조금 미스가 있었다 다시 책임지고 잘해주겠다 했으면</p>
-        <p>더 믿음이 갔을텐데요 어차피 다시 해주는건 똑같은 상황이니까요</p>
-        <p>수면마취중 살짝 깨갈때 군데 군데 아프길래 아파요 했더니</p>
-        <p>선생님이 참아요 라고 하더군요 제가 좀 수면마취에서 벌떡 깨는</p>
-        <p>편이라 기억이 나더라구요 그때 김상호 원장님 생각이 나면서</p>
-        <p>서럽더라는 ㅋㅋ 김상호 원장님은 얼버무리는 말에도 대답해주시면서</p>
-        <p>절대 아프지 않다고 안심시켜주시고 정말 안아팠고 혹시라도 아프지</p>
-        <p>않냐 물어봐주시고 ..참 상반되더라구요 그분은 욕할 생각은 없지만</p>
-        <p>수술받는 사람 입장에서 김상호원장님이 환자를 대하는 모습은 정말</p>
-        <p>수술대에 누워있는 사람에겐 고맙기까지 하단 생각이 들었어요</p>
-        <p>보통 이뻐질려면 참아라 라는 느낌을 주시는 선생님들과 다르게</p>
-        <p>수술은 아프지않게 하려고 한다는 김상호원장님 글을 본적 있어요</p>
-        <p>그런 마인드에서 부터 차이가 나는것 같아요</p>
-        <p>이렇게 환자를 감동시키는..</p>
-        <p>아 또 한마디만 한다는게 이렇게나 주저리주저리..</p>
-        <p>원장님 바빠보여서 저도 얼른 일어난다는게 결과 맘에 든다고</p>
-        <p>감사하단말도 못하고 일어난 것 같네요 안아프고 이쁘게 해주셔서</p>
-        <p>감사합니다 한달뒤에 예쁘게 붓기빼고 갈께요ㅋㅋ</p>
-        <p>다음에 쌍커플과 밑트임도 잘 부탁드릴께요~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201212061387925261.jpg" alt="아비용님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="228"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

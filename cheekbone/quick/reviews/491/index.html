@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,26 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요^^</p>
-        <p>게시글 333번의 수술후기에서 약속드린 대로 사진을 보여드리기 위해 두 번째 수술 후기를 남깁니다. ㅎㅎ</p>
-        <p>8월 25일에 변형광대+아큐스컬프+심부볼지방이식을 받고 벌써 두 달이 지났고, 2주 후면 세 달째가 되네요. 처음에는 언제쯤 1주일이 지날까 2주일이 지날까 했는데 벌써 두 달이 지났다니 안믿깁니다. ^^</p>
-        <p>사진을 수술 후 한 달 째까지 정리해서 편집해 놓고는 바쁘다는 핑계로 글 올리는 것을 차일피일 미루다가 이렇게 시간이 흘러버렸어요. ㅠ.ㅠ 이달 초에 리터지 때 원장님을 뵈었는데 더 이상 지체하면 안되겠다 싶어서 감기는 눈을 부릅뜨고 있으니 내용이 많이 부족하더라도 양해 부탁드립니다. ^^</p>
-        <p>사진은 유의미한 것들로 추려서 편집했는데요. 먼저 첫 번째 사진은 수술 후 1일 째부터 6일 째까지의 모습입니다. 1일 째 사진과 같이 수술을 한 후에는 광대부위에 붕대와 반창고를 붙인 후 땡김이를 착용합니다. 저는 땡김이를 밥 먹을 때만 풀고 3일 째 까지 계속 착용했습니다.</p>
-        <p>2일 째 사진 보시면 확실히 1일째 보다 많이 부었죠? 자고 일어나서 거울보고 깜짝 놀랐어요. ㅎㅎ 그런데 또 6일 째 사진과 같이 붓기는 갈수록 빠진답니다. 저는 5일 째 까지 얼음찜질을 수시로 했어요. 하루에 최소 3~5회 씩 해서 그런지 눈가에 노란 멍과 전체적인 붓기가 6일 째에 거의 다 빠졌어요. ^^ 그리고 6일째부터 7일째까지는 온찜질을 했습니다.</p>
-        <p>드디어 답답했던 붕대와 반창고를 떼어낼 수 있는 7일 째! 아 정말 붕대와 반창고 때문에 얼굴이 너무 간지러웠는데 떼어내고 나니 그렇게 상쾌할 수가 없었어요! 붕대를 막 떼어내고 나서 얼굴을 보니 튀어 나왔던 옆 광대가 쏘옥 들어가 있었고 45도 광대도 슬림해졌어요. 붕대가 생각보다 많이 들어가 있어서 떼고 나니 생각보다 광대가 많이 들어가서 기뻤어요. ^^</p>
-        <p>그런데 전체적인 얼굴 상태는 붓기가 있었고, 얼굴이 뭔가 납작하고 붓기가 턱 아래로 고여서 넙대대해 보였습니다. 턱 아래로 고인 붓기 때문에 심부볼에 지방이 너무 과하게 들어간 것은 아닌지 걱정을 조금 했었어요. 그런데 정말 신기한 것은 7일째부터는 거울을 볼 때마다 붓기가 빠지는 것이 육안으로 확인이 된다는 겁니다. ㅎㅎ</p>
-        <p>그렇게 붓기는 계속 빠지고 2주째면 거의 다 빠져서 정말 멀쩡한 얼굴이 됩니다. 2주째부터 수술결과에 만족했었는데 붓기는 계속 빠졌어요. 두 번째 사진에서 7일째와 3주째 사진을 비교해보면 동그란 얼굴이 많이 갸름해 졌죠?</p>
-        <p>그리고 마지막으로 전후사진을 보시면 옆 광대가 쏘옥 들어갔고 45도 광대가 부드러워진 것을 볼 수 있어요. ^^ 무엇보다 심부볼지방이식을 했기 때문에 광대에서 턱끝까지의 라인이 매끄러워 졌습니다. 특히 볼이 꺼져서 45도 광대가 더욱 부각됐었는데 꺼진 볼이 채워지면서 45도 각도에서 봤을때 라인이 진짜 예뻐요. 아마 심부볼지방이식을 하지 않았더라면 이 만큼의 결과를 기대하긴 어려웠을 것 같아요.</p>
-        <p>저처럼 볼이 꺼지신 분들은 변형광대수술만으로는 약간 부족할 수 있기 때문에 원장님께서 심부볼지방이식을 권유하신다면 꼭 같이 하셨으면 좋겠습니다. ^^ 주위에 지방이식을 너무 부자연스럽게 받은 것을 보고 그렇게 될까봐 걱정했는데, 정말 자연스럽고 보기 좋게 이식되어서 원장님의 실력을 다시 한 번 확인할 수 있었습니다. ㅎㅎ</p>
-        <p>변형광대와 심부볼지방이식을 한 후에 거울을 볼 때마다 기분이 너무 좋습니다. ^^ 원장님께서 상담 때 크게 만족하지 못할 케이스라고 하셨지만 저는 너무너무 만족스러워요.</p>
-        <p>원장님께서 제가 눈이 많이 발달한 사람이라고 미술전공 하셨냐고 까지 물어보셨는데요. ㅎㅎ 미술과는 전혀 관계없는 전공을 했지만, 살면서 제 눈이 보통사람에 비해 발달했다는 걸 느끼긴 했습니다. 정말 솔직히 제 눈에는 얼굴선이 매끄러워졌고, 인상도 부드러워 졌고, 얼굴도 작아지고 갸름해진 것 같아요. 그리고 세련되고 어려보이는 효과까지 있어요.</p>
-        <p>만약 원장님께서 크게 효과보지 못할 케이스라고 하신 분들은 제 전후사진을 보시고 차이가 눈으로 느껴지신다면 수술 후에 분명 만족하실 겁니다. ^^ 저도 수술 전에 저와 같은 케이스의 분들께서 남기신 후기의 사진들을 보면서, 저 정도 변화라면 만족하겠다 싶어서 수술을 결심했거든요. ㅎㅎ</p>
-        <p>끝으로 저는 원장님께 수술받길 정말정말 잘한 것 같다고 생각됩니다. 올해 중에 정말 최고로 잘한 일 같아요! ^^ 김상호 원장님 성심껏 수술해 주셔서 진심으로 감사드립니다. 그리고 항상 웃으면서 카톡 답변해주시는 직원 분들 감사드리고, 친절하신 간호사님들 감사합니다! 얼마 남지 않은 한 해 끝까지 힘내세요! ^^</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20151112943461999.jpg" alt="이0리님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20151112943461999.jpg" alt="이0리님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_20151112943461999.jpg" alt="이0리님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="491"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

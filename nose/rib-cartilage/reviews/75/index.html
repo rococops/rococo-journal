@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,15 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>고등학교 졸업이후, 쌍커풀과 코성형에 대해서 계속 고민해 왔던 것 같네요. 성형외과를 몇군데 들러 봤지만 딱히 확신을 가질 수는 없었거든요. 별다른 계획이 없었던 휴일에, 실력있는 분이라고 익히 들어온 김상호 원장님의 로코코 성형외과를 방문하게 되었습니다.</p>
-        <p>제 의견을 꼼꼼히 들어주시고 그에 맞춤형 디자인을 해주시는 원장님의 모습에 숙원사업을 결심하게 되었네요.불안감을 싹 달아나버리게 만들만큼 자신감 있는 모습에 더 믿음이 갔구요.</p>
-        <p>수술을 마친 후에도 경과를 보기위해서 연이어 몇일을 병원에 들렀는데,그 바쁜 와중에도 항상 직접 살펴주시는 모습에 정말 감사했습니다. 환자의 입장에서는 의사의 한마디 한마디가 참 힘이 되더라구요. 성형수술은 아픈걸 고치는게 아니라 내 얼굴을 고치는,그만큼 민감한 수술이기에 수술 후에는 확실히 예민해져 있었는데, 날이갈수록 예뻐지는 얼굴때문이기도 했지만 병원에가서 친절한 간호사 선생님과 원장님이 건네주시는 한마디 한마디에 위로와 기쁨을 받아가며 회복기를 보낸 것 같습니다.</p>
-        <p>코와 쌍커풀 수술을 하며, 제가 원장님께 가장 강조드린 한가지는 최대한 보수적으로 수술을 해달라는 거였는데요. 원장님께서 '티안나게 한다' 하지만 성형수술을 한 후에 당연히 '예뻐졌다'는 느낌은 살아야 한다, 그 두가지를 만족시켜 주겠다고 하셨습니다. 원장님 말씀 믿고 맡긴결과, 결과에 대해서 정말 만족합니다.:) 매몰법으로 진행한 쌍커풀도 1주일 후에는 자국도 안남을 만큼 자연스럽게 자리가 잡혔구요, 코수술은 콧대축소와 콧대를 동시에 손봐주셨는데, 원장님은 미적인 감각이 참 뛰어나신 것 같아요, 제 마음을 읽으셨는지 정말 딱 적당한 높이로, 코모양도 전체적으로 제 얼굴에 잘 어울리게 디자인해 주셨습니다.</p>
-        <p>친구들이 칭찬해 주는건 물론이고, 처음에 반대하셨던 부모님까지 경과가 좋으니 마음을 놓으시고 무척 좋아하십니다. 어르신들은 눈커풀이 늘어지고 주름때문에 고민이 많으시지만 수술이라고 하면 지레 겁먹으시잖아요? 제가 로코코에서 아무탈없이 상처 아물고 과하지 않게, 고급스러운 이미지로 수술한 걸 보고 엄마도 가보고 싶다고 말씀하시셔서 모시고 한번 방문할 생각이에요.:)</p>
-        <p>원장님, 진심으로 감사합니다.</p>
-        <p>그럼 다음에 또 병원에서 웃는 얼굴로 뵙도록 하겠습니다~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="75"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

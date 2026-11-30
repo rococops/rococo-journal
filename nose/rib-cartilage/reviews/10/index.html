@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,37 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요?!</p>
-        <p>수술한지 6일째 되는 syj입니다.</p>
-        <p>코성형만 하려고 상담받았었는데</p>
-        <p>스탠다드코+비순윤곽+앞턱실리+지방이식+매몰법+앞트임+뒤트임을 한번에 수술했네요</p>
-        <p>영화 미녀는 괴로워 찍었어요^^;</p>
-        <p>통증을 걱정했는데 다행히 통증 하나도 없어요</p>
-        <p>돌출도 약간있어서 명품코를 생각했었는데 늑연골이라서 많이 부담이 되더라구요..</p>
-        <p>그런데 스탠다드코성형+ 비순윤곽술+앞턱실리를 동시에 하니 개방형이 아닌 비개방형</p>
-        <p>으로 코밑에 상처 없이 명품코와 흡사한 결과가 나왔어요.</p>
-        <p>김상호 원장님의 추천에 아주 만족합니다.</p>
-        <p>미간과 애교볼 지방이식으로 이마에서 코로 떨어지는 옆라인이 자연스럽고</p>
-        <p>애교볼지방이식은 얼굴이 너무 빵빵해지는건 아닐까 걱정했었는데 제가 얼굴살이</p>
-        <p>너무 없었어서 빈곳을 채워줬다는 느낌이 맞겠네요</p>
-        <p>그리고 눈은 8년전 절개로 수술한적이 있었기 때문에 재수술도 당연히 절개로만</p>
-        <p>가능한줄 알고 흉질까봐 못하고 있는차에 혹시나 하고 문의 드렸는데 재수술 매몰법</p>
-        <p>으로 가능하다고 하셔서 얼마나 좋았는지 몰라요~</p>
-        <p>재수술을 매몰법으로 하니 붓기도 빨리 빠지고있고 앞트임으로 답답했던 느낌과</p>
-        <p>뒤트임으로 순한인상으로 되면서 눈이 정말 많이 커졌어요. 전에는 아이라인을 두껍</p>
-        <p>게 그리고 다녔었는데 이젠 아이라인과 안녕이에요 ㅜㅜ 너무 좋아요~</p>
-        <p>제가 쌍커플 원하는 라인도 제대로 말씀못드렸는데 저한테 아주 잘맞게 라인도 잘잡아</p>
-        <p>주셨어요~ 지금 수술후6일째 인데 냉찜질 열심히 하고 서있기도 하고 상체를 위로하</p>
-        <p>고 누워서 붓기가 날로 날로 빠지고 있어요 붓기 60~70%빠진것 같아요. 예전에 눈절</p>
-        <p>개수술은 거의 붓기가 한달넘게 갔었는데..알아보니 수술을 잘하면 붓기도 빨리 빠진</p>
-        <p>다고 하더라구요 잘 안붓고..</p>
-        <p>제가 쑥스러움을 타서 감사하다는 말씀도 못드려 이렇게 글로남아 인사드립니다.</p>
-        <p>&quot;책임지고 지금보다 더예쁜얼굴 만들어 드릴께요&quot; 이 약속 지켜 주셨네요~</p>
-        <p>김상호 원장님 감사드려요~</p>
-        <p>2월에 캐나다 연수 가는데 가서 자연스럽게 자리잡고 한국오면 될꺼같아요ㅋㅋ</p>
-        <p>김상호 원장님을 만난건 제겐 큰 행운이었답니다.^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="10"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

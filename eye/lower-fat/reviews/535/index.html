@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,25 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>선생니임~~~♥♥</p>
-        <p>바쁘시죠?</p>
-        <p>저수술한지 벌써 2주하고몇일이 흘렀네용</p>
-        <p>세상에서 젤루빠른게 시간인것 같아 슬퍼요.난 한게없는데 시간은 안기다려주고흑</p>
-        <p>선생님께 감사하단말만으로두 두페이지넘게 쓸수있는데 아직 수술안하신 분들이 제 글 볼수도있으니까 제 느낀점 말할게요 ㅎㅎ</p>
-        <p>상담실 들어갔을때 전 원장쌤 바뀐줄 알았어요..홈페이지 중앙에 위치한 선생님 사진으로 느낀 이미지는 온실속의 화초!백설왕자!여리여리하구 조곤조곤한 이미지였는데 실제로는 까무잡잡하시구 잘생기셨구 엄청 남성적인 이미지셔서 반했습니당♥헤헤</p>
-        <p>지나친 사진 밝기조절이 선생님의잘생김을 덮은 안좋은예라구 개인적으로 생각합니당</p>
-        <p>간호사언니들이 수술준비하기전에 저는 회복실에 누워있어요.근데 전 한개두 안떨렸어요..아직 어린청춘이라 가진것두 없구 잃을것두 없어서 안떨리더라구요크크크 그리구 ebs를 많이봐서 그런지 늙어 병들어서 서서히죽어가는 고통이 젤 끔찍하다고 생각하는사람이라 수면마취된상태에서 편안히 죽게되면 정말 좋겠다고 평소에두 생각해왔기때문에 안떨렸어요.</p>
-        <p>수술실 들어가서 선생님께서 얼굴에그림그리구 수면마취를하고 주무시고 일어나면 수술이끝나있을거다?이런식으루 말씀해주시구 아마 바로 마취된것 같아요.</p>
-        <p>수술대누워있는 그런 환경이다 보이면서 위에 드라마cg처럼, 비행기탈때 밖이보이는 흰색원통을 지나잖아요.그거를 계속 지나다녔어요.와 진짜너무신기해서 정신없이 보는데 간호사언니가 눈뜨지마세요이랬는데( 아마꿈이었을꺼에요)전 신기해서 계속눈뜨니까 선생님이 눈뜰려면 나가세요 이러셔서 화나신게 무서워서 몸일으킬려고 하니까 언니가 어왜움직이세요?이러셔서 짐챙길려구요하니까 선생님이 가만히누워있으세요하셔서 너무억울하고 서러워서 속으로 선생님욕했어요ㅜㅜ죄송해요....꿈이었지만 혼나고 서러운게 진짜같았어요.너무생생한 꿈이었어요 마취라는게 너무신기해서 연예인들이 왜 수면마취중독되는지 조금은 알것같았어요 또하구싶다...이러면서^^농담이에용</p>
-        <p>수술끝나구 회복실에 누워있는데 딱기분좋을때까지 마시고 취한느낌 이었습니다.쌤이 다시봐주시구 뭐라하신지 까먹었지만 조심해서가세요할때 웃으시는데 그자리에서 쓰러질뻔했어요..♥</p>
-        <p>수술끝나구 일주일동안 근처모텔에서 지낼려구했어요 부모님몰래하는거라서..근데 수술끝나고 갑자기 뭔 자신감인지 집에 갔습니다.이런 추진력으로 공부를 했으면 최소 서울대였을텐데 참....암튼 부모님은 눈밑했다고 하니까 미쳤냐구 니멋대로 겁도없이!하면서 욕먹었죠.근데 변형은 모르신다는거...이때 태어나서 처음으로 눈밑지방에 감사했네요.</p>
-        <p>전 붓기때문에 불편하고 그런게없어서 일주일동안 얼음찜질 한번도안했어요ㅜㅜ그래서 혼날줄 알았는데 일주일뒤에 가니까 선생님이 수술아주잘되었다구 하셔서 얼마나 감사하던지 그리구 선생님께서 나중에 눈사진 봐주시겠다구 보내던지 홈페이지에 올리던지 다시봐주신다구 하셔서 또감동 조심해서 가세요할때 또 웃으시는데 녹아없어질뻔했네요♥진짜 집가기싫었어요..</p>
-        <p>선생님!눈사진 올리라하셨는데 아무것도 모르는 제가봐도 아무이상없이 잘된게 보여서 안올리도록하겠습니다!꼬리가 길면 밟힌다고 이후기 올리는것두 쪼끔 무섭긴 한데 너무 감사해서 안쓸수가 없네요..</p>
-        <p>잘생긴 선생님덕분에 수술너무 편하게 받았습니다.선생님 블로그를 통해서 우리환자들을 일순위로 생각하는마음,직원들에게 엄하지만 항상 사랑하는마음 그리구 짜왕을 좋아하시는 인간적인 선생님을 알게되서 더 믿음이가고 같은 시대에 태어나 이런 선생님을 만나게 된것에 진심으로 감사해요. 나중에 저에게 자식이 생긴다면 저의 자식도 부탁드릴수 있도록 영원히 사셨으면 하는 욕심도 얼마나 생기는지요!얼굴 이쁘게 해주신만큼 내면도 아름답고 성숙한 사람이 되도록 하겠습니다!살도 많이빼고 공부도 열심히 해서 꼭 선생님이랑 결혼할꺼에요~~~&gt;.&lt;</p>
-        <p>아!선샘님 근데 저 안약을 일주일넣다가 말았는데 큰문제는 없는거죠? 붓기에 지장을 미치는것 뿐이죠???말 안들어서 죄송해요흑..</p>
-        <p>선생님!!건강하셔야해요!!!존경하고 사랑합니당♥</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="535"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">눈밑지방 재배치에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=눈밑지방 재배치후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

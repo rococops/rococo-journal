@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { verifyTurnstile } from './_turnstile.js';
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
 
@@ -52,6 +53,13 @@ export default async function handler(req, res) {
     const { name, phone, contact_method, visit_type, category, date, time } = req.body || {};
     if (!name||!phone||!contact_method||!visit_type||!category||!date||!time) {
       return res.status(400).json({ error: '필수 항목이 누락되었습니다.' });
+    }
+
+    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null;
+    const captcha = await verifyTurnstile((req.body || {}).captcha, ip);
+    if (!captcha.ok) {
+      console.warn('캡차 실패:', captcha.reason);
+      return res.status(400).json({ error: '자동 등록 방지 확인을 마친 뒤 다시 눌러주세요.' });
     }
 
     const { data: dup } = await supabase

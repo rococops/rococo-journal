@@ -1,10 +1,35 @@
 {
   "functions": {
-    "api/publish.js": { "maxDuration": 60 }
+    "api/publish.js": {
+      "maxDuration": 60
+    }
   },
   "crons": [
-    { "path": "/api/publish?action=publish-due&slot=09", "schedule": "0 0 * * *" },
-    { "path": "/api/publish?action=publish-due&slot=15", "schedule": "0 6 * * *" },
-    { "path": "/api/publish?action=publish-due&slot=21", "schedule": "0 12 * * *" }
+    {
+      "path": "/api/publish?action=publish-due&slot=09",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/publish?action=publish-due&slot=15",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/publish?action=publish-due&slot=21",
+      "schedule": "0 12 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/auth/:provider(kakao|naver)/start",
+      "destination": "/api/member?action=oauth-start&provider=:provider"
+    },
+    {
+      "source": "/auth/:provider(kakao|naver)/callback",
+      "destination": "/api/member?action=oauth-callback&provider=:provider"
+    },
+    {
+      "source": "/auth/kakao/unlink",
+      "destination": "/api/member?action=kakao-unlink"
+    }
   ]
 }

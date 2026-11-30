@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,44 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요!ㅎㅎ☆김상호원장님☆께 코재수술 받았습니다♡</p>
-        <p>생각보다 많이 붓지도 않고, 멍도 안들고,</p>
-        <p>나중에 노란멍?만 조금 들었어요!ㅎㅎ그리고 수술하고나서도</p>
-        <p>아픈것도 전혀 없었어요!</p>
-        <p>코재수술을 해야겠다고 결심하게 된건,</p>
-        <p>코수술을 했음에도 불구하고...</p>
-        <p>사람들한테 코가 너무 길다,휘었다,나이들어보인다</p>
-        <p>코끝이 너무 쳐졌다라는 소리를 너무 많이 들어서 항상</p>
-        <p>코가 스트레스였어요ㅠㅠ</p>
-        <p>어렸을때 스폰지밥에 나오는 징징이가 별명이였는데,</p>
-        <p>코수술하고나서도 징징이 소리를 들었으니..</p>
-        <p>심지어 제 친구들은..그 누구도 제가 코수술 했다는걸 아무도</p>
-        <p>몰랐어요..</p>
-        <p>그나마 예리한 사람들은 콧대에 뭐 했냐고...만 물어보지...</p>
-        <p>어디가서 창피해서 코수술했다고 말을 못했어요ㅠㅠ</p>
-        <p>그래서 항상 코재수술을 하리라 마음먹고 있다가,</p>
-        <p>로코코를 알게되었어요!</p>
-        <p>잘한다는 소리도 많이 들었고, 로코코 홈페이지 들어와서</p>
-        <p>병원소개글?들을 보니까, 왠지 호감이 갔어요!</p>
-        <p>일단 상담 예약하고ㅋㅋ상담하러 갔어요!</p>
-        <p>사실..처음엔 당장 수술할 마음은 없었어요-.-</p>
-        <p>일단 상담만 받아보자라는 마음으로 갔습니다..ㅋㅋ</p>
-        <p>로코코 상담받으러 딱 갔는데,다들 친절하셔서 좋았어요!&gt;_.&lt;</p>
-        <p>친절하셔서 편안한 마음으로 치료 받을수 있었던거 같아용ㅋㅋ</p>
-        <p>치료받을때 원장님도 친절하셔서 좋았어요!ㅎㅎ</p>
-        <p>테이프랑 실밥 다뽑구 거울보는데 행복했어요ㅠㅠ!</p>
-        <p>코수술하고나서 거울보는게 즐겁구,</p>
-        <p>무슨일이든 다 잘될거 같은 느낌이 들어요?!ㅎㅎ</p>
-        <p>사람들이 코 예쁘다고,잘된거같다구!!</p>
-        <p>저희 엄마가 왠만하면 예쁘단 소리 잘 안하는데..</p>
-        <p>코 너무 예쁘다고, 너무 과하지도 않고 자연스럽고</p>
-        <p>코끝이 어쩜 저렇게 딱 올라갔냐구..</p>
-        <p>(엄마가 예쁘다고해줘서 좀 놀랐어요ㅋㅋ)</p>
-        <p>ㅎㅎㅎ매니져언니들이랑 간호사 언니들도 다 친절하구</p>
-        <p>김상호 원장님두 짱이예요!!!!!!!</p>
-        <p>코 예쁘게 해주셔서 감사합니당-//-♡♪</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="313"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">코재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=코재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

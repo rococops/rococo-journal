@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,37 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>사진은 수술전,당일,8일째입니다..제얼굴의특징은앞짱구에눈이함몰형이구팔자주름옆볼살이없는편이어서광대가좀도드라져보여요..</p>
-        <p>10대때부터 광대가 양사이드로 5미리씩만 사라지면좋겠다며 손가락으로가리며말했던기억이나네요 ㅋㅋ 오래전부터 컴플렉스였던거져~</p>
-        <p>간미연..바다가 했던 헤어스&amp;#53504; 광대녀들이라면 다 아실듯 ㅋㅋ</p>
-        <p>옆머리 옆쪽으로 한갈래씩내려서 가렸던 20년가까이제가해왔던헤어스&amp;#53504;이에요 조금이라도 광대를 가려야했기에..</p>
-        <p>서른이넘은나이에..애들도있고..일도하고있고..시간적으로여유가없어서해야지해야지..하고싶다하면서도못하고있었는데 우연히 로코코15분광대를접하고 생각할겨를도없이 온라인상담하고바로예약잡고담날애둘을데리고 5시간달려가서 수술받았네요 ㅋㅋ스피드~</p>
-        <p>원장님상담때 광대가 그리심한건아니라구 하시더라구요..</p>
-        <p>내심 오~하면서도 설마 수술할필요없다고하시는건아니겠지 걱정되면서도~ㅋ 광대수술하면 볼만지방이식하면 좋겠다고 말씀해주셨는데 원장님의 이 말씀 지금 백퍼 공감중이랍니다 ~얼굴이부어있어서지방이식한듯보이는데확실히분위기가달라보이네여~붓기빠지면볼지방이식해야겠어여^^</p>
-        <p>수면마취중에 저는 필름터널속을 얼마나 날아다녔는지 정신이없더라구요 꿈인지생신지구분도안가고 ㅎㅎ</p>
-        <p>간호사쌤이 환자분 아이라이너가안지워졌다구 지워야겠다고하시는데 저 아이라인 반영구했어요~~외치고싶었지만 말이안나오더라는 ㅋㅋ잼있는경험이었어요~</p>
-        <p>수술끝나고 마취가 바로깨더라구요저는 어지럽거나 불편한감없어서회복실에서쉬다괜찮아지면 나오라하셨는데 전 그냥나갔네요 아무렇지않아서 ㅎㅎ 단 눈깜빡거리는게좀힘들었어요~</p>
-        <p>7/9 수술당일-눈깜빡거리는게힘들고눈꼬리가 올라가서 당긴느낌이나구 눈꼬리쪽에멍(마취주사때문인듯)</p>
-        <p>1일째~~입을벌리기가힘들게관절이아프고전체적으로부음</p>
-        <p>2일째~~눈밑에퍼렇게멍이들고불편감은많이없어졌는데느낌상얼굴이터질것같음</p>
-        <p>3일째~~땡기미뺐더니 얼굴이 아래로 쏟아질듯 무겁고 당김..</p>
-        <p>입벌리는게 좀 더 수월해짐..</p>
-        <p>4일째~~귀가 가끔 먹먹해짐</p>
-        <p>5일째~~붓기는2-3일때부은 그대로구 관자놀이가 많이 당기고 귀가 자주먹먹해져서 침을 자주 삼킴 ㅋㅋ</p>
-        <p>6일째~~테잎제거했는데 테잎떼기전이 양반임 ㅋㅋ</p>
-        <p>7일째~~스템플러제거하니살것같음.. 젤많이 부었음~</p>
-        <p>8일째~~아침에일어나니 얼굴이 한결 가벼워짐..이제부턴붓기가빠지나봄</p>
-        <p>오늘이 8일짼데 일주일이어떻게지나간건지 ㅋㅋ</p>
-        <p>정말 길더라구요~~언제지나가나언제지나가나했는데 벌써 회복기네요 야호~ 옆광대가 들어간게 확실히 느껴지네여~~</p>
-        <p>붓기빠지면서 좀더 슬림해질모습이 기대되요~</p>
-        <p>수술 당일 설가는 차안에서도 핸드폰으로 후기를 또보고또보고했던기억이나네여~~ 광대때문에 고민이신분들 대부분 후기 많이 보실것같아서 도움되시라구 몇자적어봤어요~~</p>
-        <p>병원나설때 원장님 수술들어가셨는지 못뵙고와서아쉬웠어여~~</p>
-        <p>훈훈한 원장님 감사드리구여~ 경과때 뵐께여~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20130717991542897.jpg" alt="열매님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20130717991542897.jpg" alt="열매님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_20130717991542897.jpg" alt="열매님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="306"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

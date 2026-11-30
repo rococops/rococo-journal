@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,55 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요~ 전4월24일날 45도변형광대를 받았습니다.</p>
-        <p>변형광대 하기전까지 인터넷으로 이곳저곳 정보를 알아보았는대용</p>
-        <p>어차피 돈주고깍는거 확실히 깍자! 하는생각도있엇지만 전신마취</p>
-        <p>라는 부담감도 크고 입안절개 라서 하고난뒤에 불편함도 있고</p>
-        <p>해서 고민하는중에 15분광대라는것을 보았습니당&gt;_&lt;원장님께서만</p>
-        <p>하시는 것을 찾고 이곳 홈페이지에후기들도 많이보고 네이버에 쳐</p>
-        <p>보면서 알아보았습니다 일단 수면마취라는 거에 좋았구요 입안절개</p>
-        <p>도 아니라서 큰 부담감도없어서 더 눈이갔었구요 근데 가장큰문</p>
-        <p>제는 효과가 있을까 ..라는 의문이였죠 하지만 벌써 마음은 15분</p>
-        <p>변형광대에 꼿힌 상태라 바로 달려갔습니당 ㅎㅎ</p>
-        <p>후기글들을 보니 원장님께서 무뚝뚝하시고 기대주는말씀은 안하신</p>
-        <p>다라는 글들도 보고갔죠ㅎㅎ</p>
-        <p>상담받는데 저한테도 별로 큰 효과는없을거라구 하셨어요</p>
-        <p>하지만 .. 하고싶었고 그래도 달라질거라는 마음을 갖고 ..</p>
-        <p>바로 수술을 했습니당 !! (간호사언니들도친철하셨구용)</p>
-        <p>수술할때 하는것들은 이미 밑에글들에 많은 분들이 알려주셨으니</p>
-        <p>생략하구요..ㅎㅎㅎ</p>
-        <p>하고난뒤 ! 어우 .. ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ</p>
-        <p>볼에 밴드를 붙여놔서 일단은 뭐가 달라진줄은 몰랐습니당</p>
-        <p>광대가 심한편은 아니였거든요 ..</p>
-        <p>속 울렁거려서 미치는줄알았구요 ..</p>
-        <p>이제 점점 붙기시작했구요 근데도 전 그냥 땡김이하면서 동네 자유롭게 돌아다녔어요 ㅎㅎㅎㅎㅎㅎㅎㅎㅎㅎ 사람들이 다쳐다보더라구요 이상한눈빛으로 ;; 이상한사람아닌데 ..</p>
-        <p>변형광대하면 2주정도는 여유시간 가지라고하셨지만 성격이급해서</p>
-        <p>하고난뒤 3일부터 어마어마하게 괴물이 되어가더라구요</p>
-        <p>그래서 이제 3일부터는 빠지겠지 했는데 안빠지는거에요 ..</p>
-        <p>그래서 내얼굴이잘못&amp;#46124;나 속상하고 그랬었어요 ..ㅠ_ㅠ</p>
-        <p>5일까지 계속부어있다가 오!!!!빠지기 시작했어요</p>
-        <p>그때부터 희망의 빛이 보였구요 !!스펀지도 답답하고 끈적거리고 불편해서 띄고싶었지만 붓기와 멍을 줄이기위해서 7일째되는날 띄었어용 ㅎㅎㅎㅎ 딱 거울을보는데 음 .. 부었긴 부었는데 뭔가 달라져있었어요 근데 그 뭔가가 뭔지는 저도잘 모르겠어요</p>
-        <p>일단은 옆광대가 확실히 확실히 아주확실히 줄었었어요</p>
-        <p>근데 45도광대는 부어있어서그런지 그대로인거같아서 슬펐죠 ..</p>
-        <p>그래서 지금은 45도광대한지 11일째 &amp;#46124;네용 음 지금도 아주 미세하게 빠지고있는거같구요 .. 지금봐도 옆광대는 확실히줄었는데</p>
-        <p>45도.. 모르겟어요 ㅠㅠ 줄긴줄었는데 왼쪽이 더부어있어요 ..</p>
-        <p>부은건지 왼쪽이덜깍인건지 .. 계속 왼쪽만 신경쓰니깐 더 왼쪽이 나와보이고 ㅠㅠ 힝</p>
-        <p>멋쟁이 원장님 질문1)45도 광대는 언제빠지나여 ..</p>
-        <p>그리구 몇일전에 잠수타다가 아무렇지않게 친구봤는데 모르더라구요 -_- 한편으론 티안나서 좋았는데 한편으론 개고생했는데 몰라주니 괜히 했나 생각도들고 ;;</p>
-        <p>근데 어차피 자기만족이니깐용 ^.^ 오호호호</p>
-        <p>제 얼굴에 적응이되서 그런지 부어있는지도 모르겠어요 ㅎㅎ</p>
-        <p>이제 11일째니 앞으로 계~~속 빠지겟죠 ? 안빠지진않겟죠 ...</p>
-        <p>원장님 말그대로 광대가 쏘옥 없어지는게 아니라 좀더 드라마틱 하게 부드럽게 되는거같아요</p>
-        <p>쏘옥 없어지게 하고싶지만 볼처짐도 무섭고 전신마취도 무섭고 입안절개도 싫고 ; 이거에 전 만족합니당</p>
-        <p>앞으로 계속거울볼때마다 이뻐지겟죠 !? ☞☜</p>
-        <p>후기 처음써보네요; 긴글읽어주시느랴 고생많습니당</p>
-        <p>이글 보시고 다른분들도 고민하시는거 조금이나마 도움되셨음해용</p>
-        <p>근데원장님 질문2) 볼안에 딱딱한거 피액인가 굳어있는거 언제없어저요 ㅠ그거때문에 광대가 더 튀어나와보이는거죠!?</p>
-        <p>굳은거 없어지면 광대 더 작아지죠?? 그리구 붓기는 짝짝이 로 올수잇는거죠 ?? 짝짝이로 깍은건아니겟죠 ㅠㅠ?←요기까지질문</p>
-        <p>궁금한 질문 끝 ~~</p>
-        <p>수고하세용 즐거운하루되세용 bye</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="283"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

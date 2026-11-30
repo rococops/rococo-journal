@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,16 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요ㅎㅎ 폰으로 적습니다</p>
-        <p>여태 광대 때문에 스트레슬 받다가 어제 병원에 내원을 했어요 5월 이벤트 때문에요</p>
-        <p>먼 경산에서 찾아와 상담받고 수술진행하려고했는데 원장님께서 광대가 문제가 아니라더군요ㅠ ㅠ 광대수술을 하더라도 별차이도없을 뿐더러 들어갈곳이 없어서 하더라도 만족못할게 90퍼센트 이상이라하시더라구요</p>
-        <p>광대가 문제가아니라 무턱이 심해서 광대가 나와보이는것 일뿐이라고 하셨어요</p>
-        <p>갑작스런 상담결과에 충격을 받고 다시 또 광대상담을 받았지만 원장님께서 솔직히 말해주셔서 다시 무턱수술상담으로 진행하고 수술준비완료하고 5분만에 수술끝나고 회복시간도 안가지고 저는 정신이 들어서 바로 경산에 왔습니다ㅎㅎ</p>
-        <p>어제 수술하고 오늘 밴드땠구요 진짜 마음에 들어요 광대도 먼가 안커보이구 ㅜㅜ괜히 무턱은 생각안해봐서 실리콘 크기를 좀 잘라돌라고 부탁드렸는데 괜히잘랐나봐요 ㅠ ㅠ 너무 지금 부은모습이 맘에드는데ㅠ 붓기가 빠지면 조금 작아질거란 생각에 괜히 말씀들을걸 후회되네요ㅠㅠ 하여튼 ^^ 감사합니다 정말 마음에 들어요!! 맘에들어서 후기까지 적고갑니다..</p>
-        <p>사진은 수술후 2일 째에요ㅎㅎ</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201605191592622885.jpg" alt="조0정님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="538"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">무턱성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=무턱성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

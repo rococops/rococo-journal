@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,18 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>수술하고 다음날 바로 글을 올렸었는데 또 한번 올려요 ^^</p>
-        <p>벌써 6일째가 됐어요~ 첫날은 불편한 점을 못 느꼈어요~</p>
-        <p>2일째 출근을 해야해서 모자에 마스크에 땡김이 까지 하고 출근했는데</p>
-        <p>학생들부터 선생님들까지 저를 못 알아보더군요ㅋㅋ트레이닝복에 큰 박스까지 들고 갔더니 청소해 주시는 분인줄 알고 '오늘도 학교를 깨끗히 빛내주라고 하시더군요 ㅠ 얼굴을 다 가리고 가서 이해는 합니다. 다른건 괜찮았는데 말하는게 불편해서 옹알이를</p>
-        <p>했죠~3일째부터 붓기 시작했는데 4일째까지 참다가 5일째에 스펀지를</p>
-        <p>어쩔수 없이 뜯었어요 ㅠ 학생들이 수업에 집중을 못 하더군요</p>
-        <p>멍은 눈밑에만 있고 세수는 정말 조심스럽게 하고 화장까지 했는데</p>
-        <p>눈썹부터 부어 있어서 아이라인을 그리는데 쌍꺼플도 약간 평면에 가까웠어요. 지금도 붓기는 마찬가지고 옆광대는 반듯해졌는데 45도 광대부터 콧볼에서 수평을 이루는 부위는 그냥 보면 수술전과 별 다를바 없이</p>
-        <p>옆으로 튀어나온 느낌? 왼쪽 오른쪽 번갈아 가면서 빠졌다 부었다 하는것 같아요. 오늘을 오른쪽 45도 광대가 더 나와보이고 부어있어요</p>
-        <p>애교필러를 얼마전에 했었는데 붓기땜에 사라졌고 눈꼬리 부분도 올라가 보여요. 내일 드디어 스테이플러 제거를 하는데 붓기가 빨리 빠졌음 좋겠어요^^수술전 보다 수술후에 홈피 방문을 더 자주하게 되네요~옆광대는 부드러워진게 느껴지는데 45도 광대가 빨리 붓기가 빠져서 달라진 모습을 보고 싶어요~^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="293"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

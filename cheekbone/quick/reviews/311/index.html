@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,18 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요.</p>
-        <p>저는 변형 광대축소술을 했구요,수술 받은지 9일이 지났네요.드디어 내일 출근이에요.혹시라도 수술한 티가 많이 날까봐 걱정 많이 했는데..지금 온 찜질하고 나서 보니 붓기가 많이 줄어 있네요.^^</p>
-        <p>웃는게 부자연스러운것을 제외하고는 평상시 제 얼굴이에요.</p>
-        <p>사실 어제까지는 얼굴이 너무 땡글 땡글해서 붓기가 안빠졌나?하고 생각했었는데..알고보니 회복을 위해서 이것 저것 챙겨먹은게 화근이라 2키로나 &amp;#51863;더라구요.수술후 먹을것에 제한이 없어서 그런가요..다 맛있더라구요~ㅎㅎ;;</p>
-        <p>수술직후에 아픈건 전혀 없었고 하루정도 눈이 감기지 않아 눈뜨고 자느라 고생했구요.ㅋ이&amp;#53969;날부터 붓기 시작해서 4일정도 부어 있었던 것 같아요.스템플러는 4일째 풀었는데요. 저는 이게 제일 아팠던 것 같아요;;쓰라리다고 해야 하나..</p>
-        <p>6일째 스펀지를 뗏는데 광대 부위 붓기와 전체적으로 미세한 노란멍만 있는 상태더라구요.그동안 얼음찜질을 열심히 했거든요. 그래서 큰 붓기는 거의 다 빠진것 같아요.출근을 앞둔 지금은 거의 퍼펙이네요~ 수술전에 붓기랑 멍이랑 걱정 많이 했었는데 선생님이 신경써주신 덕분인가봐요~감사드려요..^^</p>
-        <p>저도 여기에서 후기 읽고 했던 것이 붓기나 멍이라던지 비교해보고 관리하는데 도움이 되었구요.저도 다른 분들께 도움이 될까 해서 올려보아요.그리고 궁금증도 몇가지 있어요~~</p>
-        <p>리프팅을하고 꼬맨부위가 가끔씩 조여오는 느낌인데..진통제를 먹을 정도의 아픔은 아니고 짜증(?)나는 느낌입니다.어느정도 시간이 지나면 괜찮아진다고 하셨는데 리프팅한 부위가 느슨해지는건가요,아님 이 조이는 느낌에 그냥 길들여지는 건가요?</p>
-        <p>그리고.. 사우나와 땀을 흘리는 운동같은건 왜 못하게 하는지 궁금해요. ~땀을 흘리는건 노폐물이 배출되는건데.. 왜 안좋은 걸까요?</p>
-        <p>ㅎㅎ 궁금한게 많네요..^^;;</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="311"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

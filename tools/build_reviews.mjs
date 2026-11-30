@@ -21,6 +21,9 @@ function findSubName(catPath, subDir) {
 }
 
 // ── 개별 후기 페이지 ──
+// 후기 본문은 페이지에 넣지 않고 모아 두었다가 tools/lock_reviews.mjs --upload 로 서버(review_bodies)에 올림
+const REVIEW_BODIES = [];
+
 function generateReviewPage(r, cfg) {
   const root = '../../../../'; // {cat}/{subdir}/reviews/{num}/ → 4단계
   const reviewsListRoot = '../';   // → {cat}/{subdir}/reviews/
@@ -33,6 +36,7 @@ function generateReviewPage(r, cfg) {
   const photoUrls = r.photos.map((f, i) => `${PHOTO_BASE}${(i % 6) + 1}/${f}`);
   const imgHtml = photoUrls.map(u => `<img src="${u}" alt="${esc(masked)}님 후기 사진" loading="lazy">`).join('\n        ');
   const content = bodyHtml + (imgHtml ? '\n        ' + imgHtml : '');
+  REVIEW_BODIES.push({ num: r.num, html: content });
   const description = r.contents_text.slice(0, 140).replace(/\s+/g,' ').trim();
   const ogUrl = `${SITE_BASE}/${cfg.catPath}/${cfg.subDir}/reviews/${r.num}/`;
   const ogImage = photoUrls[0] || `${root}images/thumbnails/1-1.jpg`;
@@ -102,9 +106,7 @@ ${MEMBER_BAR(root)}
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        ${content}
-        </div>
+        <div class="paywalled" data-nosnippet data-review="${r.num}"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">${cfg.subName}에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="${root}counsel/online/?from=${cfg.subName}후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>
@@ -329,5 +331,9 @@ for (const [key, rows] of [...listingGroups.entries()].sort((a, b) => b[1].lengt
   mkdirSync(baseDir, { recursive: true });
   writeFileSync(join(baseDir, 'index.html'), generateReviewIndex(sorted, cfg), 'utf8');
 }
+
+// 본문 모음(_review_bodies.json, gitignore) — 공개 저장소라 절대 커밋하지 않음
+writeFileSync(join(ROOT, '_review_bodies.json'), JSON.stringify(REVIEW_BODIES), 'utf8');
+console.log(`후기 본문 ${REVIEW_BODIES.length}건 → _review_bodies.json (다음: node tools/lock_reviews.mjs --upload)`);
 
 console.log(`\n완료 — 신규 페이지 ${totalNew}건, 이미 있어서 건너뜀 ${totalSkipped}건, 목록 페이지 ${listingGroups.size}개`);

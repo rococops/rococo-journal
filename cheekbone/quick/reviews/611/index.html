@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,27 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>작년 9월쯤 수술한거같아요..3~4년 고민만 하며 수도없이 이곳에 들어와서 후기글만읽고 또읽고 ㅋㅋ</p>
-        <p>상담도 3번은 갔던거같아요..</p>
-        <p>코수술은 다른곳에서 몇년쯤전 받고 잘못되서 재수술받고 그런데도 콧구멍이 너무 이상해졌었어요..</p>
-        <p>40대나이인데도 광대가 있어서 없애고싶어 성형카페도 여기저기 많이 찾아 헤매다니고</p>
-        <p>그랬는데 신랑은 반대하고 정말 많은 고민하다가 간신히 허락받고</p>
-        <p>광대하는길에 콧구멍 비공내리기까지..</p>
-        <p>코애기는 안하고 수술받고 와서 신랑한테 무지 혼나긴했지만</p>
-        <p>너무너무 만족하고 지금은 저도 신랑도 만족해하고있어요..</p>
-        <p>광대하고나서 정말 가장많이 들은말이 인상좋아졌다..얼굴에 뭐 했냐?</p>
-        <p>예뻐졌다소리 많이 들었네요..</p>
-        <p>지금도 거울 볼때마다 좋은데 그때 지방도 같이 넣었었는데 살이좀 그때이후로 많이 빠져서 그때 넣은 지방이 좀 빠졌어요 ㅜㅜ</p>
-        <p>원래 제가 팔자주름이 심해서 귀족수술도 5년쯤전 해서 실리콘있는 상태인데도 팔자도 심하고 더 볼살이 채우고싶네요..</p>
-        <p>자가지방 넣었어도 1년쯤뒤 한번 더채워주면 좋다는얘기도 있던데 볼이랑 약간 돌출입이라서 아래턱에 지방채워 넣을수 있을까요?</p>
-        <p>살찌면 다시 붙긴하는데 찌우고싶진않구요 ㅋ</p>
-        <p>그거빼고는 오랫만에 보는사람들도 그러고 어딘가 변했다..예뻐졌다..</p>
-        <p>얼굴이 작아진거같다..칭찬들해주는데 광대수술했다는 상상은 아무도 못하더라구요..</p>
-        <p>너무 좋아요..적극 추천이예요..</p>
-        <p>고민하던시간이 아까워요 진작 그냥했어야했는데말이지요 ..</p>
-        <p>너무 감사해요~~왠지 조만간 또 찾아가 뵐거같은 느낌이네요 ㅋ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="611"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

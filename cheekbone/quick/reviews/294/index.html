@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,39 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 원장님!!^^</p>
-        <p>제가 저번에도 줄글로 후기를 남겼지만</p>
-        <p>뒤늦게 전후 사진을 올리러 또 들르게 되었습니다.</p>
-        <p>1월 말에 수술을 받았으니 이제 벌써 4달이 지났네요~~</p>
-        <p>지금까지 저는 부작용도 하나도 없고~ 너무 행복하게 지내고 있어요.</p>
-        <p>광대때문에 심했던 얼굴 비대칭도 굉장히 많이 개선이 되었어요.</p>
-        <p>(턱도 비대칭이 살짝 있어서 아직까지는 좀 신경이 쓰이는 수준..)</p>
-        <p>왼쪽이 수술 후, 오른쪽이 수술 전 사진이에요.</p>
-        <p>그런데 수술 전 사진을 밤에 찍고 또 화질도 안좋아서</p>
-        <p>좀 덜해보이는데 저 사진보다 사진 상 왼쪽의 광대가 더 심하게</p>
-        <p>튀어나와 있었어요..</p>
-        <p>제가 그당시에 다니던 학원 때문에 시간을 많이 뺄 수가 없어서</p>
-        <p>변형 말고 그냥 15분광대 수술을 받았는데요</p>
-        <p>시간이 많았더라면 변형으로 받을걸 그랬어요..ㅋㅋ</p>
-        <p>쪼끔 아쉬움이 남네요.</p>
-        <p>그래도 예전에 비하면 정말 비대칭이 개선이 많이 됐습니다^^</p>
-        <p>원장님께서 턱도 하신다면 ㅜㅜ.. 정말 원장님께 맡기고 싶을 정도로 무한신뢰에요..</p>
-        <p>아빠께서 정형외과 의사셔서 굉장히 걱정 많이 하셨는데요</p>
-        <p>수술 방법 들으시고는 크게 위험한 수술 아니라고 안심하셨어요.</p>
-        <p>아직까지 고민하시는 분들한테 정말 권해드리고 싶어요</p>
-        <p>저 3일만에 남자친구도 만났구요 ㅋㅋㅋ 학원도 다녔는데</p>
-        <p>눈썰미 좋은 사람도 그냥 얼굴이 부었구나~하는 정도에요.</p>
-        <p>그리고 일상 생활에 무리도 없었구요..</p>
-        <p>그래도 물론 수술은 수술이니까 약간의 통증은 있었답니다!</p>
-        <p>지금은 입도 완전히 잘 벌려지고 ㅋㅋㅋ 언제 했나 싶을 정도로</p>
-        <p>아무렇지도 않고 머리 사이에 있는 흉터도 안보여요.</p>
-        <p>원장님 넘 감사드려요~^^</p>
-        <p>다음 겨울방학때에는 무턱이나.. 아니면 변형 광대 다시 할까</p>
-        <p>생각중이에요 ㅋㅋㅋ 무턱은 필러먼저 맞아보고 어울리면 하려구요.</p>
-        <p>그럼 원장님 건강하세요&gt;&lt; 넘넘 감사드려요!!!!!</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20130603340395650.jpg" alt="헤헤님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="294"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

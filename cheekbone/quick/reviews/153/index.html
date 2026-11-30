@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,30 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>수술한지 벌써 한달이나 지났네요..</p>
-        <p>구정은 잘 보내셨는지요 ^^</p>
-        <p>연휴 전에 병원에 가서 원장선생님 뵙고</p>
-        <p>수술 잘되었다는 말씀에 안도하고 오랜만에 친척들도 만나고 맛난것도 많이 먹었어요 ㅋㅋ</p>
-        <p>저는 12월 20일에 수술했어요. 아침 9시에요 ..</p>
-        <p>광대는 변형15분으로 했고 눈은 5년전에 다른 병원에서 매몰로 했던게 풀려서 다시 매몰로 했네요 ^^</p>
-        <p>광대수술은 아무도 모르게 해야하는 거라서 할까말까 고민 많이했는데 그냥 해버렸어요. 그만큼 광대가 고민이라서 .. ㅜㅜ</p>
-        <p>다행히 저는 수술하고나서 스티로폼을 7일정도 붙이고 있어서 붓기나 멍이 별로 없었어요~ 원래 엄청 붓는 스타일인데...</p>
-        <p>한 2주까지는 붓기가 좀 있다가 그 후에는 하루가 다르게 빠지더라구요 ^^ 사라진 광대에 신경쓰느라 눈은 잘 보지도 않았는데</p>
-        <p>광대보다 눈이 더 잘된거 같더라구요 !! ㅋ</p>
-        <p>자연스럽고 붓기도 빨리 빠졌구요, 제가 다른 병원에서 5년전에 앞트임이랑 매몰 할 때 앞트임에 흉터가 생겨서 많이 속상했었는데.. 그 흉터도 자연스럽게 커버됐구요! 정말 만족스럽습니다 ^^</p>
-        <p>저는 매몰로했다가 풀려서 .. 겁나서 매몰로안하구 부분절개나 절개로 하려고 했는데 원장선생님께서 매몰로 해도 되는 눈이라고 하셨어요 ~ 매몰로 하길 정말 잘한거 같아요 ㅋㅋ</p>
-        <p>이번에 설에 내려갔을 때 친척들 아무도 모르고 친구들도 모르고 다들 원래 제 눈인 줄 알더라구요 .. ㅎ</p>
-        <p>수술하기전에 혹시라도 풀리면 어떡하나 하고 걱정이 가득했는데..</p>
-        <p>풀리면 1년이든 10년이든 다시 무료로 재수술을 해주시겠다는 말씀에 안심했어요 ^^ 그만큼 안풀리게 해주실 자신이 있다는거겠죠 !</p>
-        <p>무튼 눈깜짝 할 사이에 수술하고 한달이 지났네요 ..</p>
-        <p>4월달에 보톡스 한번 더 맞으러 병원 가는데 그때 선생님 뵙겠네요 ^^ 확실히 보톡스 맞구 한달 지나니까 턱이 갸름해 지는게 보여요 ! 살빠졌냐는 말 많이 듣습니다 ㅋㅋ</p>
-        <p>아, 그리구 기억하실지는 모르겠지만 처음 상담갔을 때 말씀드렸었는데 1년전 다른 병원에서 덜컥 코 수술을 하고 붓기가 다 빠진 지금 코를 보니.. 코가 좀 휘었더라구요 ... 코 모양도 붓기 빠지니까 만족스럽지 못하고 .. 원장선생님은 굳이 수술하지 않아도 될거같다고 하셨지만 ㅜㅜ 전 하고싶어서요 ....</p>
-        <p>4월에 갈 때 제 코좀 봐주세요 ^^</p>
-        <p>재수술하게 된다면 꼭 선생님한테 하구싶어서요 !!</p>
-        <p>마지막으루</p>
-        <p>2012 임진년 새해 복 많이 받으세요 ~~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="153"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

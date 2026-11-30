@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>로그인 — 로코코성형외과 김상호 원장</title>
-<meta name="description" content="수술후기 열람을 위한 로코코 저널 로그인.">
+<meta name="description" content="수술후기 열람을 위한 로코코 저널 카카오·네이버 로그인.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://journal.rococops.com/member/login/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -23,6 +23,13 @@
 .r-submit { width: 100%; padding: 1rem; background: var(--black); color: #fff; border: none; border-radius: 12px; font-size: .95rem; font-weight: 800; font-family: inherit; cursor: pointer; transition: all .15s; margin-top: .5rem; }
 .r-submit:hover { background: #222; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .r-submit:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; box-shadow: none; }
+.sns-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; padding: .95rem 1rem; border-radius: 12px; font-size: .95rem; font-weight: 800; font-family: inherit; text-decoration: none; margin-bottom: .7rem; transition: filter .15s; }
+.sns-btn:hover { filter: brightness(.96); }
+.sns-kakao { background: #FEE500; color: rgba(0,0,0,.85); }
+.sns-naver { background: #03C75A; color: #fff; }
+.sns-btn svg { flex: none; }
+.login-note { font-size: .78rem; color: var(--gray-600); line-height: 1.75; margin-top: 1rem; text-align: center; }
+.login-note a { color: var(--gray-600); font-weight: 700; text-decoration: underline; }
 .member-foot { text-align: center; font-size: .84rem; color: var(--gray-600); margin-top: 1.25rem; }
 .member-foot a { color: var(--accent); font-weight: 700; text-decoration: underline; }
 .member-help { text-align: center; font-size: .76rem; color: var(--gray-400); line-height: 1.7; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-100); }
@@ -60,7 +67,7 @@
       <div class="article-hero-text">
         <span class="eyebrow">MEMBER</span>
         <h1 class="article-title">로그인</h1>
-        <p class="article-summary">수술후기는 로그인 후 열람하실 수 있습니다.</p>
+        <p class="article-summary">수술후기는 카카오 또는 네이버로 로그인하시면 열람하실 수 있습니다.</p>
       </div>
     </div>
   </div>
@@ -70,19 +77,18 @@
   <div class="container">
     <div class="member-wrap">
       <div class="rsec">
-        <div class="r-group">
-          <label class="r-label" for="f-username">아이디</label>
-          <input class="r-input" type="text" id="f-username" autocomplete="username">
-        </div>
-        <div class="r-group">
-          <label class="r-label" for="f-password">비밀번호</label>
-          <input class="r-input" type="password" id="f-password" autocomplete="current-password">
-        </div>
-        <p class="r-error" id="err-login">아이디 또는 비밀번호가 올바르지 않습니다.</p>
-        <button class="r-submit" id="btn-submit">로그인</button>
-        <p class="member-foot">아직 계정이 없으신가요? <a href="../signup/" id="signup-link">회원가입</a></p>
-        <p class="member-help">아이디 또는 비밀번호를 잊으셨나요?<br>
-          <a href="https://pf.kakao.com/_xdBpRl" target="_blank" rel="noopener">카카오톡 상담</a> 또는 <a href="tel:02-2135-2702">02-2135-2702</a>로 문의해주시면 확인 후 재가입 안내를 도와드립니다.</p>
+        <p class="r-error" id="err-login"></p>
+        <a class="sns-btn sns-kakao" id="btn-kakao" href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.78 1.86 5.22 4.66 6.6l-.95 3.48c-.08.3.26.54.52.37l4.15-2.74c.53.07 1.07.1 1.62.1 5.52 0 10-3.48 10-7.81S17.52 3 12 3z"/></svg>
+          카카오 로그인
+        </a>
+        <a class="sns-btn sns-naver" id="btn-naver" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.27 12.84 7.46 0H0v24h7.73V11.16L16.54 24H24V0h-7.73z"/></svg>
+          네이버 로그인
+        </a>
+        <p class="login-note">처음 로그인하시면 회원으로 가입되며, <a href="../terms/" target="_blank">이용약관과 개인정보 수집·이용</a>(카카오·네이버 회원번호, 닉네임)에 동의하신 것으로 봅니다.<br>아이디·비밀번호·휴대전화번호는 받지 않습니다.</p>
+        <p class="member-help">예전에 아이디로 가입하셨던 분도 카카오 또는 네이버로 로그인해 주세요.<br>
+          로그인이 안 되시면 <a href="https://pf.kakao.com/_xdBpRl" target="_blank" rel="noopener">카카오톡 상담</a> 또는 <a href="tel:02-2135-2702">02-2135-2702</a>로 문의해 주세요.</p>
       </div>
     </div>
   </div>
@@ -97,44 +103,29 @@
 </footer>
 <script src="../../js/main.js"></script>
 <script>
-var API = 'https://rococo-journal-api.vercel.app/api';
+// 로그인은 저널 API 서버가 처리(카카오·네이버 → 서버 → /member/callback/ 으로 토큰 전달)
+var AUTH = 'https://rococo-journal-api.vercel.app/auth/';
 var params = new URLSearchParams(location.search);
-var returnTo = params.get('return') || '../../reviews/';
-document.getElementById('signup-link').href = '../signup/?return=' + encodeURIComponent(returnTo);
+var returnTo = params.get('return') || '/reviews/';
+if (!/^\/(?!\/)/.test(returnTo)) returnTo = '/reviews/'; // 사이트 안쪽 주소만
+var absReturn = location.origin + returnTo;
+['kakao', 'naver'].forEach(function (p) {
+  document.getElementById('btn-' + p).href = AUTH + p + '/start?return=' + encodeURIComponent(absReturn);
+});
 
-function doLogin() {
-  var username = document.getElementById('f-username').value.trim();
-  var password = document.getElementById('f-password').value;
-  var errEl = document.getElementById('err-login');
-  errEl.classList.remove('show');
-  if (!username || !password) return;
-
-  var btn = document.getElementById('btn-submit');
-  btn.disabled = true; btn.textContent = '로그인 중...';
-
-  fetch(API + '/member?action=login', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: username, password: password })
-  }).then(function (r) { return r.json().then(function (d) { return { status: r.status, body: d }; }); })
-    .then(function (res) {
-      btn.disabled = false; btn.textContent = '로그인';
-      if (res.status !== 200 || !res.body.token) {
-        errEl.textContent = res.body.error || '아이디 또는 비밀번호가 올바르지 않습니다.';
-        errEl.classList.add('show');
-        return;
-      }
-      localStorage.setItem('rococo_member_token', res.body.token);
-      localStorage.setItem('rococo_member_name', res.body.name);
-      location.href = returnTo;
-    }).catch(function (e) {
-      btn.disabled = false; btn.textContent = '로그인';
-      errEl.textContent = '오류: ' + e.message;
-      errEl.classList.add('show');
-    });
+var ERRORS = {
+  'cancel': '로그인을 취소하셨습니다.',
+  'not-ready': '로그인 준비 중입니다. 잠시 뒤 다시 시도해 주세요.',
+  'state': '로그인 시간이 지났거나 요청이 올바르지 않습니다. 다시 시도해 주세요.',
+  'provider-error': '카카오·네이버에서 정보를 받지 못했습니다. 다시 시도해 주세요.',
+  'db': '일시적인 오류입니다. 잠시 뒤 다시 시도해 주세요.'
+};
+var err = params.get('error');
+if (err) {
+  var el = document.getElementById('err-login');
+  el.textContent = ERRORS[err] || '로그인 중 오류가 발생했습니다. 다시 시도해 주세요.';
+  el.classList.add('show');
 }
-
-document.getElementById('btn-submit').addEventListener('click', doLogin);
-document.getElementById('f-password').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
 </script>
 </body>
 </html>

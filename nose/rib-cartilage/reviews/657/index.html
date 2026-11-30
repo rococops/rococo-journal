@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,32 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 원장님^^ 잘지내시죠?</p>
-        <p>( 제가 누군지는 아마 아실테지만 이름 언급은 삼가 부탁드려용ㅋㅋㅋㅋ ㅠㅠ )</p>
-        <p>수술 하실분들을 위해 후기 남겨드려요!</p>
-        <p>저는 작년 5월경 로코코에서 무보형물로 코수술 하였습니다. 이제 잔붓기도 다빠지고 거의 완벽히 자리잡은 14개월차 입니다</p>
-        <p>학창시절부터 제일먼저 수술하고 싶었던 부위가 코 였습니다만.....</p>
-        <p>코수술이 굉장히 위험한 수술이라는 항간의 이야기와 괜히 수술했다가 인상이 못되게 바뀌면 어떡하지... 라는 막연한 두려움때문에 늘 견적(?)만 받으러 다니고 수술은 포기하고 지내던게 어연 10년 이였습니다..ㅜㅜ</p>
-        <p>그러던 중 무보형물 수술법에 대해 알게되었고 더군다나 제가 신뢰하는 김원장님이 무보형물로도 수술이 가능할거라고 말씀해주셔서 바로 믿고 맡겼습니다!</p>
-        <p>제가 그동안 몸소 겪어왔던 신뢰도 높은 로코코 이기에 코수술을 바로 진행했지만 솔직히 그동안 했던 타수술에 비해선 많이 긴장하고 ㅠㅠ 내심 걱정도 되고.. 그랬던건 사실입니다. 수술전 동의서 쓸때 실장님께 이번 수술은 왜이리 긴장되는지 모르겠다고 넋두리하던게 생각나네용ㅋㅋ</p>
-        <p>각설하고 1년지나서 잔붓기까지 빠진 지금에서 보면 왜 10년동안 고민했을까 싶을정도로 코가 참 자연스럽고 예쁘게 잘된것 같습니다^^</p>
-        <p>제가 코수술할때 중점적으로 둔건</p>
-        <p>1. 최대한 자연스럽게</p>
-        <p>2. 정면에서 인상변화가 크지않고 측면에서 낮은 코끝이 오똑해질수 있게</p>
-        <p>요 두가지 였습니다!</p>
-        <p>저는 콧대는 있었으나 코 자체가 짧으면서 코끝이 낮고 매부리도 있었고 휘기도 많이 휘어있었는데</p>
-        <p>수술 후에 휜코는 거의완벽한 1자로 교정해주셨고 (수술직전에 원장님께서 휜코를 수술하면 휜건 남을거라 하셨는데 지금봐선 어디가 휘었는지 모를정도로 교정 너무 잘 해주셨어요!) 매부리는 매끈해지고 코끝은 정면 인상변화는 거의 없이 측면에서 봤을때 오똑하면서 콧대에는 보형물을 안썼기 때문에 미세하게 콧대에 굴곡이 있지만 이것 때문에 오히려 더 수술 안한 자연코 같아서 너무 좋았습니다.</p>
-        <p>요즘 잔붓기가 쫙빠지니 야외에서 햇볕쬐면 드리우는 미세한 콧대의 굴곡이 있은데 저는 왜 이게 귀여워보이는지;;;ㅋㅋㅋㅋㅋ</p>
-        <p>결론적으로 제가 딱 원하는 대로 수술해주셔서 넘 만족 스럽게 지내고 있습니다^^</p>
-        <p>사실 수술 초기에는 아무리 제가 신뢰하는 로코코에서 수술했어도 코수술 자체에 대한 두려움 때문에 작은 것에도 예민하고 걱정하고 후레쉬키고 콧구멍 막 쳐다보고....</p>
-        <p>붓기가 다른사람보다 심한것 같아서 나름 맘고생 했는데 ..</p>
-        <p>1년이 지난 지금 저의 마음은</p>
-        <p>‘ 코수술 참 잘했다. 첫수술이 로코코라서 다행이다 ’ 입니다^^</p>
-        <p>늘 예쁘게 해주시고 최선을 다해주셔서</p>
-        <p>감사합니다 원장님^^ ❤️</p>
-        <p>로코코에서 첫수술하시는 분들은 참 좋은 병원 골라서 다행입니다~~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="657"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

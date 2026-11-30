@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,20 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>코수술만 세번째인데</p>
-        <p>워낙코가 크고높은게 컴플렉스라 보형물안넣고 코작게 하고싶었어요</p>
-        <p>근데 보형물을 안넣다보니 옆모습이 울퉁불퉁 메부리코 처럼 되더군요 ㅠㅠ (첫번째수술은 실리콘깔앗엇고 두번째수술는 실리콘빼고 메부리깍앗엇는데 다시자란건가..모르겟어요 아무튼...)</p>
-        <p>여러번수술하다보니 스트레스도받고 이번이마지막수술이엿으면 싶엇어요</p>
-        <p>광대수술도 로코코에서 햇던터라 믿음이잇엇고</p>
-        <p>코수술상담갓엇을때 제 코의문제점을 잘알아주셔서 ㅋㅋ 바로 또 수술을 햇습니다..저는 코를줄여달라고 땡강아닌땡강을 부렷지만...코끝연골모으기로는 코크기가 줄어들지는 않는다고 말씀하시더라구요 ㅠㅠ(안되는건안된다고하시는 단호한샘..아시죠??ㅎㅎㅎ)</p>
-        <p>보형물없이 메부리깍고 코끝에는 귀연골쓰기로햇는데 원래잇던 연골그대로 놔두셧다고 하더라구요귀도 안쨋어요 ㅋㅋ회복할때편햇어요</p>
-        <p>광대할때도 그랫지만 워낙잘붓는편이라 이번에도 만만치않더군요 ㅋㅋㅋ 그래도 시간이 또 해결해주리라하고 믿고 기다렷습니다</p>
-        <p>경과보러다니면서 코수술 너무 잘됫다고 대기하시던 중국 환자분들이 자꾸 물어보셔서ㅜㅜㅋㅋ영어도잘못하는데 ㅋㅋ대답하느라힘들엇어요 (광대도 로코코에서햇다고 콩글리쉬영어로 홍보아닌홍보를햇다는...저잘햇죠 원장님ㅇㅅㅇ)</p>
-        <p>암튼 그렇게 인내의 시간이지나구 한달차인데요 한달차 경과보러갓어야햇는데 감기가 너무 심하게 걸려버려서 ㅠㅠ 일주째 못가고잇어요 감기나으면다겟습니다ㅠㅠ 코 보형물없이해서 그런지 다들 자연스럽다고 ㅋㅋㅋ자연스러운데 높아서 이쁘다고 보형물넣은거냐고 난리난리 ㅋㅋ 헤헤 넘넘 맘에들아요 원장님 추운데 감기조심하시구 경과보러갈때 뵐께요</p>
-        <p>항상 감사합니다 ^^</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201601201462576348.png" alt="hj님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="510"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">코재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=코재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

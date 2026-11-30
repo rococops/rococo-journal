@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,56 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>딱 2주가 되는 날입니다...</p>
-        <p>비대칭으로 인해 걱정으로 많이 했던 환자였는데 기억하실런지요</p>
-        <p>몇년전까지만해도 심하게 보이진 않았는데</p>
-        <p>30대이고 살도 빠지고 하다 보니</p>
-        <p>비대칭이었던 얼굴형이 두드러져</p>
-        <p>아무리 화장을 해도 가려지지가 않더군요</p>
-        <p>얼굴에 지방을 넣어야 하나, 피부에 레이저를 맞아야 하나</p>
-        <p>물광주사를 맞아야하나 별 고민을 다 하다가</p>
-        <p>얼마전부터 유심히 보았던 로코코 홈페이지에 매일 출첵을</p>
-        <p>하게 되었습니다..</p>
-        <p>우연히 예약이 잡혔고,</p>
-        <p>우여곡절끝에 착하고 친절하신 실장님과 면담후에</p>
-        <p>당일 수술을 하였습니다..</p>
-        <p>수술과정을 다른 분들이 너무 상세하게 후기를 쓰셔서</p>
-        <p>패쓰..</p>
-        <p>저는 직장 때문에 2일만에 테이프를 제거하였습니다..</p>
-        <p>4일째 되는날 원장님께서..</p>
-        <p>많이 부을거다..잔붓기도 오래 갈거다..하셔서</p>
-        <p>알고 있다..어쩔수 없다..라고 얘기를 했던 기억이 납니다..</p>
-        <p>5일째부터 안그래도 비대칭이었던 쪽 광대가 정말 많이 부풀어 올랐습니다..</p>
-        <p>그게 수술후에 피부 안에서 고이는 것이고, 시간이 지나면 흡수된다는걸 홈페이지에서 확인하고도</p>
-        <p>얼굴이 더 삐뚫어진건 아닌지 매일매일이 걱정이었습니다..</p>
-        <p>1주일이 지나고 큰 붓기를 빠지고나니 볼이 빵빵 해졌습니다..</p>
-        <p>옆광대 붓기는 여전하구요..</p>
-        <p>그러다 2주일이 되는 어제 아침...</p>
-        <p>우연히 알았습니다..</p>
-        <p>정면에서는 비대칭이 잘 표시가 나지 않게 된것을요..</p>
-        <p>아직 잔붓기가 있어 측면은 차이가 조금 나지만..</p>
-        <p>그나마 그것도 눌러보면 푹신한게 빠질것 같습니다..</p>
-        <p>수술하는 날 얼굴을 잘 들지 못하고 상담하고 가는</p>
-        <p>한 여학생을 봤습니다..</p>
-        <p>정말 광대가 너무 두드러져 보여..</p>
-        <p>진짜 컴플렉스겠구나 하는 마음이 전해졌습니다..</p>
-        <p>저는 지금껏 직장생활을 하며 그래도 화장하면 괜찮다는 말을 듣긴 했습니다...</p>
-        <p>하지만 나이가 들며 찾아오는 컴플렉스는 절 자꾸 자신감을 잃게 만들었답니다..</p>
-        <p>저도 성형을 결심한게 쉬운 결정은 아니었듯,</p>
-        <p>비대칭이 어느정도 교정될것을 아시면서도</p>
-        <p>저한테 교정안된다고 딱잘라 말하는 원장님께</p>
-        <p>성형이 단순히 수술만은 아닌, 그 이상의 것을 주는 행위이며</p>
-        <p>환자가 갖고 있는 수술실패의 두려움이나 그런 마음들을 읽고</p>
-        <p>그게 의사로서의 명성보다 결과와 만족도로서 보여주는</p>
-        <p>너무도 인간적인 것이라는 것을 다시 생각하게 되었습니다..</p>
-        <p>그리고, 예약이 꽉차서 수술날짜도 잡지 못할만큼 많은 환자를</p>
-        <p>상대하는데도 실장님과 특히 수술실 선생님들, 모든 직원이</p>
-        <p>원장님만큼 정말 친절하더군요..</p>
-        <p>2주후에 뵙겠습니다..</p>
-        <p>수술 결과와 함께...코수술 상담해 주세요~</p>
-        <p>명절 잘 보내세요^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="259"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

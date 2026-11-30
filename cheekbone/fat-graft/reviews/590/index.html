@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,77 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>오~래전부터 광대 컴플렉스를 가지고 있었던 여인입니다 ㅋㅋ</p>
-        <p>개인레슨을 하다가 주걱턱 수술을 하신 회원님이 너무 자연스레 잘되서 물어보면서 알게된 로코코와 로코코옆집? 강남 4월~ 이렇게 소개를 받았었습니다.</p>
-        <p>먼저 로코코옆집상담갔었는데 가격 흥정부터 하더라고요! 헐;;; 회원님께서 신경쓴다고 저 간다하셔서 제가 돈많은줄 알고 이것저것 갖다붙이셨드라고요! 나 돈 없는데;; ㅡㅡ^</p>
-        <p>이미 빈정상해서 로코코 발걸음을 옮겼습니다</p>
-        <p>로코코 원장님왈;;; 헐~ 광대해봤자 티도 안난다고~ 지방이식하라꼬! ~ ~</p>
-        <p>엄훠~오메! 진짜!! 전날 술마셔서 얼굴은 좋아죽겠는데 숙취때문에 좋아도 표정관리안됐어요! 머리속에선 딱따구리 두마리가 ㅡㅠ 마음은 지화자~덩실덩실~ ~</p>
-        <p>광대하려고 왔는데 지방이식하라고 하셔서</p>
-        <p>진짜 뭔가 홀린듯 예약금 내고 5월초에 시술받기로하고 나왔는데!</p>
-        <p>우선 세번째 상담 하기로 한 성형외과상담취소부터 바로 했네요;;;</p>
-        <p>다른곳은 견적 비용부터에 바빴는데</p>
-        <p>왜 저에게 고민거리를 ㅡㅡ+</p>
-        <p>원장님께서 할 필요없으니까 이야기안하신걸꺼야!</p>
-        <p>그것은 두둥 이마! 이것도 레슨하다가 회원님한테 이야기하다가 이마는 왜 안하냐고 저는 심부볼이랑 광대위쪽만 하는걸로 예약하고 왔거든요</p>
-        <p>전전날 전화와서 이마까지 같이 하기로!</p>
-        <p>그리고 이마거상술! 왜 같이 이야기 안주셨는지 ㅡㅠ 갑갑한 눈꺼풀이 눈을 깜박거리게해서 눈이 많이 피곤했었거든요!</p>
-        <p>너무 양심적이신거 같아요.</p>
-        <p>권할뿐 선택은 본인한테!</p>
-        <p>이런 영업마인드가 너무 끌려서 이시간에 글 남기네요. 저도 어찌보면 영업,서비스직종이라;; 정직이 신뢰라 생각하거든요.</p>
-        <p>서론이 길었죠? 로코코 수술보다 마인드가 너무 좋아요♥ ♥ 칭찬하고 싶었어요♥ ♥</p>
-        <p>이마거상술은 나중에 다시 상담해주세용♥</p>
-        <p>자~ 사진 보시면</p>
-        <p>1번사진 급하게 병원옷입고 찍었어요.</p>
-        <p>2번. 운동복입고 찍은게 수술후 한시간!</p>
-        <p>3번부터 수술 둘째날에 찍었어요!</p>
-        <p>눈부위에 붓기가 많지만</p>
-        <p>아프거나 쑤시거나 둘째날은 전혀 없었구요</p>
-        <p>제가 첫날 수술후 수업이랑 퇴근까지 바빴어요 ㅠ 퇴근하고 12시쯤 배가 너무고파서 라면먹고 잤어요 ㅡㅠ</p>
-        <p>2번째날 미안해서 죽을뻔했어요!</p>
-        <p>전날 라면먹고 자고!</p>
-        <p>3일 빨간날쉬는날이라 오후2시까지 먹고자고</p>
-        <p>소독하러 병원갔는데</p>
-        <p>영~ 해지셨다면서</p>
-        <p>붓기도 없다고;;;; ㅡㅠ 죄송해요!</p>
-        <p>라면안묵고 일상생활로 서서만 있었다면.ㅡㅠ ;;;</p>
-        <p>아무튼 사진보심</p>
-        <p>수술후도 그닥 붓지 않았어요!</p>
-        <p>개인레슨 두분만 제 얼굴 가까이 보셔서 눈치채셨고!</p>
-        <p>매의 눈을 가진 회원님 5분정도;;;</p>
-        <p>그리고 플라잉 강사가 ㅡㅠ 못와서</p>
-        <p>플라잉수업했는데 관자놀이 묵직한거 빼곤 전혀 문제없었어요!</p>
-        <p>오히려 혈액순환이 잘되서 그런지 퇴근할땐 붓기가 없었어요! 망할 라면! 지못미;; ㅡㅠ;;;</p>
-        <p>그리고 지방뺀 오른쪽허벅지 부분만 멍들어서 (샤워하다가 떨어져서) 테이핑해줬더니 훨~ 안아프다 좋아요! 이마에 붙여주신 테이프가 너무 간지러워서 ㅠ</p>
-        <p>제가 떼어내고 혹시나 불안해서 페이스 테이핑했어요. 좀더 리프팅되는 느낌이 있기는 헌데 괜찮겠쥬?</p>
-        <p>아무튼 얼굴전체지방이식!</p>
-        <p>눈두덩이랑 웃지만 않으면 티안나요!</p>
-        <p>허벅지도 안아파요!</p>
-        <p>제가 아는분들도 지방이식하셨는데</p>
-        <p>허벅지바깥쪽이 아닌 안쪽지방을 빼서</p>
-        <p>거의 못걸어다니시던데;;;</p>
-        <p>한달정도 운동쉬시는분도 계셨구요!</p>
-        <p>전 수업도 무리없이 했구요.</p>
-        <p>머리띵한건 있었지만</p>
-        <p>첫날빼곤 힘든건 없었어요(라면? ㅡㅠ)</p>
-        <p>마지막으로 원장님!</p>
-        <p>이마까지 이야기안해주신거~</p>
-        <p>이마거상술 ㅡㅠ 아쉽;;;</p>
-        <p>그래도 너무 영~ 해졌어요~ ~ ♥</p>
-        <p>실장님 말씀처럼~ 아직 붓기가 빠져봐야겠디만 이정도도 너무 좋고 행복해요♥</p>
-        <p>고맙습니다♥</p>
-        <p>9일 허벅지 실밥뺄때 뵙겠나이다~ 꾸박악</p>
-        <p>ps; 벗뜨 하나더</p>
-        <p>원장님 체력관리 잘하시는듯!</p>
-        <p>연휴가 피크인 특성상 완전 빡시실꺼같다는 ㅠ 약간 헬쓱해지신거빼시고는 눈초롱초롱! 바쁘신데도 일일이 다 설명해주시고!</p>
-        <p>솔직히 그러기 힘든데 ㅡㅠ</p>
-        <p>연휴 쉬시는날 푹쉬시고 담주에 뵙겠습니다!</p>
-        <p>전 다음후기때 투비컨티뉴~ ~</p>
-        <p>꼭 남기도록 노력하겠습니당♥ 꾸박♥</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20170504809783394.jpg" alt="방0이님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20170504809783394.jpg" alt="방0이님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="590"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">심부볼·관자 지방이식에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=심부볼·관자 지방이식후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

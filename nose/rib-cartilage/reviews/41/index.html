@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,21 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>김상호원장님께 늑연골 이용한 명품코성형으로 들린코 수술한 환자입니다. 느낀점.</p>
-        <p>일단 수술여부를 결정하는데 가장 중요한 것은 입니다.</p>
-        <p>여기서 실력이라 함은 집도의의 수술적 실력 뿐만 아니라 다른 부위와의 조화 등을 간파하는 미적 감각이라 하겠습니다.</p>
-        <p>먼저 수술적 실력은 안전한 마취와 적은 통증, 올바른 집도 방법, 수술 후 발생할 수 있는 부작용의 최소화 등 이며</p>
-        <p>미적 감각은 알다시피 환자 본인이 원하는 코의 모양과 의사가 전문인의 입장으로서 허용할 수 있는 코 범위내의 최적의 모양을 찾으며 다른 부위와의 조화를 꿰할 수 있음을 말합니다.</p>
-        <p>이러한 점들에 입각 했을때 김상호 원장님의 실력은 탁월합니다.</p>
-        <p>이러한 실력은 과 더불어 오랜 경험에서 나올 수 있다고 생각합니다.</p>
-        <p>두 번째로</p>
-        <p>사후관리와 환자 한명한명에 대한 care가 뛰어납니다.</p>
-        <p>수술 후 누구나가 그러겠지만 수술에 관한 여러가지 궁금한 점들이 생기게 마려입니다. 이러한 질문들을 집도의가 직접 세심하게 답변해 준다는 점은 환자에게 큰 힘이됩니다.</p>
-        <p>또한 수술 후 수술부위에 대한 관리 등이 뛰어나며 다른 병원들 보다 체계가 잘 갖춰져 있다고 생각됩니다.</p>
-        <p>마지막으로</p>
-        <p>수술을 생각하시는 분들.. 김상호 원장님을 선택하시면 후회 없으실 겁니다.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="41"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

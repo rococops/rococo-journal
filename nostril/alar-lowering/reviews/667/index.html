@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,22 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 원장님 12월 2일에 비공내리기 수술 진행한 ***입니다 ^^</p>
-        <p>이런 후기글은 태어나서 처음 써봐요. 그만큼 원장님께 너무 감사한 마음이 커서 글을 남기게 되네요.</p>
-        <p>저는 이미 오래 전 다른 병원에서 코성형을 한 상태였는데 콧구멍이 비대칭이라 스트레스를 많이 받았었어요. 사람들은 잘 모르지만 거울을 보거나 사진을 찍을 때마다 제 눈에만 저의 단점이 부각되어 보였었어요. 그래서 인터넷에서 성형 방법을 찾아보다가 비공내리기란 수술을 알게 되었고 원장님의 블로그 글만을 읽어도 전문성과 신뢰감이 느껴져 병원에 상담가게 됐어요.</p>
-        <p>저에게는 낯선 수술 방법이고 워낙에 안 좋은 후기들이 인터넷에 많이 있어서 겁도 났지만 원장님이 풍기는 인간성과 정직함 그리고 경험과 실력이 쌓인 자신감이랄까요. 짧은 상담이었지만 원장님을 믿어도 되겠다는 느낌을 받았고 상담 받은 그 날 당일에 바로 수술을 받게 되었어요.</p>
-        <p>그런데 제가 원래 혈관 찾기가 힘든 케이스이긴 한데 그날따라 몇 번을 시도해도 자리를 찾지 못해서 결국 국소마취로 수술을 진행하기로 했었어요. 수술 받으며 너무 두려웠는데 그 시간동안 옆에서 제 손 계속 잡고 계셔주었던 실장님께도 정말 감사드려요. 그렇게 무사히 수술이 끝났고 며칠간 콧속에 연고를 잘 발라야하는데 제가 2주차 되었을 때 듬뿍듬뿍 바르지 않고 콧속을 건조한 상태로 놓은 탓에 안에 딱지가 차고 말았었어요. 비공내리기 수술 하시는 분들 꼭 신경써서 연고 발라주세요!</p>
-        <p>제 잘못으로 콧 속 상태가 안좋아졌고 원장님이 방법은 연고를 계속 잘 발라주는 것 뿐이라고 하셨어요. 그래서 정말 일주일에 3통씩 써가며 2주간 열심히 관리한 끝에 콧 속에 딱지도 모두 떨어지고 이제 괜찮다고 일주일만 더 콧속 상처가 잘 아물수만 있도록 연고를 잘 발라달라는 원장님의 말씀을 듣고 너무 기뻤어요.</p>
-        <p>지금은 이제 수술한지 한 달하고도 일주일이 지났고 아직 붓기는 남아있는 상태이지만 제 주변사람들은 제가 수술한 걸 모를 정도로 저만 아는 붓기 정도예요.</p>
-        <p>그리고 비공내리기를 하면 코가 벙벙하게 보일 수도 있다고 하는데 제 경우에는 오히려 콧구멍이 잘 가려지고 대칭이 맞게 되니까 더 가지런한 인상으로 변한 것만이 확연하게 눈에 띄어요. 주변에서도 어딘가 세련되어 보인다는 말을 듣고 있어요.</p>
-        <p>그리고 제가 비염이 원래 있었는데 비공 내리기 수술을 하면 숨 쉬기 불편하다고들 하는데 전혀 못 느끼겠어요. 그리고 콧 속에 흉이 많이 져있다는 글도 많이 봤는데 제 경우에는 고개를 들어올리고 핸드폰 후레쉬로 비추어서 봐야만 살짝 보여요.</p>
-        <p>이런 수술을 빨리 알았다면 스트레스도 덜 받고 빨리 보완을 했을텐데 지금이라도 수술 받아서 비대칭이 좋아진 거에 만족을 크게 느끼고 있어요.</p>
-        <p>제가 이렇게 후기글을 남기게 되는 건 원장님에 대한 감사함도 있지만 비공내리기에 대한 부정적인 글만을 보고서 용기가 안 나 계속해서 비대칭에 들려있는 콧구멍에 스트레스 받고 계실 분들에게 좋은 참고가 되었으면 해서요.</p>
-        <p>물론 아무리 수술을 잘 하는 병원이라고 해도 개인마다 수술 결과와 만족도가 달라서 반드시 이곳에서 하면 모두가 수술이 잘 될거라고 보장할 순 없어요. 그렇지만 비공내리기 수술에 대한 인터넷의 나쁜 글만을 보고 판단해서 단점을 개선할 좋은 기회를 놓치지 않으셨으면 해요. 여러 병원에서 상담을 하고 더 다양한 후기를 읽어보시고서 판단하셨으면 좋겠어요. 저도 워낙 정보가 없는 상태에서 수술을 한 거라 많은 용기가 필요했어요.</p>
-        <p>다시 한 번 선천적으로 비대칭이기도 했던 콧구멍을 최대한 대칭이 맞도록 신경써서 수술해주신 김상호 원장님께 정말 감사드리고요. 거울을 보면 정말 원장님의 섬세한 눈썰미와 그에 따르는 실력이 느껴져요^^ 처음부터 로코코를 알아서 코성형을 이곳에서 했다면 제 코 모양이 지금보다 더 예쁘지 않았을까란 생각까지도 듭니다^^</p>
-        <p>이제 2월 초에 한 번 더 방문하기로 했는데 그때가지도 관리 잘 해서 이상 없이 갈게요. 병원을 찾는 사람에 대한 원장님의 진심과 뛰어난 실력이 더 많은 사람들에게 이로움으로 전해지길 응원합니다~^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="667"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">비공내리기에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=비공내리기후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

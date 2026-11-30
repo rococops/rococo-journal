@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,12 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>저1/8일에 눈매교정, 앞트임, 뒷트임 했었던손민지에요ㅎㅎㅎ 막상 쓰려니까 쑥스럽네요 ㅎㅎ</p>
-        <p>눈매교정도 너무 꼼꼼하게 해주셔서 감사해요! 수술시간 한 2시간정도 걸린것같죠ㅜ</p>
-        <p>전 수술도중에 한숨쉬시던 소리가 기억나요ㅜ 지금은 이마에 힘도 안주고 뜰수 있어서 너무 편해서 좋아요!! 묻혀 있던 속눈썹도 나와서 좋구요ㅠ 눈동자도 이제 잘 보여서 좋아요~! 쌍커풀 라인도 너무 예쁜것같아요~ 제 눈에 잘 어울리는것같아요~(붓기가 아직 다 빠지지않았지만~)</p>
-        <p>그리고 사실, 뒤트임 할때도 정말 고민많았거든요, 근데 선생님의 절대 안붙는다는,확신에 찬 말과 신뢰감있게 생기신 외모때문에 했거든요, 근데 진짜 후회안해요, 눈도 길어졌고 많이 커져서 너무 좋아요~!! 제 눈이 아닌 것 같은 느낌?? 뒤트임 흉도 없고 진짜 절대로 안 붙을 것 같아요!! 앞트임도 흉도 없고 진짜 무한번 감사하다는 말쓰드려요~~♡ 새해福많이많이 받으시구요~ 일주일뒤에 뵈요~!! 겨울쯤에 저희 언니도 잘 부탁드려요!!</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="9"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">눈매교정술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=눈매교정술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

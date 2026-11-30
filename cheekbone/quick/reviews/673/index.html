@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,19 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>제가 2017년 2월에 수술을 받았으니, 3년이 좀 더 지났네요. 사실 오래 전에 받은 수술이라 상세한 수술 및 회복과정에 대한 후기는 들려드릴수가 없구요.. 한가지 분영한건 자연스러운 광대수술은 이곳에서 받아야한다는 겁니다!</p>
-        <p>저는 광대가 튀어나온게 싫었지만, 또 광대가 너무 없으면 얼굴에 입체감이 없어 부자연스러울 것 같다고 생각했습니다. 제가 외모 컴플렉스 때문에 쌍커플,코,광대수술을 했는데요 아이러니하게도 저는 자연스러움을 추구합니다..ㅎ 그래서 제 지인들은 너는 수술한 곳이 많은데도 자연미인 같다는 얘기를 많이합니다ㅋ</p>
-        <p>제가 지금껏 수술한 곳들 중에서 로코코에서 받은 광대수술에 대한 만족도가 가장 높고, 100점 만점에 99점 드릴 수 있기에 이렇게 태어나 처음으로 수술후기를 쓰게 되었네요.</p>
-        <p>제가 만족하는 첫번째 이유는 자연스러움입니다. 수술결과가 인위적이지 않고 자연스러움은 물론, 뼈를 건드는 수술임에도 불구하고 최소범위에 최소절개로 이루어져서인지 회복과정도 꽤 티가 안났습니다. 남친을 수술하고 2주만에 만났는데, 그는 아직도 제가 그때 광대수술한걸 모릅니다.. 그저 살이쩠나? 요즘 이쁘다? 이정도 반응이었죠ㅋ</p>
-        <p>제가 만족하는 두번째 이유는 원장님의 마인드입니다. 저는 수술결과만 보면 눈,코,광대 모두 만족하지만, 상담부터 사후관리까지 전 과정에 거쳐 가장 꼼꼼하고 신뢰가는 분이 이곳 김상호 원장님이었습니다. 뭐 이거는 상담만 받아봐도 직접 느낄 수 있을거라 생각되니 긴말하지 않겠습니다</p>
-        <p>한가지 아쉬운 점은 심부볼지방이식 때문입니다. 수술직후에는 사실 만족도가 굉장히 높았습니다! 광대라인이 굉장히 부드러워짐은 물론 동안이 되어버러서 넘나 좋았죠! 근데 2차이식까지 하고나서 급 다이어트에 돌입했더니 온몸의 살들과 함께 볼살도 금세 실종되어 버렸습니다ㅠ 물론 이게 수술이 미진해서거나 원장님의 부족함 때문이 아닌건 잘압니다. 그저 막 100점 드리기는 좀 그렇고, 어쨌든 지방이식의 한계성에 대해 아쉬운건 있으니 1점을 깎아보았습니다..ㅎ</p>
-        <p>그러니 여러분 자연스럽고 티안나는 광대를 원하신다면 주저하실 필요 없습니다! 근데 지방이식 하실거면 다이어트부터 하고 오십시오. 저는 지방 뽑을 허벅지살만 조금 남겨두고 다이어트해서 조만간 심부볼 지방이식하러 다시 올겁니다! 우연히 2017년때 사진을 보았는데 (비록 다이어트 전일지라도) 그때가 제 리즈시절앴더라구요. 리즈갱신 하러 다시 오겠습니다ㅎㅎ</p>
-        <p>사진은 1)수술 전날 2)1개월후 3)3개월후(리터치1개월후) 입니다</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20200328821716126.jpg" alt="코코님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20200328821716126.jpg" alt="코코님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_20200328821716126.jpg" alt="코코님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="673"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

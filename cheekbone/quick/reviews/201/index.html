@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,84 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>8월 9일 목요일 오전에 했고 지금 8월 16일 새벽 1시네요</p>
-        <p>변형아닌 그냥 15분 광대로 딱 일주일 지난 후기입니다 'v'</p>
-        <p>전 부모님과 함께 살고있어서</p>
-        <p>정말 극비리에 수술을 해야했습니다</p>
-        <p>수술을 무서워하시는 부모님 반대가 정말 심해서;</p>
-        <p>목요일 오전 11시에 수술들어가서</p>
-        <p>정신 말짱하게 다 차리고보니 1시더라구요</p>
-        <p>약국이 병원과 걸어서 5분정도 좀 멀던데</p>
-        <p>씩씩하게 제가 걸어가서 약도 처방받고 잘 귀가했습니다</p>
-        <p>와 근데 마취과정 너무 신기했어요</p>
-        <p>갑자기 제가 사라지는듯한 느낌?</p>
-        <p>저라는 존재가 세상에 사라져서</p>
-        <p>혼자 나는 누구? 여긴 어디? 이러면서</p>
-        <p>우주여행하듯이 둥실둥실 떠다니다가</p>
-        <p>오락실에있는 오토바이게임처럼! ㅋㅋㅋ</p>
-        <p>미래도시에서(??) 스포츠카를 타구 엄청 씬나게</p>
-        <p>스피드를 즐기는 꿈을 꿨네요 ㅋㅋㅋㅋㅋ 재밌었어요!</p>
-        <p>그러면서 중간중간에 제 얼굴 전체에 소독약 범벅하시던 느낌도 기억나고</p>
-        <p>눈뜨시면 따가워요 눈뜨시면 따가워요 말씀하시는 것도 다 기억나고</p>
-        <p>펜자국이 하두 안지워진다는 후기를 봐서</p>
-        <p>제가 웅얼대면서 '펜자국이 오래 갈까요?' 질문 했던것도 기억나네요</p>
-        <p>제가 말을 해서 그런지, 전 펜자국이 없던데 ㅎㅎ</p>
-        <p>깔끔하게 지워주셔서 감사해요!</p>
-        <p>수술직후 얼마나 부을지 잘 모르겠고</p>
-        <p>민망한데 전철타고 잘 돌아올수 있을까 걱정해서 친구차 타고 간건데</p>
-        <p>뭐 마스크쓰고 머리카락으로 가리면</p>
-        <p>전철타고 귀가는 가능한 정도같아요</p>
-        <p>통통한 스펀지를 얼굴에 붙일거라 생각했는데</p>
-        <p>파스처럼 얇은 '_' 접착력이 엄청 강한</p>
-        <p>스티커를 붙여주시더라구요</p>
-        <p>그래서 수술끝나고 그냥 활보하고 다녔어요 동네정도는 ㅎㅎ</p>
-        <p>목요일에 수술하고</p>
-        <p>그날 친구네서 잤습니다</p>
-        <p>수술전에 몇일전부터, 친구네서 고기궈먹다가 자고오겠다며</p>
-        <p>밑밥을 많이 던져놨어요.... (엄마미안...)</p>
-        <p>친구네서 푹 쉬고</p>
-        <p>딱 24시간 지난 뒤인</p>
-        <p>금요일 점심에 집에 들어왔어요</p>
-        <p>24시간만에 스티커 뗐네요</p>
-        <p>암튼 양쪽 관자놀이쪽에</p>
-        <p>3개씩 박힌 호치케스(?)가 가장 관건이었어요</p>
-        <p>붓기도 별로 없고 다 좋은데</p>
-        <p>자식 머리에 호치케스 3개씩 두둥- 하고 박혀있으면</p>
-        <p>부모님 거품무시니까 '_';;;;</p>
-        <p>이 자국을 가족들한테 안들키려고</p>
-        <p>금토일요일은 괜히 눈도 잘 안마주치고 지냈네요</p>
-        <p>자국 가리려고 헤어밴드도 하고 ㅎㅎ</p>
-        <p>월요일에 병원가서 호치케스 풀고 아주 후련했어요</p>
-        <p>근데 확실히 일요일부터 잔붓기가 좀 느껴지네요!</p>
-        <p>스티커를 너무 일찍떼서 그런것같아요</p>
-        <p>제가 피부가 얇은 편이라</p>
-        <p>평소에 아무리 야식을 하든 펑펑 울든 푹 자고일어나든</p>
-        <p>붓기라곤 거의 못느끼고 살아와서</p>
-        <p>수술 붓기도 금방 사라질거라고 생각했는데</p>
-        <p>이제 목요일로 넘어가는 일주일짼데도</p>
-        <p>양쪽 광대부분와 양 볼에 잔붓기가 있어요!</p>
-        <p>이게 얼마나 오래가나요 원장님?~</p>
-        <p>가만히 있으면 괜찮은데</p>
-        <p>엄청 겔겔 웃을땐 표정이 어색하네요</p>
-        <p>빵터져서 웃으면 안되겠어요 ㅋㅋㅋㅋㅋㅋ</p>
-        <p>그리고 경락 받은줄로만 아는 가족과 친척들은</p>
-        <p>얼굴이 좀 부으니 훨씬 어려보이고</p>
-        <p>훨씬 이뿌다고 하시네요 'v'</p>
-        <p>아 그리고 얼굴형 진짜 ...................최고에요</p>
-        <p>저 진짜 엉엉ㅠㅠ 과거에ㅠㅠ 엉엉ㅠㅠ</p>
-        <p>비용이나 시간이나 다 안되서</p>
-        <p>변형광대를 쓰라린 마음으로 포기하면서</p>
-        <p>미리 막 큰기대말고 실망하지말자고ㅠㅠ</p>
-        <p>마음가짐 다하고 수술받은건데</p>
-        <p>얼굴형 짱이에여ㅠㅠ 하 감사합니다 원장님진짜</p>
-        <p>심지어 제 45도광대까지 좀 줄어든것같은데,</p>
-        <p>제가 옆광대를 45도광대로 오해했던건가..?</p>
-        <p>수술받은거 아는 친구들은 다들 ('0')b 하네요 ㅎㅎ</p>
-        <p>저 너무 쉽게 금방 예뻐지는거보고</p>
-        <p>자기들도 성형하고싶다고 하네요진짜</p>
-        <p>..... 위에 말 정말 광고글같네요</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="201"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

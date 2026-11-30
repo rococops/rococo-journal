@@ -547,7 +547,7 @@ body{overflow-x:hidden}
       </div>
       <div class="card">
         <div class="consult-toolbar">
-          <input type="text" id="member-search" placeholder="이름·아이디·연락처 검색" style="padding:.45rem .7rem;border:1.5px solid var(--gray-200);border-radius:8px;font-size:.8rem;font-family:inherit;min-width:200px">
+          <input type="text" id="member-search" placeholder="닉네임 검색" style="padding:.45rem .7rem;border:1.5px solid var(--gray-200);border-radius:8px;font-size:.8rem;font-family:inherit;min-width:200px">
           <div class="consult-toolbar-right">
             <button class="btn-sm" id="reload-members-btn">↻ 새로고침</button>
           </div>
@@ -1178,32 +1178,30 @@ function renderMembers() {
   const wrap = document.getElementById('members-wrap');
   const q = (document.getElementById('member-search').value || '').trim().toLowerCase();
   const rows = membersCache.filter(m => !q
-    || (m.name || '').toLowerCase().includes(q)
-    || (m.username || '').toLowerCase().includes(q)
-    || String(m.phone || '').includes(q.replace(/-/g, '')));
+    || (m.name || '').toLowerCase().includes(q));
 
   if (!rows.length) {
     wrap.innerHTML = '<p class="empty-state">' + (membersCache.length ? '검색 결과가 없습니다.' : '가입한 회원이 없습니다.') + '</p>';
     return;
   }
 
+  const PROV = { kakao: '카카오', naver: '네이버' };
   wrap.innerHTML = '<table class="data-table"><thead><tr>'
-    + '<th>아이디</th><th>이름</th><th>연락처</th><th>이메일</th><th>가입일</th><th></th>'
+    + '<th>로그인</th><th>닉네임</th><th>가입일</th><th></th>'
     + '</tr></thead><tbody>'
     + rows.map(m => '<tr>'
-        + '<td>' + esc(m.username) + '</td>'
+        + '<td>' + esc(PROV[m.provider] || '-') + '</td>'
         + '<td>' + esc(m.name) + '</td>'
-        + '<td>' + esc(fmtPhone(m.phone)) + '</td>'
-        + '<td>' + esc(m.email) + '</td>'
         + '<td>' + (m.created_at ? m.created_at.slice(0,10) : '-') + '</td>'
-        + '<td><button class="btn-sm btn-sm-danger" onclick="deleteMember(\'' + m.id + '\',\'' + esc(m.username) + '\')">삭제</button></td>'
+        + '<td><button class="btn-sm btn-sm-danger" onclick="deleteMember(\'' + m.id + '\')">삭제</button></td>'
       + '</tr>').join('')
     + '</tbody></table>'
     + '<p style="font-size:.75rem;color:var(--gray-400);margin-top:.75rem">총 ' + rows.length + '명</p>';
 }
 
-async function deleteMember(id, username) {
-  if (!confirm('회원 "' + username + '"을(를) 삭제하시겠습니까?\n삭제 후 해당 환자분은 같은 연락처·이메일로 재가입할 수 있습니다.')) return;
+async function deleteMember(id) {
+  const target = membersCache.find(m => m.id === id) || {};
+  if (!confirm('회원 "' + (target.name || '') + '"을(를) 삭제하시겠습니까?\n삭제 후 그분이 다시 카카오·네이버로 로그인하면 새 회원으로 가입됩니다.')) return;
   try {
     const res = await fetch(MEMBER_API + '?action=admin-delete', {
       method:'POST', headers:authHead({'Content-Type':'application/json'}), body: JSON.stringify({ id })

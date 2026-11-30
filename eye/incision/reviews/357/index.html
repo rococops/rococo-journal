@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,41 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>뒷트임 수술했어요~~</p>
-        <p>사실 뒷트임은 몇년을 고민하다가 한 수술이예요</p>
-        <p>다시 붙거나 흉터가 진다는 등 워낙 말이 많은 수술이잖아요</p>
-        <p>그런데 원장님 글들을 보면서 신뢰가 생겼어요</p>
-        <p>얼굴도 한번 못본 원장님을 믿고 수술을 받았어요</p>
-        <p>결과는 대만족! 눈 가로 길이가 너무 짧은 눈이라 답답했는데</p>
-        <p>1년이 되가도록 붙지도 않고 눈도 훨씬 시원해보이고~</p>
-        <p>여기서 끝이라면 후기를 안썼을지도 몰라요^^</p>
-        <p>몇일 전에 재수술을 받고 왔어요</p>
-        <p>그리 티가 나거나 큰 문제가 있던 것은 아니였지만</p>
-        <p>아무래도 눈이다 보니 사람을 볼때 가장 먼저 마주치게 되는 곳이고</p>
-        <p>제가 민감하게 반응하는 부분도 있겠지만 신경이 쓰이더라구요</p>
-        <p>홈피에 상담글을 올리니 내방하라는 답메일을 보내주셔셔</p>
-        <p>예약을 하고 내방했습니다.</p>
-        <p>그랬더니 상담하고 당일날 바로 수술해주시더라구요</p>
-        <p>(잘생긴 외모 만큼이나 성격이 호탕하신듯^^)</p>
-        <p>금요일에 수술하고 월요일 현재 출근해서 일 잘하고 있습니다^^</p>
-        <p>수술하기전에 지방에 회사가 있어서 금요일도 월차를 쓰고 간거라</p>
-        <p>월요일까지 월차를 쓰기는 좀 그렇고, 출근하는게 걱정이었죠</p>
-        <p>걱정되는 기색을 느끼셨는지... 티가 하나도 안나게 수술해주셨어요</p>
-        <p>수술하고 거울 보는데 깜짝 놀랐습니다.(정말 하나도 티가 안났어요!)</p>
-        <p>그래서 그냥 당당하게 여기저기 막 돌아다녔구요</p>
-        <p>티 안나게 해주신다고 실밥도 짧게 해서 그냥 보면 속눈썹처럼...</p>
-        <p>그래서 그런지 실밥 풀때 원장님께서 직접 해주신다더라구요</p>
-        <p>번거로우실텐데 참 고마웠죠^^</p>
-        <p>그리고 밤에 문자도 왔답니다. 수술하느라 고생 많았다면서...</p>
-        <p>정말 감동ㅠㅠㅠㅠㅠㅠ 갈때마다 직원들도 다들 친절하시고</p>
-        <p>정말 고마움과 감동의 연속이었습니다.</p>
-        <p>원장님 믿고 수술하길 잘한거 같아요^^</p>
-        <p>다른 수술도 고민중인데, 한다면 로코코에서 할거예요</p>
-        <p>그만큼 신뢰가 가는 병원이니까요.</p>
-        <p>로코코 직원분들, 원장님, 모두들 오늘도 좋은 하루 보내세요~^^</p>
-        <p>감사합니다.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="357"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">트임성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=트임성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

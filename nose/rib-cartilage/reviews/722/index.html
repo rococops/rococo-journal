@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,61 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>10년 전 대학생 때 15분 광대, 변형 광대를 따로 하고</p>
-        <p>지방이식을 위해 다시 로코코를 찾았습니다.</p>
-        <p>사실 몇 년 전 오랜 숙원이던 사각턱수술도 했는데</p>
-        <p>이 병원도 김상호원장님께 예전에 여쭤보고 추천해주셔서 선택했어요.</p>
-        <p>그만큼 15분 광대 수술 후 만족도가 좋았고,</p>
-        <p>원장님에 대한 신뢰도가 높았단 말이겠죠..</p>
-        <p>턱수술을 하니 갸름해져서 좋았지만</p>
-        <p>갈수록 살도 같이 빠지면서 얼굴이 너무 빈곤해보이기 시작했고</p>
-        <p>저의 또다른 숙원... 꺼진 이마 때문에도</p>
-        <p>여기저기 지방이식 상담을 다녔습니다.</p>
-        <p>서울에도 여러군데 다니고,</p>
-        <p>제가 살고있는 대구에도 여러군데 가보고.</p>
-        <p>사실 이때까진 로코코 생각을 못했어요.</p>
-        <p>너무 오래 되기도 했고,</p>
-        <p>로코코하면 대표적으로 광대만 떠올랐거든요.</p>
-        <p>갑자기</p>
-        <p>자연스럽고 예쁘게.. 광대 수술 해주셨던</p>
-        <p>김상호원장님이 떠올랐고,</p>
-        <p>그때처럼 블로그를 이리저리 읽어가며</p>
-        <p>그때는 눈에 들어오지도 않던</p>
-        <p>심부볼 지방이식을 새삼 알게되었습니다.</p>
-        <p>이게 나한테 효과적이라고 하시면</p>
-        <p>당장 하고싶다. 고 생각하며</p>
-        <p>상담 예약을 잡았습니다.</p>
-        <p>상담 후</p>
-        <p>다행히(?) 제 얼굴에 1순위는 심부볼 지방이식이라 하셨고,</p>
-        <p>정말 슬프게도 이마는 몸에 살이 많이 없어서 현재 못한다고 하셨어요.</p>
-        <p>대구에는 더 싼 비용으로</p>
-        <p>이마 등 얼굴 전체 지방이식이 가능하다는 곳이 있었지만</p>
-        <p>이번에도 원장님에 대한 믿음으로</p>
-        <p>심부볼만 며칠 뒤 바로 수술을 잡게 되었습니다.</p>
-        <p>심부볼 지방이식 하고 난 후</p>
-        <p>일주일까지는 붓기때문인지</p>
-        <p>볼에 살이붙은건 좋은데 광대가 커보이는것 같아 걱정도 했는데</p>
-        <p>일주일이 좀 더 지난 지금은 붓기가 어느정도 빠지면서, 만족하고 있어요.</p>
-        <p>빈곤해보였던 이마부분과 볼쪽에서</p>
-        <p>볼은 해결이 된 것같아 감사함에</p>
-        <p>글을 적습니다..</p>
-        <p>사실 저는 턱수술이라는 큰 수술을 했음에도</p>
-        <p>수술은 항상 떨리는 것이기에</p>
-        <p>지방이식도 부작용이나 흉터 등 관련해서</p>
-        <p>매우 걱정하고 많이 고민해왔는데요,</p>
-        <p>왔다갔다 교통비도 만만치많은데도</p>
-        <p>수술 결과를 생각했을 때</p>
-        <p>하게된 선택이었어요.</p>
-        <p>이제 경과보고 두달 후 2차때 보자고 하셨는데</p>
-        <p>그때까지 이마를 위해 살찌워보겠습니다..</p>
-        <p>살이 안찌는 체질이라 힘드네요.</p>
-        <p>요즘은 나이가 들면서</p>
-        <p>그래도 배에는 찌고 있는데</p>
-        <p>뱃살로는 안하신다니 안타깝네요..</p>
-        <p>아무튼</p>
-        <p>고민 하나를 안전히 해결해주셔서 감사합니다 선생님.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="722"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

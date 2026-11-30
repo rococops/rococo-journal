@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,25 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>저는 변형 + 비절개 눈매교정+ 아큐?했어요.</p>
-        <p>한국말 조금 많이 서툰점 이해해주세요. 수술전 이곳에서 도움을 많이받아서 부끄럽지만 싸봐요.</p>
-        <p>광대는 워낙 후기도많고 선생님께서 워낙 유명하시고 잘하시니깐 (아프기는 진짜 안아퍼요 마취때는 이상한느낌에 슬라임안에서 들어가서 왔다갔다하다가 중간에 옆으로 고개돌리세요 하는말이 기억나요. 혼자 중얼거리는거같다가 끝났어요.수술당일날 약간 욱씬거리지만 안아파요 사랑니 뽑을때보다 훨씬안아파요.입도 잘벌어져서 저녁에 살살 샌드위치먹었어요.)</p>
-        <p>비절개눈매교정 1일 쓸게요. 첫번째사진이 수술전 두번째 회복실에서 누워서 3번째 수술 다음날 일어나자마자 이예요.</p>
-        <p>다른병원에서 쌍카풀한지 10년이넘었는데 짝짝이에 소세지 눈이라고하나요.. 나이들으면서 쳐지기까지하고</p>
-        <p>타투까지해서 더이상해지고, 중요한날에는 속눈썹을 붙여야했어요. 괜히 재수술했다가 더 망치지않을까 겁나서 생각도 안하고있었어요. 원장선생님하고 상담받으면서 정말 저도모르게 &quot;근데 제눈..&quot; 말해버렸어요 이상한 쇠같은 펜처럼생긴거로 라인잡아서 보여주시고 솔직하게 말씀해주시고 무슨용기인지 눈매교정해버렸어요.계획에 없었던거였는데.. 지금아니면 못고칠것같단생각에 원장님께 받던지 아니면 계속이대로 살던지 생각에요. :ㅇ 잘한선택이였어요.</p>
-        <p>오히려 교정전에 사진이 수술후에 부은사진같으지요? 정말 안아프고 부으지도않고(자고일어나서 부은정도) 벌써 이뻐요. 제일 걱정했던 눈안에 밖에 멍도 안들었어요 사진에 약간 멍같이 보이는건 펜자국이예요.</p>
-        <p>더 기다렸다가 써야하는데 하루밖에 안지나서.. 너무너무 신기해서 또 기뻐서 안쓸수가없어요. 지금 자고일어나서 새볔에 쓰는데 거울보는데 어제보다 더 안부었어요. 빨리</p>
-        <p>부은곳이 사라진다해서 호박즙먹고 산책했어요. 신기해요. 점점 더 이뻐지겠지요!! 소세지만없어지면 좋겠다 생각이였는데 이쁘기까지해요! 계속 거울보는중이예요.정말 감사해요.</p>
-        <p>아, 그리고 원장님 너구리라고 해서 죄송했어요. 원장님 너무 멋있으셔서 상담중에 속으로 너구리다 너구리다.. 이렇게 자기최면을 했거든요.</p>
-        <p>수술중에 원장님 멋있는 너구리같아요 한거 같은데 기억이 잘안나서 집에가기전에 혹시 너구리라 했다면 죄송하다고 사과드렸더니 안그랬다고하시면서 기억이 가물하지만 아마도 &quot;우와 그 귀여운 너구리요?!&quot; 이러시면서 웃어주셨어요.! (안그랬다는데 괜히말했어요 ㅜㅜ ㅋㅋ)</p>
-        <p>바쁘실텐데 수술잘됐다고 직접 말씀도 해주시고 완젼 멋있으세요. 제가 혹시 원장님과 간호사님들께 다른실수 같은것 안했는지 걱정이예요.</p>
-        <p>블로그 사이트 너무많이 들락거려서 처음에 너무반가워서 더기쁘게 인사하고 싶었지만 놀라실까봐 참았어요.</p>
-        <p>간호사님들 인형같으신 상담해주셨던분 다들 너무 친절하세요.또 너무 예쁘고 고맙고 감사드려요. 이틀후에 갈게요.^^</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20180329716460970.jpg" alt="비밀님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20180329716460970.jpg" alt="비밀님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_20180329716460970.jpg" alt="비밀님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="623"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">눈매교정술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=눈매교정술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

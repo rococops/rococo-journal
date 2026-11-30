@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,28 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>수술..많이 해봤지만 이렇게 후기를작성하는 경우는 정말 정말... 처음.</p>
-        <p>붓기 빼려고 산책 운동 집에서 스트레칭 하다가 너무너문무 심심해서..얼른 나가고 싶은데.. 완벽하게 붓기 빠질날만 기다리고 있어요</p>
-        <p>지금 변형광대재축소술이랑 눈 뒷트임 한지 9일 째 되는 날이에요</p>
-        <p>사실 4년전에 타병원에서 턱이랑 광대 축소술을 받았는데 그때당시에도 수술을 해도 별반 차이가 없을거다 큰 효과는 기대하지 말라고 하셨음에도 불구하고 수술을 ..</p>
-        <p>근데 수술을해도 뭔가... 여자의 욕심이란 ...몇번 광대재수술을 알아보고 다시 하고싶다 하고싶다 생각만 하고 있다가 성격이 한번 해야된다 생각 하면 반드시 해야 직성이 풀리는 성격인지라.. 해외나가서도 어딜가서도 제 머릿속엔 온통 &quot;광재 광재&quot; ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 회사 병가나..여러휴가를 다쓴 상태라 이번엔 마지막 휴가다 생각 하고 상담을 마치고 바로 다음날 수술 예약을 잡고 15분변형광대 재수술이랑 + 뒷트임까지 하게됬어요 ㅋㅋㅋㅋ</p>
-        <p>상담 할때 원장님이 해도 또 큰 효과는 못볼거라고 하셨는데 그럼에도 불구하고 하기로 결정 했습니다.</p>
-        <p>저희엄마가성형이나 미쪽에 관해서는 관대하시고 지금까지 제가 성형을 하거나 뭘해도 항상?옆에서 기다려 주고 같이 상담도 가주고 옆에서 돌봐주셨는데...이번엔 부모님 여행 간 틈을 타서...정말...몰래 ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ 몰래 ㅠㅠㅠㅠㅠ한거라</p>
-        <p>부모님 몰래 하는거다보니깐 뭔가 미안함 마음 ??ㅠㅠㅠ 사실지금이야 붓기가 조금 빠져서 모를것같기도 한데..눈아래 노란멍이 살짝 있어서..</p>
-        <p>어쨌든 본론으로</p>
-        <p>수술실 들어가니깐..너무 춥고 무서웠어요 겁이 워낙 많아서..엉덩이 주사도 엄청 무서워하는데 여느때와 같이.간호사 언니한테 손 잡아 달라고하고ㅠㅠㅠ 팔에 주사기를 꽂는 동시에 의사선생님이 얼굴에 그림을??그리신다고하고.....뭐 그때부터 기억이안나요</p>
-        <p>그동안 수면마취나 전신 마취했을때는 기분이뭔가..이상 하다고 해야되나.. 온몸에 전기 오르는 느낌이 들면서 기분이 나빴는데 이번엔 기억은 안나는데 미로속에 같혀 영화 큐브 ? ? 찍는 느낌이였어요 ㅠㅠㅠㅠㅠ 신비로우면서도 미로속을 헤쳐나가는 영화찍는 기분?</p>
-        <p>잠깐깬거같은데 그때이미 제 눈쪽으로 원장님 손이 왔다갔다</p>
-        <p>광대는 이미 끝나고 눈 뒷트임 수술 하는 중이였나봐요..이미 헤롱헤롱 간호사 언니들이 부축해서 1시간? 정도 잔것 같은데... 전다른건모르겠고 어질어질 했어요 ㅠㅠㅠ 마취가 덜 깨서 그런가 비몽 사몽 ㅠㅠ 엄마랑 같이 왔으면 좋았을텐데..하는생각도 들었고</p>
-        <p>무튼 정신 가다듬고 압구정 약국가서 약이랑 압구정 호박 두박스 구매.</p>
-        <p>제가하고싶은말은 4년전 광대랑 턱 수술 했을때와는 너무달라서 이렇게 작성해요~~ 전 그떄처럼 호빵맨+선풍기얼굴처럼 될 줄 알고 걱정했는데 생각했던것만큼 많이 아프지도 붓지도 않아서 넘 좋다는. 원장님 수술 실력이 좋아서 그런가 ㅠㅠ</p>
-        <p>전 수술 첫날에도 집에와서 피자랑 치킨 파스타 고기 밥 떡볶이 라면 과자 다먹었어요.입이 잘안벌어져서 조금씩 가위로 잘라서...;</p>
-        <p>잘먹어야 잘 낫는다고 잘먹어서 그런지 빨리 회복된거같아요</p>
-        <p>눈뒷트임도 잘됬다고 하셨고 광대는 집에서 마사지 할때 무섭고 아프고..나름 4번씩 열심히 누르고 있는데 소리나는거 빼곤 먹을때살짝 입 잘 안벌어지는거 제외하곤 괜찮아요 ㅎㅎㅎ</p>
-        <p>얼른 붓기 완벽 하게 빠지는 날만 기다리며 ..지금9일짼데 원래 수술하기전 제 얼굴이에요 여기서 붓기 더 빠지면 더더더더더더더더더이뻐지겠졍죵죵죵죵 &gt; &lt;</p>
-        <p>결론은 먹는거 빼고는 아프지도않고 오히려 눈수술이 더 아프다는 ,,ㅠㅠㅠㅠㅠ 두서없이너무 많이 적었나 ㅋㅋㅋㅋ 수술 고민하시는 분들은 고민고민 하지마세요 ~~~~ ㅋㅋㅋㅋㅋㅋㅋㅋ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="582"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

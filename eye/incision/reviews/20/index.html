@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,40 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>한살 한살 나이먹으니 팔자 주름이 푹패여서 필러를 맞았어요.</p>
-        <p>필러는 정말 금방 꺼지더라구요.</p>
-        <p>아싸리 실리콘을 넣어버리자는 생각에</p>
-        <p>상담을 했지요.</p>
-        <p>그래서 김상호 원장님을 뵈었는데 왠걸 너무 잘생긴 원장님이 앉아계신거예요.</p>
-        <p>믿음이 안가더라구요(????????????).</p>
-        <p>잘생긴 사람이 공부잘해서 의사가되고 수술까지 잘한다는건</p>
-        <p>세상이 너무 불공평하잖아요.ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ</p>
-        <p>경계(?)해야겠다 생각했는데</p>
-        <p>나도 미친년이지 귀족하러갔다가 뒤트임까지 예약하고 왔습니다.</p>
-        <p>내가 외모에 약한가봅니다...ㅋㅋㅋㅋ</p>
-        <p>사실 뒤트임도 몇년전 그때도 유명하고 지금도 유명한 b*동*에서 받았는데</p>
-        <p>다붙어버려서 아무도 모른다지요.수술을 했는지 안했는지...ㅋㅋ</p>
-        <p>마지막이다라는 각오로 김상호 원장님께 예약했습니다.</p>
-        <p>그리고 수술날짜 기다리는데 친구년이 내가 예약한 사실을 알고</p>
-        <p>귀족을 하면 원숭이인상이 되고 인중이 길어지며 말할때 부자연스럽다는둥</p>
-        <p>뒤트임하면 근육을 잘라내는거여서 눈커플이 힘을 잃어 허벌거린다는둥</p>
-        <p>온갖 악담을 하는겁니다.결국 이 두수술은 의사와 나만 알수있는 수술이라나??</p>
-        <p>이걸 친구라고 둔건지...나쁜뇬!!!!</p>
-        <p>사실 겁은 좀 났지만 뭐 실리콘이야 티나면 빼면되니까 패스</p>
-        <p>뒤트임 허벌(?)거린다는둥 이것도 신빙성이 없으므로 패스!!!!!!</p>
-        <p>그렇게 우여곡절끝에 수술받고 실밥을 풀었지요.</p>
-        <p>실밥푼날 자다가 일어나 거울보고 자다가 거울보고</p>
-        <p>인상써보고 입벌려보고..그러다 몇가지 의문점에 새벽에 싸이트에 질문을 올렸죠.</p>
-        <p>뒤트임 눈까지 뒤집어까가면서 사진찍어서 나의 의문점을 올렸답니다,</p>
-        <p>어라???근데 그시간에 초특급 스피드로 김상호원장님께서 답변을 다신거예요.</p>
-        <p>감동했습니다.정말~~~~환자를 위해 노력하는모습 진심 짱입니다요~!</p>
-        <p>눈도 확실히 커졌고요.아직 부은감이 있지만 그건 시간지나면괜찮다고 하시니까...</p>
-        <p>뒤트임하면 눈쳐진다는데 쳐지지도 않았어요.</p>
-        <p>안그래도 쳐진눈이라 더쳐짐 안되거든요.귀족도 맘에 들어요.</p>
-        <p>그리고 저 수욜날 가서 찍은 사진도 좀 보내주세요.</p>
-        <p>개인 소장좀 하려구요.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="20"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">트임성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=트임성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

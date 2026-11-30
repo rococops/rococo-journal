@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,45 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요. 2월11일 코재수술은 받은 환자입니다.</p>
-        <p>제가 처음 로코코성형외과를 알게 된것은 인터넷으로</p>
-        <p>비공내리기를 알아보나다가 알게되었는데 성형 전후 사진이</p>
-        <p>너무 놀랍게 이쁘게 변해서 정말 신기해서 상담을 받아보러갔었습</p>
-        <p>니다.혹시 포토샵인가 생각도 했는데 너무 전후 차이가 커서..^^;</p>
-        <p>근데 홈페이지에 오직 실력으로만 승부하신다는 글도보고 해서 믿</p>
-        <p>고 상담받으로 갔습니다.</p>
-        <p>아그리고 로코코 말구도 여러 코 유명한 병원 몇군데 상담갔었는데</p>
-        <p>별로 신뢰가 가지 않더라구요...</p>
-        <p>인간만 많고, 괜히 다른수술까지 권하고 ..</p>
-        <p>저는 10년전 코수술을 처음 받고 3차례정도 재수술 그후로도</p>
-        <p>계속 맘에 들지 않았었어요..</p>
-        <p>그래서 항상 외모에 자신감이 없고</p>
-        <p>내코는 원래부터가 수술로도 이뻐질수 없는코구나..</p>
-        <p>의사분들이 수술하시기엔 너무 문제가 많은 코인가?</p>
-        <p>그렇게 생각하고 살아왔었지요</p>
-        <p>근데 원장님과 상담을했는데</p>
-        <p>너무 자신감 있으시게 이뻐질수있을거라도 말씀하셨어요.</p>
-        <p>원장님 말씀하시는게 너 같은코 많이 보았다. 별거아니다 충분히</p>
-        <p>이뻐질수있다 .</p>
-        <p>이런말투?</p>
-        <p>^^ㅋㅋ제생각인가요 아무튼 비공내리기와 늑연골로</p>
-        <p>수술결정했습니다.</p>
-        <p>제가 콧구멍 보이는게 엄청 스트레스였거든요.</p>
-        <p>게다가 좀 비대칭이라 남들은 괜찮다고하는데</p>
-        <p>항상 그게 문제라고 생각했었거든요.</p>
-        <p>그리고 수술하고 지금 10일정도 되었습니다.</p>
-        <p>비공내리기를해서그런지 코끝쪽 붓기는 많이 남아있으나</p>
-        <p>옆라인도 그렇구 콧구멍 잘가려 진것같아 맘에들어요</p>
-        <p>그리고 신기하게 원장님 멍을 거의 안들게 수술해주세요~~</p>
-        <p>엄마도 원장님이 실력이 좋으셔서 그런가 멍도 하나 안들었네 하시</p>
-        <p>면서 좋아하셨어요. 엄마께서도 걱정 많이 하셨거든요..ㅜㅜ</p>
-        <p>요새 붓기빠진 내모습을 기대하며 항상 잠이든답니다..</p>
-        <p>붓기 빠지면 더더 이뻐진다고 하셨거든요..^^;;</p>
-        <p>몇달동안 관리 열심히 해야겠어요 염증나면 큰일이니까!ㅋㅋ</p>
-        <p>이상 로코코 코재수술 후기였습니다..</p>
-        <p>감사합니다 원장님(_ _)</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="347"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">비공내리기에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=비공내리기후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

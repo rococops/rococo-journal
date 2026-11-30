@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,68 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요</p>
-        <p>어제 오전 10시 30분에 예약해서 변형15분 광대수술했습니다</p>
-        <p>후기를 비포 애프터 나온 사진으로 올릴까 했는데</p>
-        <p>그러려면 아무래도 2주이상 지나야 재대로된 사진이 나오지 않을까</p>
-        <p>싶어 먼저 이렇게 간단 후기를 작성하게 되었습니다</p>
-        <p>제가 로코코를 선택한 몇가지 이유가 있는데요~</p>
-        <p>첫째로 수술방식!</p>
-        <p>아무리 수술을 잘하고 유명한 곳이더라도 수술받는이와</p>
-        <p>원장님의 궁합이라는게 중요하고 본인에게 맞는 수술방식이</p>
-        <p>필요하다고 생각했는데 저에게는 원장님의 수술방식과</p>
-        <p>진단이 저에게 적합하다고 생각했습니다</p>
-        <p>둘&amp;#51760;로 리얼스토리 수술후기</p>
-        <p>수술후기가 반짝 많이 올라오는 사이트보다는</p>
-        <p>꾸준히 지속적으로 만족하는 글들이 오랫동안 올라오는</p>
-        <p>로코코 수술후기를 보면서 원장님에 대한 신뢰와</p>
-        <p>믿음이 한층 강해지는 계기가 되었습니다</p>
-        <p>마지막으로 원장선생님!</p>
-        <p>원장님과 상담하거나 수술후기에 댓글달아주시는 글등을 보면</p>
-        <p>아주 예전이나 지금이나 할거없이 매우 친절하고 자세하고</p>
-        <p>&quot;인간미&quot; 가 느껴지는 친절함에 대한 환자분들의 칭찬이나</p>
-        <p>댓글들을 어렵지 않게 찾아볼수있는데요</p>
-        <p>많은 수술을 하시면서도 변치않고 따뜻함과 신뢰를 주신다는 점에서</p>
-        <p>더욱 믿음이 갔습니다</p>
-        <p>수술후기</p>
-        <p>상담을 전주 금요일날 받고 날씨도 괜찮고 사람도 적을</p>
-        <p>이시기가 적기라 생각하여 바로 월요일날 수술날짜를 잡았습니다</p>
-        <p>변형 15분광대는 수면마취이고 수술시간이 짧은편이라</p>
-        <p>몸에 부담이 전신마취보다 훨씬 적겠다는 생각에</p>
-        <p>수술을 하게 되었는데 역시나 앞에서 보았던 수술후기들처럼</p>
-        <p>전신마취보다 몸에 부담도 훨씬 덜하고 휴유증도 없는것같아</p>
-        <p>만족스러웠습니다</p>
-        <p>수술은 마취시간까지해서 15분보단 좀더 걸리구요</p>
-        <p>직후에 약간 어지러움이 있어 휴식까지 하면 대충 2시간정도 여유</p>
-        <p>시간을 잡으셔야 합니다</p>
-        <p>자가운전을 할수없으니 부모님과 같이 오시거나</p>
-        <p>택시를 타고 돌아가셔야 할텐데 수술하고나면</p>
-        <p>&amp;#46489;김이라는 얼굴 주변을 돌돌말아놓은 붕대 때문에</p>
-        <p>가능하면 부모님이 같이 오시는게 민망함을 줄이실수있을거에요ㅎㅎ</p>
-        <p>수술전날 12시부터 금식을 해서 (4시간전까진 괜찮은데 개인적으로 )</p>
-        <p>수술하고 나오니 상당히 배가고팟습니다</p>
-        <p>죽을 시켜서 먹었는데 입이 잘 안벌어져서 웃기게 먹게되더군요</p>
-        <p>다시 한번 입의 소중함을 느끼게 되는 순간이었습니다</p>
-        <p>저의 경우는 첫날 집에 오니 눈이 잘 안떠지고 눈물이 많이 낫는데</p>
-        <p>약 잘먹고 잠 잘자고 나니 다음날인 오늘은 상태가 괜찮네요</p>
-        <p>옆으로 누워서 자도 상관이없는데 머리쪽에 리프팅을 위한</p>
-        <p>스탬플러? 같은게 박혀있어서 똑바로 누워자게 되더군요 ㅎㅎ</p>
-        <p>아직 2틀&amp;#51760;라 얼굴이 얼마나 변했는지는 확인되지 않았지만</p>
-        <p>손으로 뼈를 눌러봤을때 옆광대부분이 확실히 들어간것이</p>
-        <p>느껴지구요 &amp;#46489;김이는 3일후 외진갈때까지 계속 착용하고 있을</p>
-        <p>생각입니다</p>
-        <p>샤워를 해도 된다고 한거같긴 한데 저는 불편해서 그냥 참고있습니다</p>
-        <p>ㅠㅠ..</p>
-        <p>붓기 방지위한 테이프도 가능하면 오랫동안 붙이고 있을생각이구</p>
-        <p>조금 불편해도 선생님이 하란대로 하면</p>
-        <p>당장은 조금 불편해도 결국에 좀더 빠르고 좋은</p>
-        <p>결과 있을거라 생각합니다 ㅎㅎ</p>
-        <p>아무튼 원장선생님 수술 잘해주셔서 정말 감사하고</p>
-        <p>항상 친절하시고 좋은인상에 기분이 덩달아 좋아집니다</p>
-        <p>오늘도 좋은하루되시고 항상 행복히 가득하시길 바래요</p>
-        <p>3일후에 뵙겠습니다 ㅎㅎ ^^*</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="218"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

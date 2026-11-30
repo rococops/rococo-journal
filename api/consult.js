@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 import { createClient } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { verifyTurnstile, makeTicket } from './_turnstile.js';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
@@ -191,6 +192,11 @@ async function handleSubmit(req, res) {
   }
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null;
+  const captcha = await verifyTurnstile((req.body || {}).captcha, ip);
+  if (!captcha.ok) {
+    console.warn('캡차 실패:', captcha.reason);
+    return res.status(400).json({ error: '자동 등록 방지 확인을 마친 뒤 다시 눌러주세요.' });
+  }
   if (await tooManyRecent(ip)) {
     return res.status(429).json({ error: '잠시 후 다시 시도해주세요. 짧은 시간에 너무 많이 등록되었습니다.' });
   }
@@ -273,6 +279,21 @@ async function handleSubmit(req, res) {
   return res.status(200).json({ ok: true });
 }
 
+// 본원 rococops.com 퀵상담 칸용 — 캡차를 여기서 확인하고, PHP가 서명만 비교할 수 있는 확인표를 줌
+// (본원 PHP 5는 바깥 HTTPS 요청이 실패할 수 있어서 이 서버가 대신 확인)
+async function handleCaptchaTicket(req, res) {
+  const { captcha, phone } = req.body || {};
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length < 9) return res.status(400).json({ error: '연락처를 확인해주세요.' });
+  if (!process.env.TURNSTILE_SECRET || !process.env.RBO_CAPTCHA_SECRET) {
+    return res.status(503).json({ error: '캡차 설정 전입니다.' });
+  }
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null;
+  const v = await verifyTurnstile(captcha, ip);
+  if (!v.ok || v.skipped) return res.status(400).json({ error: '자동 등록 방지 확인을 마친 뒤 다시 눌러주세요.' });
+  return res.status(200).json({ ok: true, ticket: makeTicket(digits) });
+}
+
 export default async function handler(req, res) {
   // GitHub Pages(다른 도메인)에서 호출하므로 CORS 허용
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -286,5 +307,6 @@ export default async function handler(req, res) {
   if (action === 'upload') return handleUpload(req, res);
   if (action === 'list') return handleList(req, res);
   if (action === 'view') return handleView(req, res);
+  if (action === 'captcha-ticket') return handleCaptchaTicket(req, res);
   return handleSubmit(req, res);
 }

@@ -396,9 +396,11 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 
           <label class="r-consent">
             <input type="checkbox" id="r-consent">
-            <span>개인정보 수집·이용에 동의합니다. (예약 확인 목적으로만 사용됩니다.) <a href="https://rococops.com/htm/intro_notice.php?cate=private" target="_blank">자세히 보기</a></span>
+            <span>개인정보 수집·이용에 동의합니다. (예약 확인 목적으로만 사용되며, 접수일로부터 6개월 보관 후 파기됩니다.) <a href="../member/terms/" target="_blank">자세히 보기</a></span>
           </label>
           <p class="r-error" id="err-consent">개인정보 수집에 동의해주세요.</p>
+          <div id="captchaBox" style="margin:1rem 0 0;display:flex;justify-content:center"></div>
+          <p class="r-error" id="err-captcha">아래 자동 등록 방지 확인을 마친 뒤 다시 눌러주세요.</p>
 
           <div class="notice-box">
             <strong>📌 예약 확정 안내</strong>
@@ -447,6 +449,8 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 </footer>
 
 <script src="../js/main.js"></script>
+<script src="../js/captcha.js"></script>
+<script>RococoCaptcha.mount(document.getElementById('captchaBox'));</script>
 <script>
 const RESERVE_API = 'https://rococo-journal-api.vercel.app/api/reserve';
 
@@ -623,6 +627,8 @@ async function submitReserve() {
   if (!phone) { show('err-phone'); ok = false; } else hide('err-phone');
   if (!contact) { show('err-contact'); ok = false; } else hide('err-contact');
   if (!consent) { show('err-consent'); ok = false; } else hide('err-consent');
+  const captcha = window.RococoCaptcha ? RococoCaptcha.token() : '';
+  if (window.RococoCaptcha && RococoCaptcha.enabled && !captcha) { show('err-captcha'); ok = false; } else hide('err-captcha');
   if (!ok) return;
 
   const btn = document.getElementById('r-submit-btn');
@@ -634,10 +640,10 @@ async function submitReserve() {
   try {
     const res = await fetch(RESERVE_API, {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ name, phone, contact_method: contact, visit_type: vt, category: cat, date: selectedDate, time: selectedTime })
+      body: JSON.stringify({ name, phone, contact_method: contact, visit_type: vt, category: cat, date: selectedDate, time: selectedTime, captcha })
     });
     const d = await res.json();
-    if (!res.ok) { alert(d.error || '오류가 발생했습니다.'); btn.disabled = false; btn.textContent = '예약 신청하기'; return; }
+    if (!res.ok) { if (window.RococoCaptcha) RococoCaptcha.reset(); alert(d.error || '오류가 발생했습니다.'); btn.disabled = false; btn.textContent = '예약 신청하기'; return; }
 
     const [y,m,dd] = selectedDate.split('-');
     const dow = ['일','월','화','수','목','금','토'][new Date(selectedDate+'T12:00:00Z').getDay()];

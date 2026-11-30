@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,61 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요^^</p>
-        <p>전 코수술을 한지 딱 한달하구 하루 지난 여성입니다 ^^</p>
-        <p>원장님께서 저 코를 넘 이뿌게 만들어주신 고마움을 후기로나마...ㅋㅋ</p>
-        <p>인사차 ㅁ몇글자 남길려구해요.</p>
-        <p>병원을 찾게된건 아는지인이 잘하는 곳 병원 몇곳을 말해줬는데 상담받기전 원장님 경력과 후기 아주 구석구석 홈페이지를 들락거리면서ㅋㅋ로코코에 꽂혀버린 나 ㅋㅋ</p>
-        <p>수술을 첨하는 저 입장에서는 홈페이지를 들어올때면 &quot;우와&quot; &quot;설마&quot;&quot; 정말 이뽀질수 있나??&quot;하는 의문점만 갖게 되구~~</p>
-        <p>당일치기 시간을 내서 서울 상경..</p>
-        <p>저가 지방이라 뱅기타구 상담받으러 고고씽 (상담비는 오천원이랍니다).</p>
-        <p>병원을 와서 원장님을 뵙는순간 홈페이지와똑같이 잘~~~생기셨네요 라는 말이 맘속으로 ㅋㅋ</p>
-        <p>상담시작</p>
-        <p>질문도 많았는데 막상 병원이라서인지 암말두 못하구 그냥 코에대한 컴플렉스와 이렇게 하고싶다는 말로 시작....소심한 성격.</p>
-        <p>절대 옳지않죠ㅠㅠ</p>
-        <p>암튼 이래저래 상담이 끝나고 바로 뱅기타구 집으로 고고씽</p>
-        <p>상담받구 바로 다음날 수술결정</p>
-        <p>자~~~이제부터 슬슬 수술후기를 시작해볼께요</p>
-        <p>참고만 하셨음해요 ^^</p>
-        <p>첫날 수술은 한시간반걸린듯해요</p>
-        <p>수술대에 누워서까지 쌤들께 진짜안아프죠라는 질문을 끝임없이 물어보구...</p>
-        <p>아프지 않다는 그말 반심반의 하면서....</p>
-        <p>어머 잠깐 잠을 잔듯한데 수술끝났데요..'이건 뭐지'할정도로 놀라움~이렇게 아프지 않아도 되는건지???정말이지 하나두 안 아파요</p>
-        <p>필러 마취주사 맞는것보다두 아프지 않구요</p>
-        <p>진심!!! 그래도 회복실에서 30분 자구 친구집으로 고고씽</p>
-        <p>모든게 평소와 같구 단! 숨쉬고 물마실때가 정말 불편해요</p>
-        <p>코에 솜을 가득 넣은상태라..하루면 되니깐 참아보세요</p>
-        <p>둘째날 병원 통원치료시작</p>
-        <p>숨쉬기가 넘 불편해서 솜 빼기로 결정</p>
-        <p>어머나 세상에~~솜을 뺏을뿐인데 세상이 아름다워지구 입맛이 넘 쪼아 ㅋㅋ 맛잇는 음식 다시 폭풍 흡입</p>
-        <p>글9 조금씩 걷기시작 붓기 빼는데는 걷는게 최고인듯</p>
-        <p>셋째날 병원통원치료 잠깐 둘째날 솜을 &amp;#48839;는지 셋쨋날인지 기억 가물가물...죄송 ㅡㅡ;;;;;</p>
-        <p>아직까지는 불편없다는건만 참고해주세요</p>
-        <p>넷째날</p>
-        <p>지방이다보니 휴가두 끝낫구..어쩔수없이 실은 살고있는가까운 곳에서 실을 제거하기로 하구</p>
-        <p>일주일 후 다시 병원오기로 예약잡구 코에 깁스하구 뱅기타구 슝~~</p>
-        <p>~~~~~하루하루지나구 수술하구 10흘만에 다시 당일치기로 병원고고씽</p>
-        <p>소독하구 실제거한거 확인하구 코에 깁스푸는날</p>
-        <p>두근두근</p>
-        <p>와우~~놀라워 내코맞나???근데 참고할사항</p>
-        <p>매부리코인 경우는 살짝 깎았는데 콧데가 없어졌다는 느낌이 드는거 같아요 그건 아니니깐 참고해요(내가 느끼는점만 적고있으니 믿거나 말거나 ㅋㅋ)</p>
-        <p>다시 10이후 병원 예약잡구 방문하기로..</p>
-        <p>지방에 있으니 이런게 넘 불편하구 짜증이 났지만 이뽀진다면이야 ㅋㅋ</p>
-        <p>이래저래 뱅기타구 여러차례....벌써 한달이란 시간이 지났어요</p>
-        <p>주위반응들을 저가 이뻐진건 맞는데 아리쏭해만 하구 ㅋㅋ</p>
-        <p>여성스러워지구 인상이 부드러워졌다구들 ㅋㅋㅋㅋ</p>
-        <p>모든게 원장님께 감사할 따름 ㅋㅋ</p>
-        <p>수술을 생각하시는 분들~~</p>
-        <p>코디언니들 말도 중요하구 원장님 말씀도 중요하다구해요</p>
-        <p>젤 중요한건 자신에 선택과 경력있는 선생님을 만나는게 정말 행운이라고 느껴요</p>
-        <p>이병원이 좋다 소문난 병원도 좋지만 정말 자기가 믿음이 오는 병원을 선택해야 잘 될꺼라는 생각과 좋은 결과가 나오는거 같아요</p>
-        <p>참고로 코수술 정말이지 하나두 아프지않네요 ㅋㅋ</p>
-        <p>어렸을&amp;#46468;부터 콧날개두 남들보다 넓구 콧대는 높으나 살짝 매부리코인 코가 넘 싫었는데.</p>
-        <p>이번 원장님께서 넘 이뿌게 만들어주셔서...넘 감사한 맘으로 하루하루 거울보는 즐거움에 지내고있어요</p>
-        <p>사진으로 전과 후를 보여주고는 싶은데.....개인보호차...전 소중하니깐요~~^^</p>
-        <p>그리고 김포공항에서 오시는분들 9호선 급행을 타서 고속터미널에서 3호선을 가라타면 더 시간을 아낄수 있는다 팁 ㅋㅋ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="419"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

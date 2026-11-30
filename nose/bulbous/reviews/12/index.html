@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,62 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요~!</p>
-        <p>저 2월13일 금요일 4시......비오는날에 ㅋㅋ</p>
-        <p>코수술했던 혜정이예요..</p>
-        <p>음..저는 진짜 ㅜㅜㅜ 코수술할려고</p>
-        <p>한달전부터 성형까페란 까페는 모조리가입하고</p>
-        <p>정보도 주고받고 한 성형외과를 15군데이상 상담을받았던거같아요</p>
-        <p>집도 일산이라서 아휴 ㅜㅜ 힘들었답니다.</p>
-        <p>근데 여기다 싶은곳이 마땅히없고 솔직히 겁도나고</p>
-        <p>예전에 쌍커풀을 2번이나한경험이있어서 ㅜㅜ 첫수술이 중요하다는걸</p>
-        <p>깨달았기때문에 진짜 신중하게 병원선택을 생각햇어요</p>
-        <p>그러고선 알아보기만 한달 ..이제 정말 선택을해야겟더라구여</p>
-        <p>그래서 어떤아주고마우신분이 선생님을 추천해주셔서</p>
-        <p>상담을갔는데</p>
-        <p>오우..처음보자마자 좀놀랬어요</p>
-        <p>젊고 잘생긴의사선생님은 처음이라서^^.......진짜로..</p>
-        <p>실제로보시면압니다ㅜㅜㅋㅋㅋ</p>
-        <p>그래서 저런 훈남선생님이 실력까지좋을까 이런생각을 했는데</p>
-        <p>아주자세하게 설명도해주시고 자신감이 넘치는 모습에</p>
-        <p>저는 홀딱 한달간의 복잡한 병원선택은 어데로가고</p>
-        <p>이 선생님이다!ㅋㅋㅋ라고생각하고</p>
-        <p>바로 수술결정했어요</p>
-        <p>드디어 수술날짜가 다가와서 엄마랑 같이 다시 한번 선생님보고</p>
-        <p>사실 엄마가 더많이 놀랫어요</p>
-        <p>선생님의 외모를보고 ㅋㅋㅋ 의사가너무잘생긴거아니냐고 ㅋㅋ</p>
-        <p>잘생겨서 실력없는거아니냐고 쓸데없는걱정을 ㅋㅋㅋㅋㅋㅋㅋㅋ</p>
-        <p>저는 진짜 예민한성격이라서</p>
-        <p>수술전날에 ㅜㅜ 잠이안와서 한 2시간잣을거에요</p>
-        <p>정말 근데 선생님만 믿고 수술대로가서 준비하고</p>
-        <p>마취하고 잠이들엇어여....</p>
-        <p>한 1시간이좀흘렷을까 수술이끝낫다고 깨우더라구여</p>
-        <p>음...정말 너무궁금햇습니다</p>
-        <p>근데 거울보자마자 붓기도별로없고 오우여기서분명히</p>
-        <p>붓기빠지면 이뻐질꺼라는 확신이 생겻습니다.ㅎㅎㅎ</p>
-        <p>그래서 열심히 찜질하고 병원다니면서</p>
-        <p>관리했고 지금 딱 12일째밖에안&amp;#46124;는데 ㅋㅋㅋㅋㅋㅋㅋ</p>
-        <p>아주 만족합니다&gt;&lt;</p>
-        <p>아직 12일째라서 노르스름한 멍이 살짝 있지만</p>
-        <p>멍든상태인데도 이뻐요~~~~~~~~~~~~~~~</p>
-        <p>역시 고생한보람이 있구나 느껴&amp;#51275;어요 ㅜㅜㅠㅠ</p>
-        <p>살도 빠지고 ㅋㅋㅋ 코도 이뻐지니까</p>
-        <p>성공햇어요♡~~~~~~~</p>
-        <p>정말 선생님은 훈남중에 best 훈남ㅋㅋㅋ</p>
-        <p>아 그리구</p>
-        <p>9일째되는날에 제가 선생님을 만나게해준 고마운</p>
-        <p>성형까페에다가 글을올렷는데</p>
-        <p>역시 반응최고예요~~~~^^*~~~~~~~</p>
-        <p>음 정말 사람많고 인기가많은 병원인데도</p>
-        <p>일일히 신경써주신 간호사님들이랑 매니저오빠 ㅋㅋㅋ모두다감사드려요</p>
-        <p>병원한번더들리라고하셧으니</p>
-        <p>갈께요 ^-^*ㅋㅋ</p>
-        <p>아 ㅋㅋ눈도 6월달쯤에 선생님께 하고싶어여ㅋㅋ</p>
-        <p>그때도 코처럼 이쁘게만들어주세여~!</p>
-        <p>멋있고 실력와방인 김상호선생님&amp;#52573;오~</p>
-        <p>감사드려여~~~~~~~~~~~~~~♡</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="12"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">복코에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=복코후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

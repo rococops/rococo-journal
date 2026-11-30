@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,30 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 후기가 늦어도 너무 늦었네요.;;</p>
-        <p>죄송합니다 컴퓨터를 오랫동안 못만졌어요^^..</p>
-        <p>저는 남자고 2월6월에 15분광대 수술을 받았습니다.</p>
-        <p>한달도 넘은상태입니다..</p>
-        <p>수술전 제 상태는 광대가 아주 돌출된상태는 아니었지만</p>
-        <p>사진찍거나 거울을 볼때 컴플렉스 여서 수술을 받았습니다..</p>
-        <p>결과는 한달이 지난 지금도 너무 만족하고 있습니다^^</p>
-        <p>중요한건 주변에서 알면 창피할것같아 비밀로 하고싶었는데</p>
-        <p>3일후에 스펀지 때고 친구들 만났는데 아무도 몰라보는겁니다.</p>
-        <p>거울을 봐도 수술을해서 변했다는걸 느껴지니 더욱만족합니다</p>
-        <p>오랜만에 보는사람들도 너 얼굴 작아진거 같에 라는말도 들었습니다</p>
-        <p>수술한지는 전혀 못알아보더라구요,,</p>
-        <p>저 처럼 고민하시는분들도 계실거라고 생각합니다.</p>
-        <p>만약에 하시게 된다면 걱정 전혀 안하셔도 될거 같습니다.</p>
-        <p>인터넷 뒤지다 보면 여러 무서운 말들도 많이 보게되는데..</p>
-        <p>정말 했으면 좋겠다는 맘 가지시면 겁먹지말고 상담해주시는분들과</p>
-        <p>걱정되는부분을 이야기 하고 진행 하시면 좋겠습니다.</p>
-        <p>참고로 지금은 옆광대가 사라지고 앞광대? 눈밑에 있는 광대와</p>
-        <p>일치 하게 옆광대튀어나온부분이 없습니다.</p>
-        <p>수술하고는 원장님이 지시해주는대로 꼭 지키면</p>
-        <p>아무문제 없는것 같습니다..</p>
-        <p>엄청 만족하고있고여 광대에 고민있으신 분들은 여유가 되신다면 꼭 하시고 스트레스 안받으셨으면 좋겠네요^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="164"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

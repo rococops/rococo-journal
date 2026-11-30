@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,39 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>후기 적는편이아닌데 후기보고 저도 도움이 많이됬고 다른 분들도 도움 되시라구 저도 남겨봐요ㅎㅎㅎ</p>
-        <p>20일 토요일 오전에 지방에서 올라가서 수술했어요. 1년정도전부터 고민하고 후기만 지켜보다가 큰 결심하고 당일상담 후 수술예약했어요</p>
-        <p>다른분들 후기보고 저도 효과가 작다고 하시겠구나 예상은 하고갔지만 혹시나 하는 기대감이있었는데 역시나였어요ㅠ.ㅠ</p>
-        <p>마음아팠지만ㅠㅠㅠ 그래도 라인정리라도 원하는 저였고 예상했기때문에 이미 수술결정하고 올라간거였어요</p>
-        <p>아홉시반예약이었고 상담하고 금방 수술들어갈거라고 하셨는데 늦어져서 기다리다 11시쯤 들어간거같아요ㅠㅠ</p>
-        <p>혼자간거라 긴장되고 불안했는데 실장님께서 친절하게 대해주시구 머리정리해주시던 선생님께서도 얘기걸어주시고해서 마음 진정됬었어요</p>
-        <p>수술당일(땡김이착용)</p>
-        <p>상담-사진촬영-구렛나루부분 머리정리-수술실</p>
-        <p>정말후기처럼 마취했을때 인터스텔라같잌ㅋㅋㅋㅋ신기한경험이었어요. 그리고 다른분들이 말을 많이하셨다고해서 마취깨고 저말많이했나요?물어봤었는데 다행히도 푹잤었데요*_*</p>
-        <p>저는 마취깨고나니 치통처럼 어금니쪽이 욱씬욱씬 오징어100개씹은통증..이라고해야되나요ㅠㅠ 저녁쯤되니까 두통쪽으로 올라가서 욱씬욱씬했어요</p>
-        <p>그리고 입이잘안벌어지고 음식씹을때 통증</p>
-        <p>눈이잘안감겨짐 (하루지나면 괜찮아진다고함)</p>
-        <p>아원래 수술 끝난 후 원장님이 체크해주신다던데 저는 상담중이셔서 기다리다가 차시간이 다되어 못뵈고갔어요ㅠㅠㅠ 원장님 저 잘 끝난거 맞죠? 아쉬웠어요</p>
-        <p>2일차(땡김이착용)</p>
-        <p>눈이 이제는 잘감김, 아직 큰 붓기는 안보이고 치통처럼 아픈증상은 사라지고 광대쪽이 욱씬, 열감(냉찜질 한시간에한번씩 자주함) 입이 잘 안벌어짐, 식사불편 (거의녹혀서먹음)</p>
-        <p>낮잠피하고 계속움직임, 저녁 산책, 두피실밥쪽이 아픔</p>
-        <p>3일차(땡김이 마지막날&gt;&lt;)</p>
-        <p>조금씩 붓기시작, 얼굴 넓적해짐</p>
-        <p>냉찜질자주함</p>
-        <p>오른쪽 눈꼬리밑으로 보라빛으로 멍 조금 보임</p>
-        <p>웃을때입꼬리어색, 광대쪽 열감말고는 크게 통증없어짐, 두피 실밥쪽이 젤 아프게 느껴짐</p>
-        <p>4일차</p>
-        <p>많이붓기시작, 얼굴이 호빵맨ㅠ.ㅠ 붓기가 볼쪽으로 내려오는느낌 볼통통해짐, 열감</p>
-        <p>눈꼬리쪽 멍이 확실해짐</p>
-        <p>땡김이안해서 큰불편사라지고 괜찮음</p>
-        <p>냉찜질계속하고있음</p>
-        <p>통증이라고해서 큰건아니구요ㅋㅋㅋ그냥욱씬욱씬한 정도에요 절대광대수술한거같지않아요 너무 걱정안하셔도 될거같아용</p>
-        <p>간추려서 느낀점 써봤는데 도움이 될지모르겠어요. 전 내일부터 출근이라 테이핑해놓은거 최대한붙이고있다가 출근전에 조금 일찍 일어나서 뗄려구요ㅎㅎ 붓기랑 멍이 걱정되긴하지만</p>
-        <p>테이프뗄생각에 기쁘기도하네요</p>
-        <p>일주일붙이고싶지만 ㅠㅠ 얼른 붓기빠져서 얼굴라인예뻐졌으면좋겠어요!! 붓기빠지고나면 후기 다시올릴게요</p>
-        <p>원장님 감사하구요 2주정도 뒤에 경과 체크하러갈때 뵙겠습니다^.^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="520"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

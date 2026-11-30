@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,57 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>지난 4월초 스&amp;#53475;다드 코성형과 턱묶기?한 그저 미친듯이 웃는 아이입니다.ㅋ</p>
-        <p>(요러면 아실런지.ㅋ)</p>
-        <p>이름대면 알만한 여러병원서 상담을 봤았었는데요,</p>
-        <p>일단 제의견을 가장 잘 들어주셨고,(실제 수술도 잘됐고 무흣,:D)</p>
-        <p>가상성형사진, 수술후 리스크, 등등 정말 세세한 부분까지 챙겨주시는 모습에</p>
-        <p>상담받고 바로 수술예약 했답니다.</p>
-        <p>특히 원장님상담후 매니저님과 상담할때 리스크에 대해 얘기해주는건 처음이었어요,</p>
-        <p>그만큼 수술에 대한 자신이 보였고 믿음이 갔습니다.</p>
-        <p>수술방들어가서도 긴장해서인지, 기가차서인지, 정말 계속 웃었는대요 :D</p>
-        <p>머,. 웃다가 잠들고 일어나보니 끝났더라고요,;;;</p>
-        <p>치료받으면서 첨으로 테잎뗄때,.,</p>
-        <p>치료실서 원장님이 거울 보여주시는데,풋, 빵,터졌습니다.</p>
-        <p>기억하시죠 원장님? ㅋㅋㅋㅋ</p>
-        <p>-그렇게 좋아요?하하하</p>
-        <p>라고 하셨던 원장님, 전 기억합니다.</p>
-        <p>거의 짐승에 가까운 회복력ㅋ으로 1달이 지난지금 주위반응,.</p>
-        <p>-옆라인 대박&quot;</p>
-        <p>-콧대있는 여잔데,&quot;</p>
-        <p>-야 , V라인 대박(턱묶기)&quot;</p>
-        <p>-콧구멍도 달라보여&quot;</p>
-        <p>-완젼 자연스럽다&quot;</p>
-        <p>머,. 가히 열광적입니다 ♡</p>
-        <p>첨에 수술을 반대하셨던 아빠마저도,.</p>
-        <p>-눈도 하지,.&quot; 요러십니다. ㅋ</p>
-        <p>지금 생각해보면,</p>
-        <p>타병원상담때 보통 4-5미리정도의 높이를 얘기했었는데.</p>
-        <p>원장님은 2.5미리정도하자하셔서 너무 낮지않았나 싶었어요,</p>
-        <p>근데 결과는,.</p>
-        <p>타병원서 했으면,. 하하하하하 , 탑하나 지대로 올릴뻔한듯,.</p>
-        <p>하하하하하,</p>
-        <p>정말 원장님생각이 옳았습니다.ㅋ</p>
-        <p>요즘 친구들이 자기도 이케저케 하고싶다고 상담받는다고 하면,</p>
-        <p>저는그냥,.</p>
-        <p>&quot;입다물고 김상호원장님하자는대로 하렴 ♡&quot;라고 한답니다.ㅋ</p>
-        <p>정말 대만족입니다.ㅋ</p>
-        <p>그리고,.</p>
-        <p>-너코가 아빠닮아서그래,. 엄마코는 이쁘잖아 &quot;</p>
-        <p>라고 자부하셨던 저희엄마를,.</p>
-        <p>-따님코가 어머님이랑 똑같으시네요!!&quot;</p>
-        <p>라고 한방에 보내버리신,. 원장님 멋져요 ♡ㅋㅋㅋㅋㅋ</p>
-        <p>수술 이틀만에 테잎적신 개기름은 처음 본다며,</p>
-        <p>송송 올라온 피지들을 뽑아버리고 싶다던,ㅋㅋㅋ</p>
-        <p>키크고 긴머리에 저같이 턱묶기하셨다는 언니! 쌩유 ♡ㅋㅋㅋ</p>
-        <p>저랑 갑이시라던 ,. 동안 매니저분!!</p>
-        <p>머 ,. 저도 어디가서 동안소리 많이 듣는데요,.ㅋㅋㅋ</p>
-        <p>언니도 초큼,. ㅋㅋ 암튼 수술결정하는데 언니 친절함도 도움됐어요, 쌩유 ♡ ㅋㅋ</p>
-        <p>원래 요번주에 1개월후 상담 받으러 가야되는데,.</p>
-        <p>회사일때문에 6월초에나 찾아뵐듯싶어요,</p>
-        <p>그때까지 신종플루,A형간염 조심하셔요 ♡ㅋㅋㅋㅋㅋ랄라뽕 ㅋ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="17"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

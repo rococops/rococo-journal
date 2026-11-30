@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,66 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요, 광대로 고통받는 여러분</p>
-        <p>이 수술(변형광대수술) 광대인들한테 진짜 좋은데~ 참 좋은데,</p>
-        <p>어떻게 설명할 방법이 없네ㅋㅋㅋㅋ</p>
-        <p>제 솔직한 후기가 여러분에게 조금이나마 도움이 되길 바라며</p>
-        <p>후기를 작성해보겠습니다.</p>
-        <p>★수술결정까지</p>
-        <p>저 역시, 광대있는 여자입니다.</p>
-        <p>뭔가 광대가 나오면 독해뷘다, 고집있다, 팔자세다 등</p>
-        <p>온갖 말이 붙잖아여, 특히 여자에게는....</p>
-        <p>저도 강해보이는 인상때문에 고민이 많았죠</p>
-        <p>나이들면서 얼굴살이 빠지니까 콤플렉스가 더 심해진 듯....</p>
-        <p>하지만 광대수술은 너무나 겁나는 것이었어여,</p>
-        <p>아직까지는 가볍게 여겨지는(쌍수나 코?) 수술이 아니잖아요.</p>
-        <p>로코코성형외과 블로그에 올려진 원장님의 포스팅을 읽어보면서</p>
-        <p>바로 성형외과에 전화를 걸어 예약을 잡고</p>
-        <p>상담을 받아보기로 결정했습죠</p>
-        <p>★상담-진단-수술</p>
-        <p>1월 6일, 설레는 마음으로 아침 일찍 로코코 성형외과를 방문했습니다.</p>
-        <p>상담실장님, 친절한 설명이 많이 도움됐어요.</p>
-        <p>모두들 미모와 광대도 정말 아리따우세염</p>
-        <p>원장님은 제 광대를 만져보더니......</p>
-        <p>원장님: 광대 돌출량이 작아서, 수술을 해도 그다지 효과가 크지 않다.</p>
-        <p>경미하게 돌출한 아랫광대를 넣어주면 얼굴선이 살짝 매끄러워지는 정도?</p>
-        <p>수술이 필요없고 수술을 한다고 해도 큰 효과를 보는 광대 타입은 아니다.</p>
-        <p>하지만 수술결과를 포장하지 않고 환자의 상태에 대해 여과없이 말하는 솔직한 상담에서</p>
-        <p>원장님께 신뢰를 얻고 바로 수술을 결정했습니다.</p>
-        <p>솔직히 여자라면 누구나 예뻐지고 싶은 마음이 있잖아요..</p>
-        <p>조금이라도 인상이 부드러워보이는 효과가 있지않겠냐며 자기 위안삼아..</p>
-        <p>(여러분도 홈페이지만 들여다보며 고민하지말고 광대에 대한 정확한 진단을 받아보세욥.)</p>
-        <p>★수술 느낌과 통증?</p>
-        <p>여러분이 제일 궁금하신 것은 수술에 대한 부담감과</p>
-        <p>수술 후 발생되는 통증에 대한 걱정?일거에요. 저도 그랬거든요.</p>
-        <p>변형광대 수술을 먼저 해본 선배로서 통증에 대해 가감없이 비유해볼게요.</p>
-        <p>여성분들이 주로 하는 다이어트 방법으로 빗대어 볼 때,</p>
-        <p>10분 간 쉬지 않고 줄넘기를 했을 때 무릎 부위에 가해지는 아릿함,</p>
-        <p>1시간 동안 런닝머신 위에서 쉬지 않고 미친듯이 파워워킹을 했을 때 하체로 전해지는 뻐근함 정도?</p>
-        <p>솔직히 안 아픈건 아니지만! 약간의 불편함이 수반하는 정도입니다.</p>
-        <p>저의 경우, 뭐 예뻐진다면 이 정도야 훗!</p>
-        <p>★통증</p>
-        <p>수술 뒤 1일차 일어나니까 얼굴이 많이 부었어요.</p>
-        <p>3일째는 더 붓더라구요..</p>
-        <p>광대와 볼이 부어서 웃을 때 입꼬리가 안올라갔어요</p>
-        <p>체질따라 다르겠지만 수술 뒤에는 충분한 휴식이 필요할 듯해요.</p>
-        <p>매직스펀지?를 6일째 붙이고 있는데 얼굴이 근질근질 가렵네요</p>
-        <p>(스펀지를 떼도 되는데 7일 넘게 붙여놔야 멍과 부기가 덜 올라온대욥) 측면 사진에 매직스펀지를 붙인 모습을 가까이서 찍어봤어여</p>
-        <p>사진상으로만 볼 때 누가 광대 수술을 한 줄 알겠어요?</p>
-        <p>그냥 테이프만 붙이고 있는 것 같죠?</p>
-        <p>★통증 상세 메모</p>
-        <p>1일차- 욱신거림, 열감, 관좌놀이, 광대 부어오름, 음식 씹을 때 약간 불편, 입 잘 안벌어짐</p>
-        <p>2일차- 열감, 관좌놀이와 광대의 부기가 심해짐,</p>
-        <p>3일차- 욱신거림 사라짐, 부기 여전, 식사가 조금 편해짐</p>
-        <p>4일차- 뜨끈뜨끈 열기가 사라짐, 육안으로는 모르겠으나 사진으로 비교해보니 부기가 좀 가라앉음</p>
-        <p>5일차- 육안으로도 광대의 부기가 가라앉은게 느껴짐, 입도 잘 벌어지고 식사 편함</p>
-        <p>6일차- 관좌놀이 부기가 많이 빠짐, 눈 주위에 노란멍, 왼쪽 눈꼬리 끝에 멍이 맺힘</p>
-        <p>한달 뒤,</p>
-        <p>후기 2탄도 기대해주세요!</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20140112631114944.jpg" alt="야콘냉면과찐만두님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20140112631114944.jpg" alt="야콘냉면과찐만두님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="343"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,34 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요</p>
-        <p>저 마리안 입니다.</p>
-        <p>코 수술 후 실밥제거 후 바로 미국으로 들어 오느라</p>
-        <p>붓기 빠진 제 코 모습 원장님께 보여 드리려 사진 올립니다.</p>
-        <p>벌써 4개월이 다 돼 가네요.</p>
-        <p>이젠 코를 팡팡 풀어도 아무렇지 않게 잘 아물었구요.</p>
-        <p>살짝 고개 숙인 사진,,</p>
-        <p>예전엔 저렇게 숙여도 콧구멍 빠끔히 보였었어요.</p>
-        <p>옆모습 2장</p>
-        <p>전엔 이렇게 사진을 찍을 생각도 못 해봤죠.</p>
-        <p>거 왜,,</p>
-        <p>호박씨 까서 세워 논 콧구멍 모양이 영,,얌체 같아서리,,,</p>
-        <p>지금은 호박씨가 옆으로 얌전히 잘 누웠네요.</p>
-        <p>꼼꼼히 성의있게 코 수술 이쁘게 해 주셔서 고맙습니다.</p>
-        <p>참,</p>
-        <p>돈은 안 새냐구요?</p>
-        <p>글쎄요,,,</p>
-        <p>수술 후 남편이 돈을 잘 벌게 되서</p>
-        <p>새는지, 안 새는지,,표도 잘 안 나던걸요.</p>
-        <p>다음에 한국 나갈 땐 남편과 함께 찾아 뵐께요.</p>
-        <p>남자 쌍수 표시 안 나게 잘 하시는 거 같아요.</p>
-        <p>늘 밝은 표정,성의있는 수술 변치 마시구요,</p>
-        <p>몸과 마음 건강히 지내세요.</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201110141365390140.JPG" alt="이0연님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_201110141365390140.JPG" alt="이0연님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_201110141365390140.JPG" alt="이0연님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="131"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">남자의 코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=남자의 코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

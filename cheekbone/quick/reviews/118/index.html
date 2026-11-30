@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,25 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>와 ~ 우 정말 감동입니다. 정말 이래도 되는 걸까?? 할 정도로요...</p>
-        <p>전 옆광대만 했답니다. 45도 광대도 해야한다고 해야했지만 전 신랑 모르게 해야하는 특급비밀 작전이 필요했거든요~ 그런 제 상황에 딱 맞는건 로코코였죠 ~~</p>
-        <p>수술 하루 전 날 전화상담하고~ 그 다음날 상담과 함께 바로 수술한 용기녀~이죠. 그만큼 옆광대 ~~ 정말 절실했다고 보시면 이해가 될까요?? 겪어 보지 않은 사람은 모릅니다. 이 광대가 얼마나 큰 스트레스인지요.</p>
-        <p>로코코를 처음 방문 한 날 수술 하기전 까지도 사실 정말 잘 할까~에이~ 정말 붓기도 별로 없고~~ 일상생활이 바로 가능해??정말??</p>
-        <p>하고 말이죠.</p>
-        <p>한마디로 정리하면 가능합니다. 정말 신기하죠??</p>
-        <p>제가 화요일 오후 4시30분 정도 수술해서 그 다음날 바로 출근했으니까요?? 정말 아무도 모릅니다. 병원 홈피에 설명되어 있는 그대로랍니다. 절대 과장 아니랍니다. 걍~~ 몸이 아파 얼굴 부은정도~~</p>
-        <p>수술 후 옆으로 툭 튀어나온 광대가 손으로 만져보니 없어졌지요.</p>
-        <p>얼굴 라인이 확실히 부드러워 졌어요. 하늘을 날아갈 것 같은~~</p>
-        <p>서른이 훌쩍 넘은 나이에 이렇게 제가 성형하게 될 줄은 정말 몰랐답니다.</p>
-        <p>옆광대 고민하시는 분들~~망설이지 마세요~~그리고 여기저기 투어 다니실 필요도 없답니다. 다리만 아플 뿐~^^</p>
-        <p>사실 어제 병원 드레싱 갔다가 상담온 환자들이 있었는데~~ 전 적극추천 했답니다. 그랬더니 제 얼굴 보더니 정말 3일전에 수술한 얼굴 맞아요?? 붓기도 없는데? 하는 거예요. ㅋㅋ</p>
-        <p>그래서 전 자신있게 이야기 했죠? &quot;언니! 투어 다니지 마요. 여기가 최고예요&quot;ㅋㅋ</p>
-        <p>붓기 다 빠지고 한달 후에 더 예뻐진다고 하니 마음이 더 설레이네요.</p>
-        <p>그리고 김상호 원장님 ~!! 선생님은 정말 최고세요~~!!</p>
-        <p>이렇게 아무도 모르게 저의 컴플렉스를 아무런 고통없이 해결해 주시 다니요... 김상호 원장님 무한감동입니다.</p>
-        <p>로코코의 무한번창을 기원합니다.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="118"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

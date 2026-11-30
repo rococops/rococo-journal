@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,31 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>수술일:1/31</p>
-        <p>나이:30대중후반</p>
-        <p>수술내용:변형15분광대, 뒷트임</p>
-        <p>피부:얇고 멍이 잘드는 타입</p>
-        <p>얼굴형:위에서 누른 마름모형(세로 폭은 좁고 가로인광대가 있음)</p>
-        <p>지방에서 올라와 수술 받고..</p>
-        <p>당일날 얼굴 엄청 붓고 뒷트임까지해서 그런지 눈에는 물집같은것이 잡히고 핏발이 서고..정말 사람꼴이 아니었어요..</p>
-        <p>마취때문에(원래 제가 마취에 굉장히 약해요) 어지럽고 구토나고 정신을 못차려서.. 한참을 누워있다가 혼자 약도 못타러가서 (짜증 정말 지대로 내고.. 진상짓은 다했어요.. 집이 부산인 코디네이터 언니.. 너무 미안하고 고마웠어요.. 약도 같이 타러가주고.. 택시도 잡아주고..ㅜㅜ 부끄러워서 고맙단 말도 못했네요..)</p>
-        <p>정말 당일은 죽는줄 알았어요.. 집도 지방이라 전 병원에서 알아봐준 근처 모텔에서 지냈는데.. 정말 외로울 정신없이 그날 밤이 어떻게 지나갔는지 모를정도였어요..</p>
-        <p>뒷트임 실밥뽑고 집으로 향하는 기차를 꽁꽁 무장하고 타곤 집에서 조리를 했는데.. 붓기가 빠지질 않는거에요..</p>
-        <p>자고 나면 더 부어있고.. 눈도 처져보이고.. 또 전화해서 사진찍어보내며 진상짓을 하고 있었죠..</p>
-        <p>뼈를 건드리는 수술은 처음이라.. 제가 넘 맘을 급하게 먹었었나봐요..</p>
-        <p>시간이 차차 지나니 붓기가 갑자기 쑥쑥 빠지더라구요,,</p>
-        <p>전 나이가 있어서 볼처짐을 걱정했는데 볼처짐 전혀 없구요</p>
-        <p>지금은 얼굴에 지방 맞은거 처럼 볼이 약간 통통하니 팔자 주름도 없어지고 어려진거 같아요..</p>
-        <p>눈도 예쁘게 트여져서 사람들이 몰라요 ㅋㅋ</p>
-        <p>저처럼 피부가 얇고 얼굴 세로폭이 좁은 분들은 좀 마니 부을실거니까.. 넘 놀라지말고 시간을 좀 가지셔야할거 같아요.</p>
-        <p>시간이 갈수록 점점 효과가 나타나고 전 만족입니다^^</p>
-        <p>선생님도 수술 잘 됐다고 해주시고~ 저도 있었던 광대가 사라지니 정말 살것 같아요,</p>
-        <p>두서없이 쓴 글이지만 도움들 되셨음 좋겠구요^^</p>
-        <p>전 강추에요~ 샘도 솔직한 것만 말씀해주셔서 도움도 되고~</p>
-        <p>여튼 15분 변형 광대랑 뒷트임 강추네요~</p>
-        <p>ps.샘~ 눈 재수술 문의 드렸다가 선생님이 소개 해주신다고 하셨는데.. 소개 부탁드려요^^..누군지 아시겠죠? ㅋㅋ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="162"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

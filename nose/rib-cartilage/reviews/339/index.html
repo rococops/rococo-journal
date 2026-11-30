@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,23 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>전 딱 제작년 12월에 수술하고 1년이 살짝 넘었네요...</p>
-        <p>음~~그간 시간이 참 빨리도 갔네요.</p>
-        <p>전 쬐끔씩 나이가 들어가며 슬슬 얼굴라인에 불만을 갖다가 인터넷으로 여러차례 검증을 거치고 거쳐 제가 내린 결론은 로코코였답니다.</p>
-        <p>우선 전 집이 부산인데요. 부산도 물론 성형외과 많습니다.</p>
-        <p>그러나 광대축소술을 제가 할 당시엔 없었구요 있다해도 사례가 많지 않았고 또 원장님들이 큰수술이라 말씀하셔서(광대뼈를 깍는다 하시더군요) 겁을 많이 먹었죠, 그래서 좀 더 간단하게 수술할수없을까 찾던중에 변형광대축소술을 알게되었고 그중에서도 로코코의 리얼 후기는 확~~믿음을 주었죠.</p>
-        <p>직원분들이 친절하다는 팁도 제겐 중요했거든요.</p>
-        <p>제 얼굴을 맡기는 거라...ㅋㅋ그런데 감동은 여기서 부터 진짜에요, 그당시에 광대뿐만아니라 평생 한이던 쌍거풀도 하게되었죠,, 늘 아이참을 붙여 아침마다 여간 귀찮은게 아니었거든요, 쌍풀하면서 실장님이 그러더군요. 이제는 참이랑 빠빠이라구요..정말 그랬죠, 원장님께서 자연스러운게 이쁜거라고 살짝 찝어 주셨어요.. 처음엔 꽤 만족했더랬죠.</p>
-        <p>그런데 주위분들이 자연스러운건 좋은데 너무 작은거 아니냐는 말에 (제가 귀가 얇아요)그만 더 큰쌍풀이 갖고 싶어 경과보러 간 날 말씀드렸더니 흔쾌히 언제든 오시라 하셨죠 ㅎㅎ 그말에 그간 시름이 싹 녹앗어요..</p>
-        <p>대부분 이런 AS를 청하는 경우 핑계대고 안해주는 사례가 많아서 여기서도 거절하실 거라 생각했는데 정말 빛이나 보이시더라구요, 쿨한 모습에...</p>
-        <p>지금은 매몰하고 딱 일주일 지났는데 벌써 제법 붓기도 빠지고 라인이 살아나 엄청 이뻐져 가고 있습니다. 딱 제가 원하던 눈이에요.</p>
-        <p>그냥 감사하고 또 감사할 뿐이에요.</p>
-        <p>그래서 제가 꼭 도움이 되고싶은데 방법을 생각한 것이.. 혹시나 망설이는 분이 계시면 감히 용기있게 결심하라는 말씀드릴수 있겠네요.. 정말 만족할때까지의 그 서비스 정신은 둘째가라면 서러우실듯하네요.. 글고 병원관계자 모든 분들이 한분한분 진심으로 친절하세요.. 거기있음 제가 최고의 대접을 받는 기분이랄까요.. 아무일없어도 들러보고 싶은 곳이네요. ㅎㅎ</p>
-        <p>마지막으로 사진참조해 보시고 후회없는 선택하세요. 모두 예뻐지세요~~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20140104481967036.jpg" alt="쎄라짱님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20140104481967036.jpg" alt="쎄라짱님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="339"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

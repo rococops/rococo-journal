@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,20 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>제가 아빠라고 불러야할것같은 김상호원장님 잘지내시죠? ㅋ^^</p>
-        <p>제 2의 인생을 살게해주신덕에 늘 옆모습의 최강 자신감을 나타내며 산답니다. 측면사진은 극구 거부하던 제가 말이죠 ^^</p>
-        <p>지하암반수와 만날것같이 끝도없이 굽어있던 제 매부리코가 너무 싫어서 차라리 돼지코가 낫겠다며 버릇처럼 코끝을 치켜들며 살던때가 도대체 언젠가싶어요 ㅋㅋ 김상호 원장님을 만나기전까진말이죠 ~~</p>
-        <p>까다로운 제 성격탓에 병원알아보는데만 한달을 넘게 고심하던차에 오앤영계실때 수술결과가 감동그자체라고 소문이 자자하시던 김상호원장님 소식을 전해듣게 되었어요.</p>
-        <p>상담하고 나오는데 여기다! 하는 믿음이 용솟음치더군요..</p>
-        <p>제가 사실 엄살이 너무심한편이라 (고상한 친구들도 욕을 할만큼) 수술전에 엄청 떨었었는데요, 믿음직스럽던 말씀그대로 통증을 전혀 느낄수없었구요, 정말이지 제가 선생님께 반할만큼 세심하고 자상하게 챙겨주신 덕분에 회복도 정말 빨랐던것같아요..</p>
-        <p>실밥뽑을때 정말 하나도 안아프게 해주신 간호사님두 정말 실력자이신것같아요.</p>
-        <p>실력자들로만 구성된 로코코 성형외과..</p>
-        <p>정말이지 제가 살아오면서 많은 선택의 기회가 주어졌었지만 제 머리를 제가 기특해서 쓰다듬을만큼 최고의 선택이라 자부합니다!!</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20110628975969433.jpg" alt="명품코소유자님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20110628975969433.JPG" alt="명품코소유자님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_20110629707255802.jpg" alt="명품코소유자님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="89"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">매부리코에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=매부리코후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

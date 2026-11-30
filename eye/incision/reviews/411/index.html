@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,36 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>변형광대는 아직 붓기도 짝짝이로남아있고</p>
-        <p>코보형물제거까지 한번에 여러개를 건드려서 얼굴존체공개는 무시무시해요^^</p>
-        <p>첫번째는 수술 전</p>
-        <p>두번째는 수술당일</p>
-        <p>세번째는 16일차입니다</p>
-        <p>폰카메라라서 잘안보여요 ㅠㅠ</p>
-        <p>그냥 붓기상태만보이네요</p>
-        <p>무튼 뒤트임은 절개를했다는데 흉을 도무지 찾아볼수가 없어요.</p>
-        <p>벌려보면 안되서 그동안 자세히 들여다보지도 못했는데 오늘 후레쉬까지 동원해 들여다봐도 예술입니다...</p>
-        <p>몇년전 코성형부작용으로 성형수술에대한 맹신을 버리고 살았는데 매몰이랑 뒤트임하고나니 눈앞쪽 밴드가 거슬리네요^^</p>
-        <p>앞트임도 살짝 여쭤보려구요.</p>
-        <p>요즘은 관심성형분야가 생기면 부작용사례부터 검색해보고 마음을 컴다운시켰는데</p>
-        <p>김상호원장님께라면 믿고 도전!!!!!</p>
-        <p>사실 코 3주급속교정이 주 목적이었는데</p>
-        <p>무산되고 보형물 제거한체 6개월을 기다리려니 광대랑 눈하고도 주저앉은 코때문에 자세가 안나옵니다. 옆모습이 겨울왕국 엘사 코예요 ㅠㅠ</p>
-        <p>지금은 슈렉의 못생긴 피오나공주처럼살다가 코수술까지 빨리 완벽하게 마치고</p>
-        <p>그동안의 마음의 고통에서 해방되고싶어요.</p>
-        <p>더이상 돌아돌아 멀리가지않게 단호한 원장님의 말씀에 앞이 캄캄해 눈물도 보였지만 바로 추스리고 콧대가리게용 안경도 맞추고 월동준비 벌써부터 들어갔네요</p>
-        <p>꽃피는 봄이오면 내얼굴도 코를 마지막으로 빛을 발하기를 성형수술의 달인, 명장, 장인...게다가 상담때보다 수술실에서 더 유쾌하신 호탕한 웃음의 원장님은 인품까지 좋으신분이라 시간만 지나면 좋은날온다는 확신이 있기에 오늘 내 코를 보고도 웃어봅니다..어쩌지어쩌지 하면서 ㅋㅋㅋ</p>
-        <p>뒤트임 짱!!!!</p>
-        <p>매몰짱!!!</p>
-        <p>광대는 말안해도~~~</p>
-        <p>코는 안했는데도 상상이가네요~~</p>
-        <p>다음주 첵업때 뵐께요^^</p>
-        <p>앞트임도 여쭤보고 코 견적도 내고요~~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201508212001869893.jpg" alt="땡땡땡님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_201508212001869893.jpg" alt="땡땡땡님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_201508212001869893.jpg" alt="땡땡땡님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="411"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">트임성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=트임성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

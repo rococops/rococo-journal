@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,21 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요. 저는 3일에 로코코에서 15분 변형광대를 받고 2일차에 접어드는 사람입니다~^^</p>
-        <p>사각턱 수술후 드러나는 광대에 고민을 많이 했었고 1년여간 많이 알아보고있었습니다. 그래서 혼자 힘으로 돈을 모으기 시작했고 광대를 수술하기 위해서 여러 홈페이지를 돌던중 로코코블로그를 보게 되었습니다.</p>
-        <p>원장님께서 수술법에 자부심을 가지고 있고 여러가지 케이스를 분석해 놓은 것도 마음에 들어 병원을 결정하는데 도움이 되었습니다.</p>
-        <p>광대수술이 뼈를 건들이는 수술이다 보니 무섭기도 했지만 거울을 보며 한번 사는 인생인데 마음 가는데로 고쳐보고자 수술을 결정햇습니다 ㅎㅎ..</p>
-        <p>다른병원도 알아보려고 했지만 너무 하고 싶었고 또한 빠른 회복이 마음에 들었기 때문에 8/1에 상담을 받고 바로 수술 날짜를 잡게 되었습니다.</p>
-        <p>상담해주시는 실장님도 너무 친절하시고 원장님도 약간?은 무뚝뚝하셨지만 그만큼 양심있고 정직하게 상담해 주셨습니다.</p>
-        <p>저의 문제점이 관자가 꺼져있고 심부볼 그늘때문에 광대는 그만큼 많이 나와있지 않지만 저런 단점들 때문에 부각되어 보인다고 하셨습니다. 그래서 효과가 적을것이라고 단정지어주셨지만 많은 리뷰들을 보았고 저의 목표는 조금 더 부드러운 인상이었기 때문에 수술을 결정하게 됬습니다...ㅎ (저의 고집) 턱을 하면서 심부볼지방을 제거했기 때문에 심부볼 지방이식은 하지 않기로 하고 나중에 회복후 관자지방이식을 고려해보겠습니다~~^^</p>
-        <p>지금은 아직 이틀차라서 반창고도 떼지 않고 열심히 땡김이 중입니다. 반창고를 떼고 어떤모습일지 궁금하고 붓기가 빠질 모습이 너무 기대가 됩니다.</p>
-        <p>수술에 최선을 다해주시겠다고 말씀하시던 원장님과 마취할때 따뜻하게 손잡아주시던 간호사 언니들도 감사드려요 ㅠㅠ 힘이 됬어요..!</p>
-        <p>제가 수술을 별로 안무서워하는 성격인데 그래도 수면마취는 처음이라 걱정이 됬어요 ㅎㅎ</p>
-        <p>제 사정도 잘 이해해주신 실장님과 친절하신 직원분들 너무 고맙습니다.</p>
-        <p>3일뒤 드레싱할 때 봴게용 !!!!</p>
-        <p>(아참 제가 수술 후 너무 빨리 나간탓인가요..? 수술 끝나고 집에 지하철을 타고 갔는데 가다가 갑자기 머리가 핑돌고 매스껍고 식은땀이 나서 앞이 안보이더라고요, 쓰러질거 같아서 두정거장 전에 내렸답니다....탈수증세 였나요.....ㅠㅠ 좀더 병원에서 쉬다가 나올걸 그랬어요... 물론 제 의지로 괜찮다고 하면서 나온거랍니다....)</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="601"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

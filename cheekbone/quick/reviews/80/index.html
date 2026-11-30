@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,44 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요.</p>
-        <p>저 6월 8일날 15분광대축소술 받았습니다.</p>
-        <p>결론부터 말씀드리면 효과 대만족입니다.</p>
-        <p>평소 광대 때문에 얼굴형태가 울퉁불퉁하여,</p>
-        <p>머리띠도 안어울리고, 얼굴윤곽이 드러나는 생머리 대신</p>
-        <p>항상 파마를 하고 그랬었는대요.</p>
-        <p>사실 광대가 불만이긴 했지만, 일반적인 광대수술은</p>
-        <p>엄두가 안나 광대에 대한건 포기를 하고 있었습니다.</p>
-        <p>그러던 중 발견한 15분 광대축소술.</p>
-        <p>수술은 정말 짧았습니다.</p>
-        <p>제가 눈을 감기직전부터 수면마취에서 깨어나 눈을 떠서</p>
-        <p>시계를 봤을 때까지 걸린 시간이 30분이더군요.</p>
-        <p>제가 마취중에 움직이고 그런걸 감안하면,</p>
-        <p>정말 수술시간은 15분같아요.</p>
-        <p>얼굴 양쪽을 손바닥으로 감싸면 불룩하게 튀어나와 만져지던 광대가 수술 후 쏘옥 들어갔습니다.</p>
-        <p>붓기도 있는건가 없는건가 할정도이구요.</p>
-        <p>다만 전 눈아래와 눈꼬리쪽에 멍이 들어서 이게 없어지는데 일주일정도 걸렸네요.</p>
-        <p>울퉁불퉁하던 윤곽이 한결 부드러워졌구요.</p>
-        <p>수술후 집에와서 머리띠를 해보고는 계속 혼자</p>
-        <p>&quot;대박~대박~&quot; 외치며 감탄했습니다.</p>
-        <p>머리띠를 하면 드러나던 울퉁불퉁한 얼굴 윤곽때문에 너무 흉했었는데, 수술후 이제 저도 머리띠를 할 수 있게되었어요 ~ㅋㅋ</p>
-        <p>수술효과와 더불어 원장님과 간호사샘들의 친절함에 정말 감사드려요. 수술실에서 나와 마취가 깨고나서 원장님께서 수술 잘됐다며, 수술결과 말씀해주시고,</p>
-        <p>수술 다음날 소독하러 가서도 원장님께서 경과 봐주시고, 수술 3일째날 절개부위 스태플러 빼러갔을 때도 원장님과 만났습니다. 그리고 한달후 경과보러 오면 된다고 하셨어요.</p>
-        <p>이렇게 매번 갈때마다 꼭 챙겨서 경과를 봐주시고, 신경써주시는 원장님께 정말 너무 감사드려요.</p>
-        <p>사실 제가 이 광대 축소술 하기 3주전에 압구정에 있는 모성형외과에서 눈,코 성형수술을 했었는데요.</p>
-        <p>3주전 눈,코 수술끝나고 마취에서 깬 이후부터 이 광대수술 받는날까지 그 병원 원장선생님은 한번도 뵙질 못했어요. 수술후 소독및치료 받으러 갈때마다 간호사 샘이 치료만 하고, 수술한 원장님은 본인이 수술한 환자들의 경과에 관심이 있기나 한건지, 보자고도 안하고, 수술실에서 수술만하고 그 뒤의 결과에 대해서는 나몰라라 하는것 같은 느낌을 받았어요.</p>
-        <p>수술후에 환자 입장에서 이것저것 불안하고 물어보고싶고, 경과가 제대로 되고 있는건지 확인하고 싶고 그런데, 수술하느라 바쁘시다며, 3주동안 그 원장쌤 얼굴 한번도 못&amp;#48476;었거든요. 그래서 그 성형외과에 대해 굉장히 실망스럽고, 불안하고, 모든 성형외과가 다 이런식인가 라는 의구심이 들던 찰나..</p>
-        <p>이곳 로코코 성형외과는 달랐습니다.</p>
-        <p>단순히 수술뿐아니라, 수술 후 관리, 경과에 대해서도 세심히 신경써주시고, 환자 한명,한명 모두 꼼꼼히 만나보시는 모습에 수술전부터도 굉장히 믿음이 가고, 안심이 되더라구요.</p>
-        <p>그리고 또 데스크에 계신 간호사샘들, 수술실 간호사샘들 모두 너무너무 친절하십니다.</p>
-        <p>무엇보다 수술결과는 말할 필요도 없겠죠?</p>
-        <p>이렇게 간단하게, 고통없이 얼굴 윤곽을 바꾸는 수술이 있다니,,,</p>
-        <p>ㅋ 정말 거저먹은 느낌입니다.</p>
-        <p>광대때문에 고민하고 계신분들 있다면, 걱정하지 마시고,</p>
-        <p>로코코에 맡기세요. 일반적인 수술보다 경제적으로도 부담이 덜 되면서, 수술후 붓기 등으로 고생안해도 되고, 효과 만점인 15분광대축소술입니다. ^^</p>
-        <p>감사드리고, 번창하세요.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="80"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,26 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요?</p>
-        <p>선생님께 스탠다드 코수술받은 예진이예요</p>
-        <p>아 역시 글을 쓸려니까 좀 쑥쓰러운데</p>
-        <p>너무 감사하는 마음에 써야할 것 같아서 이렇게 공개적으로 올립니다^^</p>
-        <p>수술한지는 한달정도 되었는데 거의붓기는 다 빠지고 너무 만족스럽습니다</p>
-        <p>무엇보다 너무 자연스럽게 되어 티안나게 이뻐진 것이 너무 좋구요</p>
-        <p>다른데서는 굉장히 까다롭고 어렵다던 복코를 이쁜코로 만들어주어서</p>
-        <p>너무 감사하게 생각합니다</p>
-        <p>상담때부터 친절하고 자세히 설명해주어 믿음이가서</p>
-        <p>다른데 제쳐두고 하게 되었는데 후회없는 선택을 하게 되어서 얼마나 다행인지..</p>
-        <p>하기 전까지 너무 아픈건 아닌가.. 혹시나 마취에서 안깨어나는건 아닌가..</p>
-        <p>별 걱정을 다하며 불안해했지만 통증도 없이 정말 감쪽같이 다른 사람이</p>
-        <p>된 기분이예요 ㅎㅎ 큰 붓기 멍 일주일이면 다 빠지고 통증 없이 수술부터 지금까지</p>
-        <p>잘 보내고 있습니다</p>
-        <p>수술후 주변사람들에게 적극적으로 김상호 원장님에 대해 홍보를 하고있어요ㅎㅎ</p>
-        <p>다시한번 세심한 배려와 진심이담긴 상담 수술을 해주신것에 감사드리고요</p>
-        <p>김상호 원장선생님외에 친절하신 직원분들 모두들 감사합니다</p>
-        <p>날씨추워지는데 건강조심하시고요 항상 좋은일 가득하기를 바랄께요^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="5"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">늑연골 명품코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=늑연골 명품코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

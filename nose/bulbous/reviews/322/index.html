@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,68 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>성형은 첨해보는 거라 수술 전부터 소감을 써봤어요.</p>
-        <p>저는 추석 전 토요일 1시에 수술했습니다.</p>
-        <p>처음 상담받았던건 7월 초이구요.</p>
-        <p>제가 여기 후기를 보면서 결심을 한 것 처럼 도움이 되었으면 해서</p>
-        <p>글을 남겨보아요~</p>
-        <p>사실 저는 다른데 상담도 한번 안 받고 로코코만 상담 받고 바로 결정해버렸네요.</p>
-        <p>인터넷 후기도 좋고 원장님도 신뢰가 가서 그냥 해버렸다는..</p>
-        <p>[수술 전날]</p>
-        <p>내일 아침이면 로코코로 가서 새로운 얼굴을 가진다..</p>
-        <p>지금의 얼굴이 싫은건 아닌데 살면서 완벽해지고 싶다 외모든 능력이든&amp;#4514;</p>
-        <p>[수술 당일 아침]</p>
-        <p>제대로한 선택인지 거울을 끊임없이 바라본다</p>
-        <p>그런데 해야겠지 싶다.</p>
-        <p>조금 두렵긴한데... 이 두려움을 참으면 새로운 세상이 열리리라...</p>
-        <p>여기 최대한 티 안 나고 자연스럽게 이쁘게 해주니까...</p>
-        <p>[수술 당일 병원]</p>
-        <p>9시에 필러 녹이는 주사 맞음 거의 남은거는 없는데 피부 가까이 있는거 까지 정리용으로 맞음</p>
-        <p>주사맞은 부분 살짝 멍듦</p>
-        <p>선생님이 코 디자인할때 반점이냐고 하심</p>
-        <p>멍든건데...</p>
-        <p>마취 전까 잘 하는 것일까 수십번 고민</p>
-        <p>수술대에 누울때까지 무서워요를 입에 달고 있으며 긴장함</p>
-        <p>예전에 지방흡입을 해봐서 수면 마취하면 기절 후 일어나면 끝날꺼라 예상했는데 코는 호흡때문에 좀 다르다고 함ㅜㅜ</p>
-        <p>마취 후 머릿속에 시간탐험같은 거 한 기분, 머릿 속은 계속 롤러코스터 타는 기분에 알 수 없는 뮤직비디오처럼 시공간을 움직이는 느낌.</p>
-        <p>어느 순간 주변의 소리들림</p>
-        <p>의사 선생님이 &quot;매스~&quot;(정확히는 다른 의학용어였는데) 뭐 이런 간호사에게 얘기하는 소리 들림</p>
-        <p>드라마에 전문의같이 프로페셔널한 느낌을 받아 눈 감고 있었지만 반할뻔 함ㅋㅋ</p>
-        <p>콧구멍에 기계가 들어가서 구멍을 벌린 느낌인데 살짝 이물감이 들며 불편한데 아프진 않음</p>
-        <p>선생님이 슥삭슥삭 뭔가 하는거 느껴짐 아프진 않음</p>
-        <p>숨을 입으로 쉬어야하는데 기침날까 살짝 긴장됨 갑자기 선생님이 &quot;숫자세새요&quot; 하자 또 의식 잃음(아마도 그때 광대한 거 같음)</p>
-        <p>내 체질이 이상한건지 전날 야근때문에 잠을 2시간밖에 못자고 아침을 안 먹어서 그런지 마취가 제대로 안깨서 애먹음 수술1시 시작 보통 코 45분 고양이 5분 광대 15분 1시간 걸린다는데 병원에서 계속 어지러워서 링겔 맞고 나오니까 6시반정도 됨. 병원에서 마스크랑 찜질팩 주니까 따로 구매는 안해도 될 듯.</p>
-        <p>난 이미 하나 샀었는데 내가 잘못 된 용도들을 사서 챙겨주신거가 도움이 되었음</p>
-        <p>집에 택시타고 와서 현재 9시 인데도 계속 살짝 어지러움 선생님이 자고 일어나면 괜찮아진다고 했으니 걱정은 안 함</p>
-        <p>광대랑 거의 통증없고 귀연골, 코가 살짝 욱신거림</p>
-        <p>코밑에 솜을 붙여주긴했는데 꽉 막은게 아니라서 다른 후기들처럼 숨쉬기 곤란하진 않음.</p>
-        <p>집에 와서 난 코피도 안 흐르고 솜이 덜렁거리기만 해서 그냥 때버림 그러나 거울보면 깜짝 놀람</p>
-        <p>내일부터 낮잠자면 얼굴붓는다고 해서 규칙적으로 자고 냉찜질하고 산책할 예정 오늘은 어지러우니 TV보다 자면서 푹 쉬어야지</p>
-        <p>[수술 2일 3일 4일]</p>
-        <p>아픈 곳은 없고 볼에 붙인 반창고가 답답하고 살짝 가려움</p>
-        <p>반창고 덕에 턱 살이 리프팅 되어 보여서 얼굴 작아보임 코 끗이 살짝 올라가 보여서 걱정됨</p>
-        <p>볼 쪽이 부은게 느껴짐</p>
-        <p>[5일]</p>
-        <p>추석 맞이 엄마를 봐야해서 반창고 땜(엄마한테는 회사 휴일 근무라고 거짓말 하고 추석 당일 집에 가기로 약속함]</p>
-        <p>볼 쪽 붓고 멍은 눈과 코 사이 살짝 노랗게 되지만 자세히 안 보면 괜찮음</p>
-        <p>볼펜자국 지우느라 힘들었음</p>
-        <p>코 모양 자체는 이쁜데 미간과 인중부분이 어색해서 수술한거 티남..</p>
-        <p>엄마가 봤는데 엄마가 대번 알아봄 ㅜㅜ</p>
-        <p>근육이 안 움직여서 웃는게 어색함</p>
-        <p>[6일 7일]</p>
-        <p>근육이 조금 좋아졌지만 여전히 어색함</p>
-        <p>[8일]</p>
-        <p>셀카 찍는 각도에 따라 괜찮아보이기도 하지만</p>
-        <p>여전히 인중과 미간이 어색함</p>
-        <p>코 끗이 넘 오똑해서 수술티가 좀 남..특히 옆모습은 많이 티남..</p>
-        <p>붓기때문이었으면 하는 간절한 바램ㅜㅜ</p>
-        <p>이대로 멈춘다면 수술한 티가 나서 고민스러울 듯..ㅜㅜ</p>
-        <p>비절개라서 수술 흉터등의 부작용 등은 없는 것 같은데 인중이 길어보이는 등 어색해보이는 건 해결이 필요할듯...</p>
-        <p>선생님 인중 부분이 튀어나보이고 어색한건 시간이 흐르면 자연스러워 질까요??;; 아직 8일차니까 그런거라고 생각하고 있는데..</p>
-        <p>생각보다 코에는 붓기가 없는 것 같아 이게 붓기가 아닐까봐 걱정이에요...</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_2013092282431816.jpg" alt="새로운 인생님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="322"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">복코에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=복코후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

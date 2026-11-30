@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,36 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>코 밑에 피받이 거즈 바꾸려고 잠깐 빼면서</p>
-        <p>운명의 코 모양을 처음 맞닥뜨리게 되었는데요,</p>
-        <p>와..</p>
-        <p>정말 할 말이 없습니다!</p>
-        <p>제가 코수술 결정하면서</p>
-        <p>무조건 예술가에게 받으리라는 결심을 했는데</p>
-        <p>오 이런..</p>
-        <p>너무 감동을 받아서 내일 내방함에도 불구</p>
-        <p>후기를 남깁니다.</p>
-        <p>여성들에게 아름다움을 발굴해주고, 또 창조해주는</p>
-        <p>조물주가 질투할만한 솜씨에 존경스럽네요.</p>
-        <p>이거 성형한 거 아까워서 가수라도 해야할지..</p>
-        <p>(어릴 때 꿈이 음악인^^)</p>
-        <p>농담이고요,</p>
-        <p>저는 항상 궁금한 게 인기 성형외과 선생님들이</p>
-        <p>정말 돈 많이 버시겠다.. 생각하면서도</p>
-        <p>여가 즐길 시간이 없겠구나.. 하는 생각도 듭니다.</p>
-        <p>이번 시즌이 생애 첫 성형수술인데</p>
-        <p>그 전에는 성형에 대해 무척 부정적이었는데</p>
-        <p>외모에 대한 자기결정권을 갖게 해 주는 성형에 대해</p>
-        <p>긍정적 측면을 절대 부정 못하겠습니다.</p>
-        <p>아 참! 관자놀이 지방이식도 마찬가지의 감동입니다.</p>
-        <p>사실 그것이 컴플렉스 1호였는데 와..</p>
-        <p>이건 뭐 조물주가 따로 없네요.</p>
-        <p>좀 더 격조있게 쓰고 싶은데 저도 아름다움을 갈구하는 여성인지라</p>
-        <p>흥분을 감출 길이 없네요.</p>
-        <p>'오직 실력승부 김샘 최고!'</p>
-        <p>*쑥스럽네요~^^*</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="74"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">복코에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=복코후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

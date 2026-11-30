@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,66 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>선생님 안녕하세요 ㅎㅎㅎ</p>
-        <p>저 부산잘도착했습니다</p>
-        <p>전 솔직히 글 남기지않으려했습니다</p>
-        <p>그렇게 몇달간 로코코 홈피에 들어와서 후기글보고또보고</p>
-        <p>그런후 다른병원은 알아보지도않고 결정했는데 말예요</p>
-        <p>오늘집에 와서 아무리 생각해도 글 남기지않곤 잠이안오겠더라구요</p>
-        <p>왜냐면요...</p>
-        <p>정말 너무나 좋아서 입이귀에 걸렸습니다 ㅎㅎ</p>
-        <p>수술전 얼마나 많이 고민하고 무섭고 두려운지 아마 다들 그러실거예요 하지만 수술후기글이 얼마나 수술결정에 도움이되는지 힘이되는지 알면서도 외면하려했던 제가 부끄럽네요</p>
-        <p>후기글 많이많이 보시고 정말 로코코 김상호원장님께 수술받는다는것 자체가 행운이라는거 후회없는선택일거라는사실 ~</p>
-        <p>알려드리고 싶어요^^*</p>
-        <p>온라인상담하고 바로 예약잡아 일저질렀어요 저~ㅋ</p>
-        <p>너무나너무나 간절히 원했거든요</p>
-        <p>그날 원장님 사진으로만 보다가 실제로 뵙구 ㅎ 연옌같으셨어요 ~</p>
-        <p>정확하게 거짓없이 자신있게 할말만 하셨어요 ~</p>
-        <p>전 그냥 뭐에 홀린채로 수술실로직행 ㅋㅋ</p>
-        <p>전 15분광대랑 이마지방이식원했었는데</p>
-        <p>변형하면 효과좋을거라하셨어요</p>
-        <p>붓기가 너무나 걱정되었지만 이왕하는거 후회없이하려구</p>
-        <p>변형으로 결정했는데 넘넘 잘한거같습니다~</p>
-        <p>그때 상담하신 간호사님말이 결정적이었어요~</p>
-        <p>15분광대만하면 45도광대가 꺽여보여 부자연스러워보일수있다고..</p>
-        <p>사실 45도 광대가 없다면 옆광대(15분광대)만 해도 효과를보겠지만</p>
-        <p>저같은경우에는 암만생각해도 그말에 일리가 있더라구요</p>
-        <p>수술은 정말 롤러코스터몇번타니 끝났구요</p>
-        <p>그런기분 첨이었습니다 ㅎㅎ 얼마나 기분이 신나던지 ~</p>
-        <p>아픈건 지방을체취당한 ㅋ 저의허벅지였어요~</p>
-        <p>3시간이상 암벽이라도탄듯 허벅지가 당기고 걷지도못했네요</p>
-        <p>하루지나니 금새괜찮아졌지만요</p>
-        <p>근데 광대는 안아팠어요</p>
-        <p>음식먹을때 무서워서 입이안벌어져 불편하지만 그무서운 광대수술이 어쩜이렇게 암치두않을까요 ..</p>
-        <p>원장님 실력이라고 봅니다 전..ㅎ</p>
-        <p>가족들은 저 이마지방이식하러 서울갔다온줄 알거든요</p>
-        <p>오늘 떨리는마음으로 엄마와 첫대면 ..</p>
-        <p>엄마하시는말씀이 이마지방이식했는데 왜케 이쁘냐구 ㅋㅋㅋ</p>
-        <p>딴사람같다구 넘 잘됐다고 좋아하시네요~</p>
-        <p>쬐끔 죄송했지만 가슴을 쓸었다는 ㅎㅎ</p>
-        <p>지금 4일째인데 하루가 다르게 부기가빠지는게 눈에 보이구요</p>
-        <p>치료할 때 원장님 저보고 표정이 안좋다구..</p>
-        <p>겁나고 그랬지만 나름 웃고있었쪄요</p>
-        <p>그런데 부어서 부어서 이마까지 빵빵해서 앵그리버드처럼</p>
-        <p>화난얼굴 ㅠㅠ</p>
-        <p>저 기분 괜찮았어요 원장님 ㅜㅜ ㅋ</p>
-        <p>아쉽게도 수술전사진이 노트북에 없네요</p>
-        <p>이거라도 괜찮으시다면 수술4일차라는거 감안하셔서 고민하시는분들께 도움되길바라봅니다~</p>
-        <p>한가지고민은요..</p>
-        <p>9월에 출국하는데 여권사진이 좀.. ㅎ</p>
-        <p>얼굴이 확바뀌진않겠죠?</p>
-        <p>이미비자신청한상태라 지금여권사진바꾸긴 어렵다네요</p>
-        <p>이것또한 행복한 고민이게쪄 ~~~</p>
-        <p>귀찮을텐데 이것저것 신경써주신 간호사님들 너무 고맙구요~</p>
-        <p>아침마다 얼굴형때문에 머리스탈만드느라 시간엄청허비했는데</p>
-        <p>이젠 시간 벌듯합니다</p>
-        <p>시간을 번다는거.. 정말 천금을줘도 사지못하는거지요</p>
-        <p>자신감도 마찬가지구요</p>
-        <p>너무 감사합니다</p>
-        <p>날로 번창하시길 바랍니다~~~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20130724804779012.jpg" alt="행복님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="307"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">미세지방이식에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=미세지방이식후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

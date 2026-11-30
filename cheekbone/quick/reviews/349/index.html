@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,56 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>3월 4일날 변형광대와 코 같이 수술받았습니다.</p>
-        <p>3년전에 상담받고 수술에 대한 공포로 포기하고 있다가..</p>
-        <p>그래도 해야겠단 생각이 들어 로코코를 찾아갔습니다.</p>
-        <p>3년전 상담을 너무 잘해주셔서 수술을 하게 되면 여기서 해야지 생각했고</p>
-        <p>코며 광대며 다른곳에서는 상담 안받고 바로 로코코로 갔습니다.</p>
-        <p>광대만 생각하다 이왕 직장 쉬는김에 코도 해볼까 하여 같이 했네요^^</p>
-        <p>광대가 주고 코는 겻들여 한거였는데</p>
-        <p>광대보다는 코가 더 큰 수술이더라구요~ 수술 후 관리도 코가 훨씬 힘들었구요..</p>
-        <p>광대는 변형 15분 광대와 아큐스컬프(?) 같이 했고 코는 메부리 살짝 깎고 통뼈인 코뼈 좀 갈아내고 비중격으로 코끝 세웠습니다.</p>
-        <p>광대는 한지 안한지도 모를정도로 수술때도 힘들지 않았을 뿐더러</p>
-        <p>수술하고도 통증이나 힘든 관리는 전혀 없었어요^^</p>
-        <p>두가질 같이해서인지 수술시간은 생각보다 길었습니다.</p>
-        <p>수술과정중이나 수술후에 큰 통증없었구요~</p>
-        <p>저는 크게 안붓는 체질이라 생각했는데 붓긴 붓더라구요~</p>
-        <p>수술 후 4일까지 절정으로 부었고 그 뒤로 서서히 가라앉았습니다.</p>
-        <p>3-4일째부턴 원장님 말씀처럼 사탕문것 같이 볼옆으로 붓기가 내려앉았었구요.</p>
-        <p>테이프붙인거 신경안쓰고 쇼핑하러도 가고 그래서 그런지 그 뒤론 쭉쭉 빠졌습니다.</p>
-        <p>눈쪽에 멍도 들었었는데 일주일 안되서 다 빠졌습니다.</p>
-        <p>코는 솜빼기전까지 숨쉬기가 힘들어서 좀 괴로웠구, 비중격이랑 절골 같이해서 코속 비중격부분이 부었다 가라앉았다 하고 있습니다.</p>
-        <p>광대 입벌리기는 크게 어렵지 않습니다.</p>
-        <p>일주일까진 티스푼으로 먹었구 2주된 지금은 쌈도 싸서 먹어요~^^;;</p>
-        <p>감각도 2주된 지금 거의 다 돌아온듯한데요..</p>
-        <p>45도 광대쪽이랑 미간, 코끝만 약간 둔합니다.</p>
-        <p>수술 후 효과는..</p>
-        <p>우선 광대는 옆광대는 만져봤을때 잘 들어갔어요^^</p>
-        <p>45도 광대쪽은 아큐스컬프를 같이해서 그런지 붓기가 많이 남아있어</p>
-        <p>사진상으론 크게 전후변화가 안타나는데요.</p>
-        <p>45도 광대에 딱딱하게 뭉친게 풀어지면 많이 갸름해 질것 같아요^^</p>
-        <p>시간이 서둘러 지나갔으면 좋겠어요&gt;..&lt;</p>
-        <p>처음에 테입 풀었을땐 코가 약간 들창코 같아 보여 걱정했는데</p>
-        <p>붓기빠지면서 자연스럽게 내려갔어요~</p>
-        <p>앞으로 더 자연스럽게 변하겠죠?^^</p>
-        <p>저는 성형전에 수술에 대해 크게 알아보지 않고 덜컥 수술을 받았는데요</p>
-        <p>막상 하고 나니 하나하나가 굉장히 불안하고 걱정되더라구요.</p>
-        <p>성형 후에 오히려 매일같이 코나 광대 성형에 대해 검색해보고 더 그랬네요.</p>
-        <p>코안에 머 하나 작은것만 생겨도 어찌나 불안하던지..</p>
-        <p>그래도 다행인건 인터넷에서 후기들을 보면 원장님 뵙기가 하늘의 별따기라</p>
-        <p>불안한 변화가 생겨도 직접 여쭤볼 수 없어 답답해 하던 내용들이 많던데..</p>
-        <p>로코코는 성형 후 네번정도 다시 방문했던것 같은데</p>
-        <p>매번 갈때마다 원장님 직접 뵙고 뭐 궁금한거 없는지 여쭤봐 주시고 해서 감사했습니다.</p>
-        <p>인터넷에서 본 그 어떤 글이나 후기보다 원장님 괜찮다 한마디가 훨씬 마음의 안정이 되더라구요^^</p>
-        <p>그런점에서 너무 만족스럽고 감사합니다.</p>
-        <p>다음에 다시 용기가 생기면 이마거상술 하러 갈게요~ㅋㅋ</p>
-        <p>+질문+</p>
-        <p>제가 눈뜰때 이마근육을 많이 쓴다고 들었었거든요..</p>
-        <p>성형후에 이마 움직임이 약간 눈해져서 그런지 눈뜨기가 피곤하네요~</p>
-        <p>차차 좋아지는거 같기도 한데 이거 괜찮은거 맞나요?^^</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201403191356711275.jpg" alt="광대랑코님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="349"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

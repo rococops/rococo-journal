@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,23 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>원장님 안녕하세요..</p>
-        <p>15년도에 무턱보형물 수술과 17년도에 비절개 눈매교정을 수술 받았는데 결과에 매우 만족하여 후기를 올려보아요.</p>
-        <p>로코코를 오게 된 계기는 인터넷에서 여러 사이트를 둘러보다가 원장님 블로그를 보고 오게 되었습니다.</p>
-        <p>저는 원래 광대를 생각해서 블로그를 찾았는데 블로그를 읽어보니</p>
-        <p>광대도 문제인데 턱이 더 큰 문제같다고 생각하여 군대가기전에 턱을 먼저 수술했습니다.</p>
-        <p>제가 수술전에도 티안나게 적당히 되었으면 좋겠다는 식으로 상담하였고 제 생각이지만 원장님도 티가 나지않으면서도 +는 확실한 느낌으로</p>
-        <p>수술을 진행하신다는 느낌을 받았습니다.붓기는 마스크를 쓰면 모를정도로 적게 부었고 부은것도 3~4일정도만 지속되었던걸로 기억납니다.</p>
-        <p>수술후에 부x친구가 봐도 수술했는지 몰라보고 뭔가 전보다 나아졌다는 소리를 들었습니다.턱이 다른 부위에 비해 비교적 티가 안나는 부분인 이유도 있겠지만 만족만족 하였습니다.</p>
-        <p>17년도에 제대하고 비절개눈매교정수술을 받았는데 이 수술도 매우 만족합니다.. 수술하고 1주일 뒤에 제가 라인을 조금 올리고 싶다고</p>
-        <p>얘기하였는데 선생님이 바로 올려주셔서 매우 감동하였습니다..</p>
-        <p>눈매교정도 붓기는 2~3일정도는 티는 나지만 일상생활에 큰 지장은 없었고 1~2주정도는 멍들어 있던걸로 기억납니다.</p>
-        <p>상담한것 처럼 모양도 진짜 티는 안나지만 +는 확실한..</p>
-        <p>매우 만족합니다..</p>
-        <p>전역하고 친구랑 놀고 다음날 군복입고 수술하러 갔었는데 생각해보니 부끄럽네요..</p>
-        <p>급마무리 하겠습니다. 연휴 건강히 보내세요~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="631"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">무턱성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=무턱성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

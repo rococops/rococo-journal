@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,34 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요~^^</p>
-        <p>시간이 어느덧 흘러 비중격연골로 코끝 성형을 한지도 2년이 훌쩍 넘었네요</p>
-        <p>다들 안녕하신지요...</p>
-        <p>지방에서 올라가 코끝이랑 광대랑 수술받고</p>
-        <p>여러모로 감사인사 제대로 못들인거 같아요</p>
-        <p>지금에서야 감사인사 전합니다</p>
-        <p>그간 저는 결혼도했고 아이도 낳았어요 ㅎㅎ</p>
-        <p>다름아니라 거리도 가깝고 시간도 여유가 있음 한번 찾아가서 상담하고 싶은데</p>
-        <p>급한마음에 우선 상담글남겨요</p>
-        <p>그때 코끝을 비중격연골로 하고 콧대를 원장님께서 필러로 더 이쁘게 잡아주셨는데요</p>
-        <p>2년이 지난지금 필러 맞은곳이 약간 낮아진듯하여 문의드립니다</p>
-        <p>다시 필러를 맞아야하나요?! 티는 거의 안나지만 뭐랄까?! 그냥 노파심에 다른이들은 알아보지도 못하는데 저 자신만 거울보며 약간 낮아진거 같다</p>
-        <p>그러거든요^^</p>
-        <p>다시필러를 맞으면 비용이 드나요?!ㅠㅠ</p>
-        <p>그냥 해주실순 없는지요 ㅎㅎ</p>
-        <p>그리고 한가지 더 문의 드려요</p>
-        <p>이마요</p>
-        <p>자가지방으로 이식하는건 알곤 있지만</p>
-        <p>우선 필러로 먼저 해보고싶은데 가능한지요?!</p>
-        <p>가능하다면 그 비용은 얼마가 드는지 알고싶어요</p>
-        <p>지방이고 또 아기도 어려서</p>
-        <p>서울에 왔다갔다 할 시간적 여유가 많지않아서</p>
-        <p>우선은 제일 궁금한거 몇가지 질문후에</p>
-        <p>예약잡고 가려구해요</p>
-        <p>죄송하지만 좀 자세히 상담부탁드려요^^*</p>
-        <p>늘~ 환자와 함께 기쁨주시는 원장님과 스텝분들 감기조심하시구 행복이 깃들기를 바랄께요^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="400"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">비중격연골 코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=비중격연골 코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

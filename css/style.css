@@ -2500,3 +2500,6 @@ html, body { overflow-x: clip; }
 .guide-landing-link:hover strong { color: var(--accent); }
 @media (max-width: 640px) {
 }
+
+/* 후기 본문을 서버에서 받는 동안·실패 시 문구 */
+.paywall-loading { text-align: center; color: var(--gray-400); font-size: .88rem; padding: 2rem 0; }

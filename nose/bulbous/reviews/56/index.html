@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,25 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>울딸 복코 수술하기까지 중1부터 고 3까지 장장 6년 사연도 많지요.</p>
-        <p>아무튼 고 2 겨울방학 때 원장님 뵈었을 때 내동생 같으면 말리겠다고 한창 공부해야할 시기에 수술은 미뤘으면 좋겠다고 너무나 부드러운 말로 타일러주시고</p>
-        <p>입시끝나고 오면 언제든 해주시겠다던 약속까지 지켜주셔서</p>
-        <p>울딸 지금 인생에서 가장 행복한 시간을 보내고 있어요.</p>
-        <p>6년동안 사진이 없었는데 요새는 아이폰보면 모조리 셀카랍니다.</p>
-        <p>외관상으로 붓기 빠지는데 딱 일주일 걸리고 교회도 학원도 나갔기 때문에 아무도 몰라요 ㅎㅎㅎ</p>
-        <p>본인이 수술한 사람만 빼면 (울딸도 이제 길거리 다니면서 다 알아봐요 ^^ )</p>
-        <p>지인 의사선생님 맞습니다.</p>
-        <p>저도 이제 누구든지 선생님께 소개해드릴거에요.</p>
-        <p>저도 나이가 리모델링 할 시기가 왔으니선생님 찾아갈거구요.</p>
-        <p>인상도 좋으시고 솜씨도 좋으시고 인격도 훌륭하신 선생님,</p>
-        <p>성형이 필요한 사람들에게 하나님 빼고 가장 어메이징한 선물을 주시는 분같아요.^^</p>
-        <p>저도 울 딸에게</p>
-        <p>&quot; 하나님 빼고 솜씨 최고다. 절이라도 하고 싶다 &quot; 요렇게 말했었답니다. ㅎㅎ</p>
-        <p>개원 진심으로 축하드리고</p>
-        <p>오랫동안 사람들에게 명품솜씨 베풀어주시길 기도합니다.</p>
-        <p>김상호 원장님 감사드립니다.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="56"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">복코에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=복코후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

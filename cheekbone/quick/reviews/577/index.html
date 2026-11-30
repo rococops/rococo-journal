@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,25 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>ㅎㅎ 저도 이런글을잘쓰는편은 아니지만 수술전 여기많은 후기를 적어주신 분들덕분에 확신도들엇고 수술후 어떻게해야하나 사후관리?? 그런것도 보면서 도움이많이됫어서 이렇게 글을남겨요</p>
-        <p>오늘 설연휴전!! 오전 9시에 예약을 하고</p>
-        <p>저는 변형 광대패키지 (변형45도퀵광대+아큐브지방흡입+미니리프팅+심볼부지방이식) 을햇어요</p>
-        <p>사실 진짜어릴때부터 광대에대한스트레스가 진짜많이받앗거든요 옛날에는 볼도 많이 꺼진편은아니엿는데 교정을하면서 턱이 갸름해짐과동시에 볼이 아예 푹 패여버리더라구요...옆광대도옆광대지만 45도광대도 그것때문에 너무돋보이고...심지어 저희엄마마저 넌 광대는해야겟다고ㅜㅜㅠ</p>
-        <p>사진찍을때 여간스트레스가아니엿어요ㅠㅜㅠ</p>
-        <p>그러다가 정말 이건 해야겟다 맘을 먹고돈도악착같이 모으고 병원도알아보고하다가</p>
-        <p>저희 어머님도 사실.광대수술을...하셧거든요..ㅎ 입안절개보다는 두피절개가 더 안전하기도하고 볼처짐이많이 없다. 요새 입안절개가많은데 돈이더들더라도 두피절개를찾아보라고 해서 찾게된게 로코코!!! 성형외과엿어요...사실 진짜 여러병원다니면서 느낀게 선생님들이 돈을 버시는목적이아니신 정말 그환자의 수술후 결과를 솔직히 말씀하시고 아니건 아니고맞는건 맞다 하시는 그런분들이 믿음이가더라구요.. 역시 선생님도그런분이셧기에 믿음가서 선택하게됫구요~ㅎㅎ</p>
-        <p>저는 상담가기전부터 심볼부지방이식을 생각하고 갓는데 역시나ㅎ 추천해주시더라구요</p>
-        <p>역시나 저도 광대가 많이 나온편은아니고 볼이많이 꺼지고 턱이왜소하다보니 광대가많이보여</p>
-        <p>지는얼굴이라고말씀하시더라구요. 전 앞광대? 45인가 지방도 웃을때 폭발할듯...스트레스엿거든요..</p>
-        <p>그래서 수술효과가 막 좋은케이스라고는 안하셧지만!!! 광대가그래도 들어갈공간이잇고 심볼부거진거채워주면 훨씬 부드러워질것같다고해주셔서ㅎㅎ 수술을 선택햇어욯ㅎ</p>
-        <p>근데 이상하게전날부터 별로안떨리고 수술대 눕기전까지는 별로안떨렷던거같아요~ 근데 눕고나니 덜덜.. 제가 사실 쌍수랑트임을햇는데 부분마취가 중간에 살짝 깬적이잇어서 정말 아파죽을뻔햇던적이잇어서 너무걱정되더라구요 또 그런일이생길까... 처음 잠들기전에아마제가ㅋㅋㅋㄱ제가원래속얘기를잘안하거든요 그냥 뭐만해줘도 감사합니다감사합니다 만 하다가 살짝 어지러워 정신줄을 놓을때 아프냐고 제가 전에수술할때 너무아팟다고 그런일없겟죠? 하고 얘기를햇던거같네요ㅋㅋㅋㅋ그리고 원장님이 숫자세라고하는 동시에 세다가 정신을차려보니 수술이끝나고 간호사언니부축을받으며회복실에가고잇더라구요 저는 사실 아무꿈도안꾸고그냥 눈감고일어나니 끝낫어요ㅋㅋㅋㅋ아프지도않고...그냥 멍...해서 혼자 회복실에서 걍 별 이상한생각을햇던거같아요 수술한것도잊어버리고...</p>
-        <p>ㅋㅋㅋㅋㅋ 살짝 광대가 뻐근하다? 그리고 허벅지가 살짝 주사맞고난뒤 통증? 외에는 너무 멀쩡해요 살짝 어지러운거빼고는 별로 힘든게전혀없네요...내가수술을한건가싶고...ㅋㅋㅋㅋ</p>
-        <p>엄마랑 식당와서 밥도잘먹고...사실 지금 초코바나먹다가 좀딱딱해서그런가 먹을때 광대가 계속 뻐근하더라구요..잘못될까봐 먹지말까생각과 동시 이미.. .ㅎ 초코바는 제배속에....ㅎ 괜찮겟죠?</p>
-        <p>사실 심볼부꺼진거랑 폭풍 지방앞광대가 너무스트레스엿어서 그것만 괜찮아도 전너무좋을꺼같아여ㅠㅠ</p>
-        <p>아직첫날이라 이정도후기 뿐이지만 테이프도때고 경과후에 한번더 사진과 후기 남길게요</p>
-        <p>오늘 수술 잘 마무리지어주셔서 감사합니다ㅠㅜ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="577"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,46 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>이제야 후기를 올리게 되네요.</p>
-        <p>매번 블로그 홈페이지 내 여러 후기들보면서 간절했던 맘이였는지라 ㅎㅎ</p>
-        <p>고민 또 고민 .. 끝에 로코코를 알게되었어요.</p>
-        <p>여기서 해야지라는 마음을 몇개월전에 먹었지만</p>
-        <p>막상 이런 대수술?은 처음인지라 그냥 생긴데로 살까..</p>
-        <p>하지만 스트레스는 감당이 안되더라구요 .. 그래서</p>
-        <p>온라인 상담으로 시작!! 직장인이라 시간이 정말 안나서 병원내원은 힘들고 카카오톡으로 사진투척하며 !! 상담을 하고 .. 고심끝에 수술 예약을 잡았죠 ...</p>
-        <p>수술하루전에 병원 내원을 해서 원장님 뵈었는데</p>
-        <p>소문데로 잘생기셧네요. 음?ㅎㅎ</p>
-        <p>전 볼살이 워낙 없어서 변형을 해도 .. 붓기있는 동안은 보기 좋지만 차후 붓기가 다빠지고 나면 ...없는 볼살때문에</p>
-        <p>수술을 한건지 .. 생각했던 것보다 효과는 미미 하다고 하셨던거같은 ..하지만 라인은 전보다 효과를 볼거라 하신거같은 ㅎㅎ</p>
-        <p>생각지도 않은 ..말씀에 이왕하는거 해보자 !!해서</p>
-        <p>변형+아큐스?+심부볼 지방이식 선택!!!</p>
-        <p>2월8일 !!</p>
-        <p>드디어 결전의 날입니당 ..</p>
-        <p>수술대에 오르고 아프진 않나요? 라며 말하니 원장님이 아픈건 없다하시며 ...</p>
-        <p>숫자를 세보래요 ..그래서 전 1.2.3 ..........? 다른 후기에서 본것처럼 뭔가 롤러코스트 타는기분..그 현상은 기억이 나요 ...</p>
-        <p>그렇게 .. 시간이 흘러 1시간30분정도 된거같아요 ..전</p>
-        <p>볼이식도 같이해서 시간이 좀 걸린듯 ㅎㅎ</p>
-        <p>저 같은 경우는 별로 아픈건 없었어요.</p>
-        <p>걍 뻐근한정도 .. 입은 3일정도 잘 안벌려지고</p>
-        <p>다만 불편한건 제가 교정중이라 뭘 먹기가 참 거시기 했다는..</p>
-        <p>양치도 좀 그렇고 생에 가글 그렇게 한적은 첨이였다는 ㅋㅋ</p>
-        <p>붓기도 3~4일째가 참 대박 이였고</p>
-        <p>회사출근할때도 양볼에 붙힌 테이프도 일주일 내내 하고 갔다는...</p>
-        <p>-_-ㅋㅋ직장동료들 저보면 멍~타면서 일주일 버텼네요 ㅎㅎ</p>
-        <p>일주일 후 병원가서 드디어!!!띠고 양옆에 그 철같은거 제거하공.. 제거한곳이 한 3~4일 욱씬거려서 미쳐 버렸다는..</p>
-        <p>머리 감는것도 .. 걍 편하게 미용실가서 머리만 감았네요</p>
-        <p>하루하루 지날수록 빠지는 붓기에 ..</p>
-        <p>직장동료등른 전보다 뭔가 달라진거 같다며 ..</p>
-        <p>훨씬 낫다고 ..</p>
-        <p>-_ -ㅋㅋ 더어려보인다고</p>
-        <p>아무튼 기분이 좋아요.</p>
-        <p>사진투척 합니당</p>
-        <p>맨마지막이 최근이에요 !!!</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20140222666614830.jpg" alt="루팡님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_201402221172498547.jpg" alt="루팡님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_201402229167687.jpg" alt="루팡님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="346"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

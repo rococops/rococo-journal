@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,17 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>혼자서 같은 각도로 사진 찍는게 참 어렵네요ㅋㅋㅋ</p>
-        <p>저는 광대 고민만 8년 넘게 하고... 5년전 때 원장님과 상담한 후 마음을 접었다가 수술하려면 지금이 마지막 기회다 생각이 들어 재상담도 없이 덜컥 수술을 예약해버리고 말았습니다. 5년만에 원장님을 뵈니 굉장히 반갑고, 그때와 느낌이 사뭇 다르시더라구요. 안경도 헤어스타일도 바뀌신 것 같아요ㅎㅎ 속으로만 반가워하고 별 말씀은 못드린채로 속전속결로 상담, 수술준비, 수술, 회복실까지 이어졌습니다.</p>
-        <p>붓기와 멍은 다른 뼈수술보다는 훨씬 덜하지만 적어도 일주일은 쉬어야할 것 같은 정도입니다. 8일차인 오늘은 눈 끝 약간의 빨간멍과 볼에 노란 멍들이 남아있고 아직 붓기가 꽤 많아 웃을 때 많이 어색합니다.</p>
-        <p>후기 중에 붓기 때문에 얼굴이 너무 평면적으로 보여 며칠간 우울했다는 후기가 있었는데 자는 6일차까지 그랬던 것 같습니다. 거울 볼 때마다 언제 빠질까...만 반복ㅋㅋㅋ 그래도 지금은 아는 사람이 보면 얼굴이 부었네? 정도 입니다. 일주일차인 어제 모자 쓰고 출근했는데 물어보시는 분은 없더라구요.</p>
-        <p>실밥 제거하러 갈 때 마사지법 배웠는데 이에 대해 자세히 알려준 후기를 본적이 없어서 너무 당황스러웠어요 거기를 이렇게 세게 꾹 누른다고..? ㅋㅋㅋㅋ 직원분이 꾹 누르시며 알려주시는데 충격받았었어요. 그래도 지금은 은근히 누르는 시간이 기다려지는... 마성의 마사지입니다.</p>
-        <p>광대가 준 것 같긴한데 붓기 때문에 잘 모르겠어서 사진 찍어보니 많이 다르네요^^ 붓기 빠질 나날이 기다려져요~ 역시 원장님 실력 무한신뢰합니다. 5년전 상담 받고도 걱정 없이 바로 수술 예약한 이유죠.</p>
-        <p>지방흡입하실 때 지방은 어느정도 나왔는지 괜히 궁금하네요~ㅋㅋ 수술은 잘 되었는지요? 2주뒤 경과 때 뵙겠습니다. 감사합니다 원장님~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20220310767511520.jpg" alt="8년고민타파님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_20220310767511520.jpg" alt="8년고민타파님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="709"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

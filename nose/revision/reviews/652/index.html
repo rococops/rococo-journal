@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,42 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>2019.3.11 고대하던 코 재수술을 했습니다.</p>
-        <p>2013년 6월에 처음 했던 코수술의 코 끝 보형물 비침현상으로</p>
-        <p>2018.4월에 보형물제거수술을 하고 코끝이 거의 사라지듯 짧아졌고 자신감도 떨어져서</p>
-        <p>사진 찍는 걸 좋아하던 저였는데 얼굴사진을 기피하는 약 1년정도의 기다림의 시간이 있었어요.</p>
-        <p>첫수술때는 여러 병원 알아보지도 않고 보형물 종류나 수술방법 등도 자세히 모른채 했었고</p>
-        <p>결과물이 100프로 마음에 들지도 않았지만 받아들이고 지내다가</p>
-        <p>코끝 보형물 비침 부작용까지 나타나서 제거했던 거라</p>
-        <p>재수술은 꼭 신중에 신중을 기해서 하고싶었어요 그래서 세군데 정도 병원 상담을 하고 마지막으로 로코코성형외과를 찾았습니다.</p>
-        <p>방문 전에도 이미 코 성형을 너무 예쁘고 자연스럽게 잘 해주시기로 유명하다고 소개를 받았지만</p>
-        <p>김상호원장님을 직접 뵙고 그 당시 제 코의 상태와 적당한 재수술방법,</p>
-        <p>가능한 결과물에 대한 아주 냉정하고 자세한 설명을 듣고 나니</p>
-        <p>아! 이 원장님께 수술을 꼭 받아야겠다 라는 확신이 생겼어요.</p>
-        <p>무엇보다도 타병원과 달리 무조건 원하는대로 가능하다가 아니라</p>
-        <p>현상태와 한계점, 예상되는 결과에 대한 정확한 판단과 설명이 오히려 믿음이 갔어요.</p>
-        <p>부작용으로 인한 재수술이다 보니 사실 안전하게 복원하고 싶다 정도였지</p>
-        <p>드라마틱하게 더 예뻐지고 싶다라는 기대가 없었는데</p>
-        <p>수술 후 회복기간을 거치고 코에 있던 부목과 테이프를 제거한 날 거울을 보고 깜짝 놀랐습니다 정말 예뻤거든요</p>
-        <p>붓기도 채 다 빠지지않았을 때지만 코의 각도 살아난 코 끝, 전체적인 모양까지 기대 이상이었어요</p>
-        <p>지금은 수술 후 두달정도 되었는데 아직 잔붓기는 남아있지만</p>
-        <p>제 얼굴에 조화롭게 어울리는 코 모양과 매끈하게 뻗은 콧대, 살아난 코 끝, 그리고 각도까지 제 속마음을 들여다 보신 것처럼 만족스럽게 만들어 주셨습니다.</p>
-        <p>처음 했던 코수술은 뭐였지 싶을 정도로 재수술을 하길 잘했다고 생각하고 있습니다.</p>
-        <p>저는 디자인을 전공하고 디자인 일을 했던 사람으로서</p>
-        <p>직업상 사소한 1mm의 오차나 불균형 등을 예민하게 받아들이고 참지 못하는 성향인데</p>
-        <p>재수술한 제 지금 코는 크게 거슬리는 부분이 전혀 없는 아주 만족스러운 코입니다 (거슬리는 부분이 없다는 건 아주 많이 중요한 부분이예요!!)</p>
-        <p>제 분야는 아니지만 개인적인 생각으로 성형외과의사는 예민한 손 끝 전문적인 기술력(테크닉) 뿐만 아니라</p>
-        <p>미에 대한 감각까지 필요한 직업이라고 생각합니다.</p>
-        <p>그런데 김상호 원장님은 능숙하고 전문적인 수술기술 뿐만 아니라</p>
-        <p>미적 감각까지 뛰어나신 다 갖춘 진짜 성형외과 전문의가 아니신가라고 감히 판단해 봅니다.(제 표현력이 미흡하네요)</p>
-        <p>앞으로 1년정도까지는 계속 잔붓기도 더 빠지고 코모양이 자리잡는 시기일텐데 지금도 정말 만족스럽고 앞으로도 더 기대가 되요 매일매일 거울로 확인하는 제 모습이 너무 좋습니다.</p>
-        <p>개인적으로 힘든 일이 있었고 극복하는 시기 중에 코 재수술도 하게 되었는데</p>
-        <p>이 결과 덕에 단순히 외적인 자신감 뿐만 아니라 내면의 나에 대한 자신감까지 회복하면서 새로운 출발을 시작하려고 해요.</p>
-        <p>그런 의미에서 김상호원장님은 제 은인이세요 ^^</p>
-        <p>정말 감사합니다!! 원장님 말씀대로 앞으로 좋은 일로 다시 뵙게 되면 좋겠어요!!</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_20190514693951346.jpg" alt="홍0경님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="652"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">코재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=코재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

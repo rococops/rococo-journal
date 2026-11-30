@@ -22,3 +22,7 @@ drafts_local/
 
 # 세션 이관 메모 (내부 마케팅 수치 포함, 공개 저장소라 제외)
 HANDOFF*.md
+
+# 후기 본문 업로드 토큰 (tools/lock_reviews.mjs)
+.review_token
+.supabase_anon

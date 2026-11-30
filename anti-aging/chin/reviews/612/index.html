@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,34 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 ~ 일년전에 무턱수술하고 이번 추석때 귀족+심부볼지방이식 수술한 환자 입니다</p>
-        <p>인터넷에서 물건사고 후기이런거 전~ 혀 안쓰는 저인데 이렇게 사진까지 첨부해가며 후기를 적고 있네요 ㅋㅋㅋ</p>
-        <p>후기를 적게된 이유는 원장님께 감사한 부분도 있지만 그것보다도 더 큰 이유는 많은 분들이 성형수술을 결정하기 전까지 많은 고민과 갈등을 하시는걸 알기에! (저또한 그랬구요)</p>
-        <p>그런 고민들을 조금이라도 해소시켜드리고자 ... 귀찮음을 무릎쓰고 ..간단하게라도 후기를 남기려고 합니당!</p>
-        <p>제가 글재주가 없기 때문에 짧게 적을게용..! 짧지만 좋은 정보가 되셨으면 좋겠습니당</p>
-        <p>1. 무턱수술</p>
-        <p>무턱수술은 성형만족도 갑of갑 인 수술인거 같아요. 주위에 무턱수술을 한사람이 없어서 큰 기대를 하지 않았는데 하고나서 완~전 만족하고있어요.</p>
-        <p>이물감이나 염증도 전혀없고 제가 살짝 입툭튀 느낌이 있어서 뚱해보이고 촌스러운 입매였는데 하고나서 훨씬 여성스러운 입매로 변했어요.(★첨부사진 참고★) 완전 강추 !!</p>
-        <p>또 좋은건 다른 수술에 비해 붓는정도가 눈에 확 뛰지 않아서 수술후 3일만에 출근했는데도 사람들이 못 알아볼 정도로 부담 없는 수술인거같아요!</p>
-        <p>2.심부볼 지방이식</p>
-        <p>볼살이 아예 없는건 아니였지만 나이가 들면서 조금씩 빠지니까 옆광대가 도드라져보이더라구요</p>
-        <p>그래서 귀족수술 하면서 같이 했는데 하고나서 얼굴볼륨이 확실히 생겼어요. 볼륨이 생기니까 이목구비도 더 또렷하게 보이는거같아요.</p>
-        <p>얼굴에 볼륨이있어야 하는걸 다시 한번 느꼈습니다.</p>
-        <p>어려보이는 장점은 두말하면 잔소리네요 ㅋㅋㅋ</p>
-        <p>또 대부분의 사람들이 지방이식하면서 심술보처럼 볼처짐 생겨서 나도 그렇게 되면 어쩌나 걱정했는데 실장님께서 심부볼은 볼처짐 현상 없다고 말씀해주셔서 안심했어요~ 일반 지방이식보다 심부볼지방이식이 훨씬 더 자연스럽게 생착 되는거 같아서 부담이 없는거 같아요</p>
-        <p>2차 리터치도 빵빵하게 부탁드립니당!&gt;_&lt;</p>
-        <p>3. 귀족수술</p>
-        <p>제가 코옆에가 많이 꺼져있어서 가만히 있어도 팔자주름이 있었는데 하고나서 깊은 주름이 사라졌어요</p>
-        <p>보형물이 작고 코옆이라 많이 움직이지 않을까 걱정했는데 이물감도 없고 지금 자리를 잘 잡고 있어서 만족하고 있습니다.</p>
-        <p>큰보형물을 넣어서 웃을때 부자연스러운 사람도 봤었는데 김상호 원장님은 워낙 자연스러운 미를 추구하시니까 과하지 않게 자연스럽게 잘 되서 만족합니당~!</p>
-        <p>여행 갔다오면 여행사진 보면서 힐링하듯이 로코코에서 수술하고 나서 성형전 사진과 지금 사진 보면서 힐링하고있어요 ..ㅋㅋㅋㅋㅋ</p>
-        <p>끝으로 원장님 너무너무 감사드리고 주위 지인들에게 많이 강추 할게요!</p>
-        <p>제가 추천해준 친구가 여기서 눈밑지방재배치하고 완전 만족하고있어서 저도 뿌듯하네요!</p>
-        <p>그럼 2차 리터치 하는날 뵐게요~ !</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201712122051652485.jpg" alt="키키키님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_201712122051652485.jpg" alt="키키키님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="612"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">무턱성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=무턱성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

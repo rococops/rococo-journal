@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,25 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>수술 후 2주째에 사진없이 후기 남겼었는데 4달이나 시간이 흘렀네요 ㅎㅎ</p>
-        <p>1)붓기경과</p>
-        <p>1주차-붓기는 붓는구나..하지만 뼈 수술한 사람의 붓기는 절대 아닌 정도의 붓기</p>
-        <p>2주차-옆 광대가 사라진 것은 확실히 느낄 수 있음. 앞광대는 아직 부어있음. 이 시기부터는 수술했다는 티가 안남. 가까운 사람은 약간 부었네 말하는 정도.</p>
-        <p>3주차-붓기가 쭉쭉 빠지기 시작. 앞광대도 조금씩 효과가 눈에 보이기 시작함.</p>
-        <p>한 달차-이정도면 다 빠진거겠지?라고 생각했으나 본격적으로 미용적으로 예쁘게 빠지기 시작했음.</p>
-        <p>두 달차-세수하다가 거울을 봤는데 가로폭이 확 좁아보여 깜짝 놀람. 매끄러워진 라인이 점점 크기도 축소되는 느낌</p>
-        <p>세 달차-앞광대 잔붓기가 조금씩 더 빠지는 느낌.</p>
-        <p>2)수술 팁</p>
-        <p>수술 중이나 직후나 아픈 부분은 전혀 없구요. 수술 금식 직전에 든든히 먹고 가시면 수면마취 풀릴 때 훨씬 덜 힘드실 거예요^^..긴 공복상태에서 수술들어가시면 빈 속에 과음하시는 것과 같습니다 ㅠㅠ꼭꼭 챙겨드세요!</p>
-        <p>+정민희(맞나요?ㅠㅠ)간호사님 다른 수술때문에 재방문했을 때 알아봐주시고 그때 수술한 부분은 어떠시냐고 물어보셔서 놀랐던..저 뿐만 아니라 다른 경과보러 온 환자분들 한 분 한 분 다 기억하시고 먼저 챙겨주시는 모습에 역시 로코코구나..라는 생각이 ..ㅎㅎ원장님은 정말 외적으로나 내적으로나 사람을 보는 눈이 탁월하신 듯합니다..(+김채원실장님 안계셔서 슬펐어여ㅠ_ㅠ..)</p>
-        <p>3)사진은 비포-애프터(90일)-다른 사진으로 전 후(3달정도 이후)사진입니다.</p>
-        <p>4)눈매교정도 받았는데 눈뜨는 힘이 훨씬 편해졌어요 ㅎㅎㅎ가볍게 눈을 뜨는 느낌이에요..사진이랑 자세히 후기올리고 싶은데 교정하면서 원래도 낮았던 쌍커풀선이 더 낮아져서 ㅠㅠ(원장님이 무료로 매몰교정해주신다고 걱정말라고 하셔서 완전 감동받았던..ㅠ_ㅠ) 곧 교정하러 가니까 눈매교정 비포애프터는 그때 예쁘게 찍어서 남길게요 ~ (+그런데 눈두덩이지방때문인지 근육이 쳐져서 인지 쌍커풀을 자꾸 먹는 느낌인데 이 부분은 매몰로 교정이 가능한가요 혹시 지방제거 하면 좀 더 나아질까요?)</p>
-        <p>원장님 그리고 로코코직원분들 좋은 하루되세요 :) 감사합니다.</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_2016052876012737.jpg" alt="코코광대님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach2/2_2016052876012737.jpg" alt="코코광대님 후기 사진" loading="lazy">
-        <img src="https://rococops.com/files/postscript/attach3/3_2016052876012737.jpg" alt="코코광대님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="540"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

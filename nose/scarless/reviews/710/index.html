@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,33 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>코수술을 20살때부터 쭉 고민만? 하던 31세 여성이에요 ~</p>
-        <p>이번에 로코코에서 쌍커플 재수술+비개방 코성형수술을 하고 만족도가 너무너무 높아서</p>
-        <p>저도모르게? 후기를 써야겠다고 생각해서 후기까지 쓰고 있네요 ㅋㅋㅋ...</p>
-        <p>먼저 코 !</p>
-        <p>이번에 로코코에서 쌍커플재수술(매몰)+비개방 코성형</p>
-        <p>제 코는 뭉툭한 느낌에+약간 쳐져있고+콧대도 매우 낮았던 종합적으로 문제 많던 코였어요 ㅠ.ㅠ</p>
-        <p>사실 동생이 저보다 먼저 로코코에서 수술을 진행하고 집에 왔는데 너무너무 자연스럽게 예뻐지고,</p>
-        <p>통증이나 수술 후에도 큰 불편함 없이 지내는 모습을 보며 바로 다음주 금요일에 상담을 가게되었고</p>
-        <p>주말을 보낸 월요일에 바로 수술하기로 후다닥?일정을 잡고왔어요 !</p>
-        <p>비개방으로 진행하고 싶은데 모든 케이스가 가능한건 아니라고 하셨지만 저는 딱 턱걸이?로 비개방으로 가능한 케이스였어요.</p>
-        <p>콧대 2mm/코끝 귀연골 4mm 요렇게 진행했고 정말 걱정했던거보다 하나!!도 안아펐어요</p>
-        <p>오히려 정말 굳이굳이 고르자면 ? ? 제일 아펐던건 실밥 제거할 때 0.5초 따끔?하는 순간 뿐이었고,</p>
-        <p>진짜 너무 편하게 수술받았어요 !</p>
-        <p>자고 일어나면 끝나있었고, 수술방 들어가서 마취하기 전에 소독?하는 시간에 수술방 간호사 선생님들도 제가 떨린다고 징징?거려섴ㅋㅋ 좋아하는 노래 뭐냐고 물어봐주시고 실장님 들어오셔서 잠들기 전까지 손도 잡아주시고ㅠㅠ(지금생각하면 너무 힘들게해드린거가타...ㅅ.ㅓㅋㅋ...죄송해여...ㅜㅜ)넘 감사했어용 !</p>
-        <p>쌍커플 수술은 뭔가 가볍게? 하는 느낌이고 큰 부담도 없어서 사실 몇년 전에 매몰법으로 한번 했었는데</p>
-        <p>첫 수술당시 공장형?병원에서 이벤트식으로 진행했던터라 빠르게 진행되는 상담, 너무 정신없던 수술 당일날 이런것들만 생각났고 결론적으로 약 2년이 지나니 라인이 너무 낮게 내려와 거의 속쌍처럼 변해버렸었어요.</p>
-        <p>재수술을 할때는 처음에 조금 어색하더라도 적당히 두께감 있는 라인을 원했고,</p>
-        <p>반달형 눈매라 쌍커플 수술을 잘못하면 인상이 변할까봐 오히려 어려운 케이스라 생각했는데</p>
-        <p>김상호 원장님께서 정말 동글동글 예쁜 라인을 잡아주셔서 모양이 너무 마음에 들었어요... ㅠ.ㅠ</p>
-        <p>과한 수술은 절대 권하지도 않으시고 딱 원래 얼굴에서 티안나게 예뻐지는 방향으로 진행해주시는게</p>
-        <p>정말 최고 ... ! ! ㅠㅠ</p>
-        <p>​주말에 수술 후 처음 화장해봤는데 콧대가 오똑해지고 코끝도 전보다 훨씬 얄상해져서</p>
-        <p>화장 할 맛 나더라구요 ! ㅎㅎ 눈도 졸려보이는 눈에서 벗어나 또렷해져서 완전 대만족해요 ~</p>
-        <p>다시해도 꼭 로코코에서 할거고, 주변지인들에게도 열심히 추천하고 다니고 있어요 ㅋㅋ</p>
-        <p>원장님이랑 예쁘고 친절하신 간호사 쌤들도 넘 감사했습니다 ~ ^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="710"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">흉터없는 코성형에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=흉터없는 코성형후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

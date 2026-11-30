@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,64 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요 이제서야 후기를 올립니다^^</p>
-        <p>지난 토요일 지방에서 올라와서</p>
-        <p>오후 1시반에 예약이 되어있어</p>
-        <p>기본적인 설명해주셨습니다</p>
-        <p>설명도 잘해주시고 예전부터 홈페이지에 원장님께서 글올리신글</p>
-        <p>자주 읽어봐서 이해는 잘 되었네요</p>
-        <p>전반적인 루트설명은 글올리신 다른분들과 비슷하고 글을 더 잘쓰시기에 생략하겠습니다</p>
-        <p>기억에 남는것은 수면마취네요 처음 해보았는데 기분이 참 묘했네요^^</p>
-        <p>사람마다 다르겠지만 무슨 제가 큰 사건에 휘말려 제 몸이 이 세상에서 없어지는??</p>
-        <p>(미드같은걸 너무 많이 봤나 봅니다;;;)</p>
-        <p>마취에 들어서도 간호사님들 목소리도 다 들렸는데 생각은 전혀? 안나내요ㅎ</p>
-        <p>수술끝나고 회복실에서 수술부위를 만져봤습니다.</p>
-        <p>반창고가 많이 붙어있어 확실히 알수는 없지만 느낌이 있네요^^</p>
-        <p>회복실에서 나와 원장선생님 말씀과 수술은 성공적이었다^^ 말씀을 듣고 핀뽑는 날을 기약하며 집으로 내려왔습니다.</p>
-        <p>내려오는길에 수술한 부위가 전혀 아프지도 않고 아무렇지도 않았네요</p>
-        <p>단지, 버스를 오래타서 엉덩이가 더 아프네요ㅎ</p>
-        <p>밤에 집에 도착해서 입 여는게 조금 불편하긴했습니다.</p>
-        <p>미리 사온 죽먹고 얼음 찜질하고 바로 잠에 들었습니다.</p>
-        <p>2일째..</p>
-        <p>한시간마다 얼음짐찔과 약 꼬박꼬박 챙겨먹고</p>
-        <p>여전히 별다른 통증도 없고 붓기도 없습니다^^</p>
-        <p>(제가 체질이 안붓는 편이긴합니다 태어나서 얼굴 부은적은 한두번 정도고</p>
-        <p>전날 라면을 아무리 먹고자도 그대롭니다)</p>
-        <p>입도 좀 적응이 되어 저녁에는 피자를 시켜먹고 말았네요;;</p>
-        <p>자기전 머리도 감고 핀도 만져보고^^;</p>
-        <p>3일째...</p>
-        <p>여전히 통증과 붓기가 없습니다. 수술을 정말 잘해주신것 같으네요^^</p>
-        <p>별 반응이 없어서 그런지 사람인지라 벌써 소흘해지고 말았네요;</p>
-        <p>얼음찜질은 2~3시간마다 생각나면 하고 밥잘먹고 약은 꼬박 챙겨먹었습니다.</p>
-        <p>4일째...</p>
-        <p>핀 뽑으러 올라가는 날이네요 새벽에 일어나 머리감고 샤워하고</p>
-        <p>올라갈때는 마스크 하나만 하고 가니 가볍네요</p>
-        <p>당일날에는 땡기미하고 마스크쓰고 모자쓰고 안경쓰고 이렇게 내려왔는데</p>
-        <p>(현금출금기 앞에 갔을때 괜히 이상한느낌이 드네요)</p>
-        <p>병원에 도착해 핀뽑고 소독하고 설명듣고 그렇게 내려왔습니다ㅎ</p>
-        <p>5일째...</p>
-        <p>약간 부은 느낌은 조금 납니다. 드디어 올것이 오나보네요</p>
-        <p>하지만 여전히 소흘할때로 소흘해져 생각나면 찜질하고 약만 챙겨먹었습니다</p>
-        <p>그리고 여름이라 그렇지 반창고 붙인 부분이 가끔 가려운것 빼고는 참을만하더라구요</p>
-        <p>세안하면서 눈아래 살짝? 반창고를 때어봤는데 약간 누르스름한 멍이 조금 있었습니다</p>
-        <p>그치만 여전히 소흘소흘...</p>
-        <p>6일째...</p>
-        <p>아침부터 외출하기로 해서 아침에 세안할때</p>
-        <p>그냥 반창고를 때어버렸습니다</p>
-        <p>(최소 토요일까지는 꼭 해야된다고 했는데 결국 목요일에 때어버렸네요)</p>
-        <p>때고 거울보니 좀 미세하게 부은 느낌은 있더군요(약간통통보다 더 낮은등급?)</p>
-        <p>거울보니 광대 밑부분 어둠의 그림자가 없네요^^!!</p>
-        <p>라인이 부드러워져 몇번이고 다시 봤습니다^^</p>
-        <p>시술전에는 45도 광대가 발달해 광대밑에 어둠의 그림자가 항상 있었거든요^^;</p>
-        <p>눈밑에는 약간 멍이 들어있었지만 표도 거의 안나서 그냥 외출했습니다ㅎ</p>
-        <p>오늘이 수술한지 딱 7일째 되는 날입니다.</p>
-        <p>어제까지 약도 다 먹고 반창고도 없고 정상인?으로 돌아왔습니다ㅎㅎ</p>
-        <p>변형45도 이지만 저 같은 경우는 회복기간이 그렇게 오래 걸리진 않은것 같습니다.</p>
-        <p>원장님의 오랜 연구의 결과가 아닌가 싶네요ㅎㅎㅎ</p>
-        <p>지금까지 후기 간단한 후기였습니다</p>
-        <p>생각나는대로 막?적어서 좀 엉망이네요^^</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="202"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

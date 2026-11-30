@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,113 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>아마 저처럼 게시판 후기 남기시는 분은 없을거라 생각하면서,</p>
-        <p>7월 중순에 옆광대 축소술만 했었습니다</p>
-        <p>그러다 결국... 저번주 토요일에 재수술로 45도 광대와</p>
-        <p>앞볼이랑 팔자 지방이식까지 한.. 원장님 저 기억하시죠?</p>
-        <p>사람 욕심이라는게 참... 더군다나 저처럼 외모 컴플렉스까지</p>
-        <p>심한 사람이라면 더더욱...</p>
-        <p>제가 원래 약간 비대칭이 있어서 그런지 옆광대가 쏙 들어가니</p>
-        <p>이제 45도가 거슬리더군요ㅠㅠㅠ 여유자금 몽땅 털어서</p>
-        <p>또 저지르고 말았습니다 ㅠㅠ</p>
-        <p>일단 옆광대의 효과는 정말 원장님께서도 말씀하셨지만</p>
-        <p>기대한 것보다 너무나도 좋았습니다</p>
-        <p>사실 광대가 심한것도 아니였고 있다 해봐야</p>
-        <p>볼꺼짐 땜에 생기는 거였기에</p>
-        <p>볼꺼진 정도만큼 안들어 갈거라 하셨지만 (저도 기대 안했습니다)</p>
-        <p>막상 해보니 볼꺼진 만큼 옆광대가 쏙 들어 갔다군요~</p>
-        <p>주변에서는 얼굴에 살이 좀 올랐다고 할 정도로요~</p>
-        <p>(살은 안쪘는데)</p>
-        <p>김상호 원장님은 진정 능력자 이십니다. 아무리 그래도 뼈수술인데</p>
-        <p>통증, 붓기, 멍 하나 없이 하루만에 옆광대를 그것도</p>
-        <p>기대 이상으로 이쁘게 잘 넣어 주시다니...</p>
-        <p>제가 스치기만 해도 멍들고 원체 잘 붓는 체질이라</p>
-        <p>옆광대만 해도 어느정도 회복기간 생각했었거든요</p>
-        <p>정말 이건 원장님 무한 찬양할 수밖에 없었던 결과 ㅠㅠ</p>
-        <p>그러고 나서 전 바로 일에 복귀했지요</p>
-        <p>한달 반정도 지나고 붓기가 많이 빠져 거울을 보니</p>
-        <p>기대이상 들어간 옆광대!</p>
-        <p>근데 사람 욕심 진짜 끝이 없는지라 45도가 보이더군요ㅠ</p>
-        <p>비대칭에 한쪽만 45도가 좀 있어 보여서ㅠㅠ 결국 수술을</p>
-        <p>감행하게 됐습니다...ㅠㅠ</p>
-        <p>두 가지 수술이 회복기간에 상당한 차이가 있습니다.</p>
-        <p>일단 옆광대는 붓기, 통증, 멍, 회복기간 등이</p>
-        <p>저의 경우 아예 없었습니다. 심지어 얼굴에 점 뺀 것 보다도</p>
-        <p>티가 안납니다. 그냥 옆광대만 쏙 줄이고 온 느낌;;</p>
-        <p>없는 붓기조차 빨리 빠지는 편이라</p>
-        <p>하루하루 지날수록 얼굴선이 눈에 띄게 부드러워 지더라구요</p>
-        <p>저 같은 경우 관자놀이 통증이나</p>
-        <p>눈꺼풀 마비? 이런 증상조차도 아예 없었고 입도 3주차 지나니까</p>
-        <p>쫙쫙 잘 벌어 지더라구요;;</p>
-        <p>진짜 15분 투자해서 옆광대만 쏙 넣은 느낌!</p>
-        <p>하지만 변형은 다릅니다ㅠㅠ 일단 관자놀이 통증이</p>
-        <p>전 심했습니다ㅠㅠ 통증이 당일부터 이틀까지 가더라구요ㅠㅠ</p>
-        <p>갈수록 줄긴 했지만 처방받은 약 외에 타이레놀을 먹었습니다ㅠ</p>
-        <p>저 어지간 해선 절대 안아픈 체질인데</p>
-        <p>두통이 좀 심해서 힘들었습니다 ㅠㅠ</p>
-        <p>붓기도 상당합니다 (물론 15분광대와 비교해서)</p>
-        <p>그리고 눈꺼풀 움직이는 거나 관자 쪽 감각이나 윗입술 감각</p>
-        <p>(아 이건 아마 지방이식 때문에 그런거 같네요) 등이</p>
-        <p>15분광대의 경우 수술 후 반나절만 지나도 없어졌는데</p>
-        <p>이건 꽤 오래 갑니다</p>
-        <p>아직도 관자놀이 쪽은 감각이 없습니다ㅠㅠ</p>
-        <p>음식을 씹는 동작을 할 때 스테플러 박아놓은 부위와 관자쪽이</p>
-        <p>아픕니다ㅠㅠ 붓기가 있어서 입도 크게 안 벌려지구요ㅠㅠ</p>
-        <p>(이건 지방이식 같이 한 영향도 있는듯)</p>
-        <p>그리고 제가 수면마취 경험도 많고(;;)</p>
-        <p>간이 튼튼해서 숙취 회복도 빠르고 (;;)</p>
-        <p>암튼 지금까지 수면마취 해본 뒤로는 멀쩡했는데</p>
-        <p>이상하게 이번엔 마취에서 깨는게 너무 힘들더라구요ㅠㅠ</p>
-        <p>수술 당일날 깨서 바로 고속버스 타고 집에 오는 순간까지</p>
-        <p>몇번을 토했습니다ㅠㅠ 빈속에 토하니까 정말 괴롭더라구요;;</p>
-        <p>두통이 심해서 그런지 속이 더 안좋고 ㅠㅠ</p>
-        <p>수술 전날 잠도 거의 1,2시간 자고 컨디션이 안좋아서 더</p>
-        <p>그런것도 있지만 변형은 아무래도 두통이 좀 있다보니</p>
-        <p>전 회복하는데 어려움이 좀 있었습니다 ㅠㅠ</p>
-        <p>오늘이 딱 3일째인데 지금 붓기가 이렇습니다</p>
-        <p>근데 제가 앞볼과 팔자에 지방이식을 같이 해서</p>
-        <p>붓기가 더 심한거 같아요</p>
-        <p>변형이라 해도 원장님의 능력이시면</p>
-        <p>그~렇게 많이 붓진 않을거 같아요</p>
-        <p>그냥 라면먹고 자서 부은 정도?</p>
-        <p>출근해야 해서 스펀지도 오늘 아침 떼버리고 말았어요ㅠㅠ</p>
-        <p>서서히 붓기와 눈밑 쪽 멍이 올라오는데 ㅠㅠ</p>
-        <p>2주정도 딱 참고 기다려 보려구요 ㅠㅠ</p>
-        <p>저처럼 일 때문에 회복기간 걸리시는 분은</p>
-        <p>왠만하면 스펀지 붙이시고</p>
-        <p>따로 붓기 빼는데 좋은 호박즙이나 한약 준비하시는게</p>
-        <p>도움이 될거 같아요ㅠㅠ (한약 주문했음 ㅠㅠ)</p>
-        <p>너무 길게 써서 죄송하지만 원장님 또 하나 무한 찬양할게</p>
-        <p>제가 1년전 다른 병원에서 지방이식을 3차까지 했었어요</p>
-        <p>(거의 다 빠졌습니다ㅠㅠ)</p>
-        <p>아직 수술한지 며칠 안되서 결과는 확실하지 않지만</p>
-        <p>지방 뺀 부위가 일단 통증이 덜하고 상당히 매끄럽습니다</p>
-        <p>전에 지방이식 했을때 놀란게</p>
-        <p>얼굴이 완전 괴물처럼 된것도 된거지만 (빠질걸 생각해서</p>
-        <p>과하게 이식하는 경향이;;)</p>
-        <p>지방 뺐던 허벅지가 진짜 바닥에 닿기만 해도 아프고</p>
-        <p>아주 시퍼런 피멍이 손바닥 서너개 붙여논 만큼 들었었는데</p>
-        <p>지금은 통증도 그때보다 덜하고 뺀 부위가 붓기는 있지만</p>
-        <p>멍이 하나도 안들었어요~</p>
-        <p>지방 빼내는 것도 기술이라고 들었는데</p>
-        <p>요즘은 너무 흔해진 지방이식도</p>
-        <p>얼마나 꼼꼼하고 전문적으로 하시는지 알거 같았습니다^^</p>
-        <p>(허벅지 지방흡입도 하고싶어요 원장님)</p>
-        <p>지금 앞볼이랑 팔자부위도 적당히 빵빵하게 차있어요~</p>
-        <p>물론 아직 3일째라 붓기가 있지만</p>
-        <p>전에 지방이식 했을 땐 얼굴 완전 외계인 되있었는데</p>
-        <p>변형광대랑 같이 한 얼굴의 붓기가 이정도라면</p>
-        <p>원장님의 기술과 능력이 어느 정도인지</p>
-        <p>감히 짐작할 수 있겠습니다 ㅠㅠ</p>
-        <p>원장님 토요일에 뵈요! 그리고 저 나중에 뒷트임이랑</p>
-        <p>제 동생도 2년 뒤에 예쁘게 부탁드릴게요^^</p>
-        <p>회복실 들르셔서 손수 땡김이 45도로 올려주시는,</p>
-        <p>내 환자에게만은 따뜻하신 차도남 이미지의 원장님!</p>
-        <p>(바꾸신 안경테 정말 잘 어울리셨다는..)</p>
-        <p>감사해요 원장님~~ 부끄러운 후기 남깁니다~</p>
-        <img src="https://rococops.com/files/postscript/attach1/1_201209111673614418.jpg" alt="혜진님 후기 사진" loading="lazy">
-        </div>
+        <div class="paywalled" data-nosnippet data-review="214"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">광대 재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=광대 재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,20 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>안녕하세요~13일(토) 15분 변형광대 하고 왔습니다.</p>
-        <p>사실 후기를 굉장히 많이 보고 가서 상담할 때 궁금한 것 질문하라고 하셨는데 질문할 것이 없을 정도였답니다.</p>
-        <p>온라인상담도 했었는데 그 때는 어느정도 효과가 있을 것이라고 하셔서 기대했는데 실제 상담할 때는 효과가 미미할 것이라고 말씀해주셨어요. 아마 온라인상담 때는 각도나 조명탓이었겠죠? 보톡스랑 지방이식도 추천해주셨는데 붓기도 걱정되고 아직까진 생각해본적이 없어 15분변형광대만 받기로했었답니다.</p>
-        <p>*상담/수술당일(D-day)</p>
-        <p>마취할 때, 워터파크에서 튜브타고 있는데 옆에서 원장님이 수술해주시는 꿈꿨어요. 수면마취하면 이상한 소리를 많이 한다고 해서 깨자마자 &quot;저 이상한 소리안했어요?&quot;하고 물었던 것 같아요. 그리고 붓기에 대해서 이야기하면서 원장님이 두피쪽에 무언가로 긁는 느낌이 들면서 다시 잠들었어요. 그리고나서 깼더니 회복실이었고 회복실에서 눈도 깜빡여보고 숫자도 세어보면서 기다렸답니다. 그런데 한쪽 눈이 안감겨서 놀랐어요. 다행히 집에 도착하자마자 잠들었는데 1시간쯤 자고 일어나니 다시 감겼답니다. 일어나보니 붓기가 조금있었어요. 평소에도 자고 일어나면 부종이 심해서 얼굴이 땡땡붓는 편이랍니다.</p>
-        <p>*D-day+1</p>
-        <p>생각보다 붓기는 없었답니다. 2~3일이 가장 심하다고 해서 걱정했는데 그냥 평소 붓는 정도였어요. 밴드 붙여놓아서 멍은 확인할 수가 없었지만요. 얼음찜질 시간나면 해주고 산책은 별로 못했어요. 그래도 입벌리는데 힘든 것도 없고 아픈데도 없었어요. 머리감을 때 땡김이 풀었는데 풀면 확실이 얼굴이 쏟아지는 느낌은 들었답니다.</p>
-        <p>*D-day+2</p>
-        <p>아침, 저녁 붓기가 달랐어요. 아침에는 붓고 저녁에는 괜찮아지고~ 첫날이랑 큰 차이는 없었답니다. 얼음찜질해주고 가볍에 30분정도 걸었어요. 평소처럼 지냈답니다. 테이핑때문에 밖에 나가는 건 자제했지만요.</p>
-        <p>*D-day+3</p>
-        <p>오늘이죠. 두피쪽 실 제거했답니다. 아직 실 제거한 부분이 통통한 느낌인데 다행히 걱정한 것보다는 눈에 띄지도 않아요. 크기도 작아요. 오늘 뭔가 바빠보이셨답니다. 궁금한점이 많진 않았지만 아쉬웠어요. (그렇다고 할말이 있던것도 아닌데요.;;) 아, 수술하고 광대가 얼마나 들어간건지 안물어보았더라고요. 잘된거겠죠? 그리고 두피쪽에 콘트라투벡스와 같은 흉터 제거 연고 발라도 되는건가요?</p>
-        <p>이렇게 긴 후기는 처음 남겨보아요! 그럼 오늘 하루도 행복하게 마무리하시길 바랍니다~</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="554"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

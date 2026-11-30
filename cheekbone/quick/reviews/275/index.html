@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,55 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>원장님 안녕하세요.</p>
-        <p>삼일절 전날 저녁늦게 수술한 환자(?)입니당.</p>
-        <p>저는 직업상 휴일을 내기가 어려워서 꼭 삼일절 공휴일을 끼고</p>
-        <p>수술하고 싶었는데요.</p>
-        <p>원장님 이하 병원관계자분들께서 저희의 마음을 읽으셨는지 늦게까지 수술을 해주시더라구요 ㅠㅠ (정말 폭풍감동)</p>
-        <p>감사한 마음에 따뜻한 차 선물로 드렸는데 맛있게 드시고 계신지요?^^</p>
-        <p>저는 오전에 상담받고 저녁에 바로 수술 스케줄을 잡았습니다.</p>
-        <p>사실 광대가 심한건 아니였지만 어차피 본인 만족이 제일 중요하기 때문에, 거울볼때마다 스트레스를 받느니 그냥 하고말지!이런 결심을 하게되었습니다.</p>
-        <p>상담할때는 전적으로 원장님의 말씀을 신뢰했던것 같아요.</p>
-        <p>물론 본인 얼굴은 본인이 가장 잘 알겠지만,</p>
-        <p>원장님은 광대에서만큼은 우리나라 어쩌면 외국을 통틀어? 가히 최고라 할수있는데, 그냥 신뢰가 가더라구요.</p>
-        <p>(여담으로 제가 다른 성형외과에 경과보러갔다가 광대 수술했다고 하니깐 혹시 로코코? 이러셨다는 ㅋㅋ)</p>
-        <p>저는 회사 출근하는것 때문에,</p>
-        <p>수술이 잘 될까하는 염려보다는 붓기나 멍이 심하지는 않을까..</p>
-        <p>이걱정을 훨씬 많이 했어요.</p>
-        <p>수술과정은 다른 분들이 상세히 적어주셨으니 저는 생략할게요.^^;</p>
-        <p>마취깨가면서 통증 같은건 없었어요. 원장님이 저한테 술 잘하시나봐요? 이러시고 가셨는데 아무래도 마취가 잘깨서 그랬나봐요 ㅋㅋ</p>
-        <p>원래 7일차때 붕대를 풀러야하지만</p>
-        <p>저는 회사때문에 4일차때 풀렀어요.</p>
-        <p>아침에 푸는데 어찌나 떨리던지...시퍼런 멍이들었으면 어쩌려나..그러나 왠걸?</p>
-        <p>저처럼 살짝 부딪히기만해도 피멍이 드는사람이</p>
-        <p>멍이 하나도 안들었더라구요.</p>
-        <p>이건 체질이라고 치더라도 너무 멀쩡하잖아요!!</p>
-        <p>전 다 원장님의 엄청난 실력 덕분이라고 믿고있습니다~~!!</p>
-        <p>(제가 마지막까지 멍많이 안들게 부탁드렸던걸 들어주신건가요ㅠㅠ)</p>
-        <p>하지만 붓기는 쫌 있었어요. 제가 일찍 붕대를 풀기도 했고,</p>
-        <p>전체적으로 얼굴이 커졌어요 ㅎㅎ</p>
-        <p>그리고 눈꼬리가 살짝 올라가 보이는 느낌도 있었구요.</p>
-        <p>저처럼 사회생활 하셔야 되는분들은 핑계거리를 준비하시는게 좋을거에요~~</p>
-        <p>그렇게 7-8일정도 붓기가 어느정도 있다..고 느껴질 정도에요.</p>
-        <p>하지만 모든분들이 말씀하시듯이 광대수술을 했다고는</p>
-        <p>저~~~~얼대 상상도 할수없는 귀여운? 붓기이구요. 저는 그냥 페이스리프팅했다고 했어요.ㅋㅋ</p>
-        <p>미리 사다놓은 호박즙을 물처럼 수시로 마시며 하루하루 지내다보니 어느새 수술 후 2주를 바라보네요.</p>
-        <p>옆광대는 정말 쏘옥 바로 들어간게 보이네요.</p>
-        <p>45도광대는 서서히 자리를 잡는다고 하니 기다림이 필요할것 같아요~</p>
-        <p>지금 거울보면서 딱. 느끼는건 얼굴라인이 확실히 부드러워졌다!에요. 히히^^</p>
-        <p>벌써부터 사람들이 왜 자꾸 얼굴이 작아지냐고 묻는데 광대수술 했을거라고는 원장님과 저빼고는 아무도 모르겠죠?ㅋㅋㅋ</p>
-        <p>이런 수술법을 만들어주신 우리 훈남 원장님 정말 감사합니당</p>
-        <p>복 많~~이 받으실거에요 ^^^^</p>
-        <p>붓기 많이 빠지면 사진도 올릴게요~!!</p>
-        <p>아! 그리고 원장님~</p>
-        <p>제가 부득이하게 술을 마셔야 될것 같은데..</p>
-        <p>정말 절.대.로. 음주를 해서는 안되는 건가요?ㅠㅠ</p>
-        <p>저도 안하고 싶은데....상황이 상황인지라..</p>
-        <p>음주를 하면 어떤 문제가 생길수있는지 자세히 알고싶어요.</p>
-        <p>이런 질문 드리는게 참 ㅋㅋㅋ</p>
-        <p>그럼 오늘도 활기찬 하루 보내세요. 다음 경과보러갈때 뵙겠습니당 ^^*</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="275"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,34 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>어릴때부터 볼이 너무 꺼져서 스트레스 많이 받았었는데요.</p>
-        <p>겁이 나서 못하고 있다가 로코로 성형외과를 알게되서 큰맘을 먹고 하게 되었는데요.</p>
-        <p>처음에 상담받으로 갔을때는 볼이 너무 꺼져있어서 수술 후에도 크게 효과를 못볼거 같다고 볼에 지방이식을 같이 하자고 하시더라구요.</p>
-        <p>저도 주변에서 차라리 광대보단 지방이식을 받는게 어떻겠냐고 권유를 많이 받아서 고민했었는데 너무 얼굴이 커보일까봐 걱정해서 못했었습니다.</p>
-        <p>그래서 이번에 광대랑 볼 지방이식을 하기로 해서 4월 16일날 수술을 했습니다.</p>
-        <p>다들 비슷하게 1..2...3..외치고 기억이 안나네요 ㅎㅎ</p>
-        <p>헛소리는 안했는지 모르겠어요 ㅎㅎ</p>
-        <p>전 친구랑 같이 병원에 갔었는데 3시간이라고 알고있었는데 제 몸이 허약한건지 마취를 생각보다 쉽게 못 깨어 나더라구요 ~</p>
-        <p>친구한테 미안해서 억지로 걸어서 나가려고 해봤는데 몸이 말을 안들어서 ㅎㅎ</p>
-        <p>회복실에 나오면 바로 세안대랑 거울이 있는데 팅팅 부어있긴 하지만 훨씬 얼굴라인이 부드러워지고 볼도 빵빵한게 생각보다 봐줄만 하더라구요.</p>
-        <p>땡김이(?)차고 있으면 되게 창피해서 고개만 숙이고 다닐줄 알았는데 ㅎ</p>
-        <p>다만 얼굴 통증은 심하지 않았구요. 팔다리에 힘이 안듣는 정도?</p>
-        <p>이건 마취때문인거같아요 ㅎㅎ 제가 좀 허약해서</p>
-        <p>그리고 매스꺼울수 있다고 했지만 전 그런건 전혀 없더라구요.</p>
-        <p>대신 얼굴보단 허벅지가 많이 아프더라구요. 이 글을 쓰면서도 힘을 못줘요 ㅎㅎ</p>
-        <p>수술하시기 전에 원장님께서도 제 허벅지 만져보시더니 너무 지방이 없다고 그러셔서 걱정했는데 아무래도 그래서 더 아픈가 봅니다.</p>
-        <p>무튼 대충 정신을 차리고 친구랑 같이 병원을 나서서 약국에가서 약을 탔습니다. 그때부터 얼굴이 조금씩 아파져서 칫솔질할게 제일 걱정이더라구요.</p>
-        <p>두통도 있었구요 ㅠㅠ</p>
-        <p>타이레놀과 진통제먹고 좀 나아진뒤</p>
-        <p>1시에 수술인 저여서 한끼도 못먹어서 저녁엔 호박죽 먹었습니다.ㅎ</p>
-        <p>집에왔더니 광대랑 광대부위가 생각보다 더 아파져서 움직이기 힘들어서 빨대로 죽마셨네요 ㅎㅎ</p>
-        <p>자려고 누웠다가 두통이 좀 있어서 잠들진 못하고 이렇게 후기를 쓰고있네요.</p>
-        <p>무튼 부어있는 모습마져도 맘에듭니다 저는 ㅎㅎ</p>
-        <p>고민하시지 마시고 상담한번 받아보세요.</p>
-        <p>목요일날 한번 더 병원가야하는데 머리감는게 걱정이네요 ㅎㅎ</p>
-        <p>그 절개한 머리부분이 따끔따끔 아파서요 ㅎ</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="170"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">15분 광대축소술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=15분 광대축소술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>

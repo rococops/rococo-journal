@@ -3,27 +3,49 @@
 <head>
 <script>
 (function(){
-  var ok = false;
+  var t = null;
   try {
-    var t = localStorage.getItem('rococo_member_token');
+    t = localStorage.getItem('rococo_member_token');
     if (t) {
       var payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-      if (payload.exp && Date.now() < payload.exp * 1000) ok = true;
-      else localStorage.removeItem('rococo_member_token');
+      if (!payload.exp || Date.now() >= payload.exp * 1000) { localStorage.removeItem('rococo_member_token'); t = null; }
     }
-  } catch(e) {}
-  if (ok) return;
-  document.documentElement.className += ' review-locked';
-  document.addEventListener('DOMContentLoaded', function(){
-    var target = document.querySelector('.paywalled');
-    if (!target) return;
+  } catch(e) { t = null; }
+  function notice(target){
+    if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
     box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
-      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">로그인하고 후기 보기</a>'
-      + '<a class="paywall-sub" href="../../../../member/signup/?return=' + encodeURIComponent(location.pathname) + '">회원가입</a>';
+      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하시면 전체 내용을 확인하실 수 있습니다.</p>'
+      + '<a class="paywall-btn" href="../../../../member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
+  }
+  if (!t) document.documentElement.className += ' review-locked';
+  document.addEventListener('DOMContentLoaded', function(){
+    var target = document.querySelector('.paywalled');
+    if (!target) return;
+    var num = target.getAttribute('data-review');
+    if (!t) { notice(target); return; }
+    if (!num) return;
+    target.innerHTML = '<p class="paywall-loading">후기를 불러오는 중입니다…</p>';
+    fetch('https://rococo-journal-api.vercel.app/api/member?action=review-body', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+      body: JSON.stringify({ num: num })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.status === 401) {
+          localStorage.removeItem('rococo_member_token');
+          localStorage.removeItem('rococo_member_name');
+          target.innerHTML = '';
+          notice(target);
+          return;
+        }
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      }).catch(function(){
+        target.innerHTML = '<p class="paywall-loading">후기를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+      });
   });
 })();
 </script>
@@ -205,27 +227,7 @@
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        <div class="paywalled" data-nosnippet>
-        <p>저는 2000년도에 처음 코수술을 받고</p>
-        <p>2008년에 티비에 나오는.. 아주유명한,, 가격도 두배인..병원에서 코재수술을 받았습니다.</p>
-        <p>근데 이쁘자고 한수술이 염증이나구 완전 밖을 돌아다니지도 못할 얼굴로 변했습니다.</p>
-        <p>6개월동안 그 코로 있다가 코 피부가 염증으로 터지기직전에 보형물을 제거하고</p>
-        <p>또 6개월이 지난 12월3일 드디어 코수술을 받았습니다</p>
-        <p>정말..이번이 마지막이고..더이상은 방법도 없고..몹쓸생각까지 했습니다.</p>
-        <p>여러병원을 다녀도 구축이 온 콧구멍과 코의 모양을 완벽히 복구할수는 없다고 했는데</p>
-        <p>김상호원장님께서 보여준 수술후에 달라질 포토샵사진은 설마...라고 할정도로 너무 예뻤습니다..</p>
-        <p>제가 몇번이나..정말 이렇게 똑같이 돼요?? 라고 물어볼정도로..</p>
-        <p>이렇게 만들어준다고 자신있게 말하셨지만..가상이니..못믿는 마음도 조금 있었는데..</p>
-        <p>정말 가상성형과 너무 똑같이 코가 만들어 졌어요..</p>
-        <p>오죽하면 그 가상성형사진을 가져와서 집에서 보니 정말 대단하다는 생각밖에 안들어요</p>
-        <p>정말이지 코를 하나 새로 만들어서 붙였다는 표현이 딱맞는 코였습니다.</p>
-        <p>절 같이 걱정해주던 친구들이 절 보고 그선생님 진짜 예술가다!라고 하더군요..</p>
-        <p>전 요즘도 자고일어나서 거울을 보면 헤벌쭉~웃는답니다.</p>
-        <p>꼭 꿈같이 너무너무 행복합니다 다시한번 열심히 살게해주신</p>
-        <p>김상호 원장님!! 정말정말 감사합니다.</p>
-        <p>저한테는 그냥 미용적으로의 성형이 아니라 살아갈수 있도록 해주셨어요</p>
-        <p>친절하셨던 병원 언니들도 너무나 감사합니다.</p>
-        </div>
+        <div class="paywalled" data-nosnippet data-review="29"></div>
         <div class="inline-cta">
           <p class="inline-cta-text">코재수술에 대해 더 궁금한 점이 있으신가요?</p>
           <a href="../../../../counsel/online/?from=코재수술후기" class="inline-cta-btn">김상호 원장에게 직접 상담하기 →</a>
