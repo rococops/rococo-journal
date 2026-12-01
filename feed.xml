@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>퀵광대와 뒷광대 축소 — 구레나룻 쪽이 튀어나왔다면</title>
+    <link>https://journal.rococops.com/guide/quick-cheekbone-rear/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/quick-cheekbone-rear/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>광대성형</category>
+    <description>퀵광대로 옆광대를 넣어도 구레나룻 쪽 뒷광대가 혹처럼 남으면 얼굴이 여전히 넓어 보입니다. 뒷광대 축소가 필요한 얼굴, 계단 현상, 수술 범위의 한계를 정리했습니다.</description>
+  </item>
   <item>
     <title>코재수술을 여러 번 해도 오똑해지지 않는 이유, 일자얼굴</title>
     <link>https://journal.rococops.com/guide/revision-rhinoplasty-flat-face/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>코성형</category>
     <description>코수술 후 염증으로 보형물과 연골을 제거하면 코가 쪼그라드는 구축코가 생길 수 있습니다. 염증 단계별 대처, 재건 시기, 늑연골 코성형과 비공내리기로 재건하는 과정을 사례와 함께 정리했습니다.</description>
-  </item>
-  <item>
-    <title>퀵광대 흉터, 어디에 얼마나 남을까</title>
-    <link>https://journal.rococops.com/guide/quick-cheekbone-scar/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/quick-cheekbone-scar/</guid>
-    <pubDate>Fri, 30 Oct 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>광대성형</category>
-    <description>퀵광대 흉터는 관자 쪽 두피 1~1.5cm 절개 하나입니다. 여성과 남성의 절개 위치 차이, 3주와 3개월째 모습, 드물게 비어 보일 때 가리는 방법을 정리했습니다.</description>
   </item>
 </channel>
 </rss>
