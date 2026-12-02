@@ -14,13 +14,16 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = 'https://journal.rococops.com'
-CATS = [('cheekbone', '광대성형'), ('nose', '코성형'), ('nostril', '콧구멍성형'), ('eye', '눈성형'),
+# 12/2 대표 결정: 코 중심 — 코성형·콧구멍성형을 맨 앞에, 나머지는 기존 그대로 뒤에
+CATS = [('nose', '코성형'), ('nostril', '콧구멍성형'), ('cheekbone', '광대성형'), ('eye', '눈성형'),
         ('forehead', '이마성형'), ('anti-aging', '동안성형')]
+NOSE_FIRST = ['nose/revision/', 'nose/rib-cartilage/']  # 코성형 안에서 맨 앞
+NOSE_TAGS = ('코성형', '코재수술', '콧구멍', '콧구멍성형')
 LANGS = [('en', 'English'), ('ja', '日本語'), ('zh', '中文')]
 
 HEAD = """# 로코코 저널 (ROCOCO Journal)
 
-> 로코코성형외과 김상호 원장(성형외과 전문의)이 직접 집필하는 성형외과 저널. 광대축소술, 코성형, 콧구멍성형, 눈성형, 이마성형, 동안성형의 시술별 대표 페이지와 성형 가이드, 실제 수술 케이스를 수록합니다.
+> 로코코성형외과 김상호 원장(성형외과 전문의)이 직접 집필하는 성형외과 저널. 코성형, 코재수술, 자가늑연골 코성형, 비공내리기(콧구멍성형)를 중심으로 시술별 대표 페이지와 성형 가이드, 실제 수술 케이스를 수록합니다. 그 밖에 광대성형, 눈성형, 이마성형, 동안성형 페이지도 있습니다.
 
 - 사이트: https://journal.rococops.com (한국어, 일부 영어·일본어·중국어)
 - 저자: 김상호 (Kim Sang-ho), 로코코성형외과 원장, 성형외과 전문의 — 서울 압구정
@@ -57,12 +60,18 @@ def main():
         rows = [line(p) for p in paths
                 if p.startswith(cat + '/') and not p.endswith('reviews/') and p.count('/') <= 2]
         rows = [r for r in rows if r]
+        if cat == 'nose':
+            rows.sort(key=lambda r: next((i for i, k in enumerate(NOSE_FIRST) if '/' + k in r), 99))
         if rows:
             out.append('## %s\n\n%s\n' % (label, '\n'.join(rows)))
     posts = json.load(open(os.path.join(ROOT, 'guide', 'posts.json'), encoding='utf-8'))
     posts.sort(key=lambda p: p.get('date', ''), reverse=True)
-    rows = ['- [%s](%s/guide/%s/): %s' % (p['title'], BASE_URL, p['slug'], p.get('summary', '')) for p in posts if p.get('slug')]
-    out.append('## 성형 가이드 (김상호 원장 집필)\n\n%s\n' % '\n'.join(rows))
+    def grow(ps):
+        return ['- [%s](%s/guide/%s/): %s' % (p['title'], BASE_URL, p['slug'], p.get('summary', '')) for p in ps if p.get('slug')]
+    nose_posts = [p for p in posts if (p.get('tag') or '') in NOSE_TAGS]
+    other_posts = [p for p in posts if (p.get('tag') or '') not in NOSE_TAGS]
+    out.append('## 성형 가이드 — 코성형·코재수술·늑연골 (김상호 원장 집필)\n\n%s\n' % '\n'.join(grow(nose_posts)))
+    out.append('## 성형 가이드 — 그 밖의 시술 (광대·눈·이마·동안)\n\n%s\n' % '\n'.join(grow(other_posts)))
     rows = [r for r in (line(p) for p in paths if p.split('/')[0] in ('about', 'reviews', 'cases', 'counsel')) if r]
     out.append('## 병원·원장 안내\n\n%s\n' % '\n'.join(rows))
     rows = [r for r in (line(code + '/', name=label) for code, label in LANGS) if r]

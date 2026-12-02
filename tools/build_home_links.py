@@ -13,8 +13,13 @@ import guide_links
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 e = html.escape
 START, END = '<!-- HOME-LINKS -->', '<!-- /HOME-LINKS -->'
-CATS = [('cheekbone', '광대성형'), ('nose', '코성형'), ('nostril', '콧구멍성형'),
+# 12/2 대표 결정: 코 중심 노출 — 코성형·콧구멍성형을 앞에, 나머지는 기존 그대로 뒤에
+CATS = [('nose', '코성형'), ('nostril', '콧구멍성형'), ('cheekbone', '광대성형'),
         ('forehead', '이마성형'), ('eye', '눈성형'), ('anti-aging', '동안성형')]
+# 코성형 카드 안에서 맨 앞에 둘 시술 (코재수술 → 자가늑연골)
+NOSE_FIRST = ['nose/revision', 'nose/rib-cartilage']
+# 홈 '최신 성형 가이드'에 보일 태그 (코 관련만)
+HOME_GUIDE_TAGS = ('코성형', '코재수술', '콧구멍', '콧구멍성형')
 
 
 # 카테고리 카드 사진 (홈 '시술 카테고리'와 같은 사진)
@@ -32,6 +37,8 @@ def landing_chips():
     cards = ''
     for cat, label in CATS:
         items = by_cat.get(cat, [])
+        if cat == 'nose':
+            items = sorted(items, key=lambda x: (NOSE_FIRST.index(x[0]) if x[0] in NOSE_FIRST else 99))
         if not items:
             continue
         rows = ''.join(f'<a href="{pg}/"><span>{e(nm)}</span><i aria-hidden="true">→</i></a>' for pg, nm in items)
@@ -43,7 +50,7 @@ def landing_chips():
 
 
 def build():
-    cards = ''.join(guide_links.card(p, '') for p in guide_links.posts()[:6])
+    cards = ''.join(guide_links.card(p, '') for p in [p for p in guide_links.posts() if (p.get('tag') or '') in HOME_GUIDE_TAGS][:6])
     return f'''{START}
 <section class="section home-lp-section">
   <div class="container">
