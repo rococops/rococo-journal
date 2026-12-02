@@ -226,11 +226,24 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-featured">
-      <a href="cheekbone/quick/580/" class="hero-img-wrap">
-        <img src="images/thumbnails/1-1.jpg" alt="변형 15분 광대축소술 흉터 로코코성형외과" loading="eager">
+      <a href="nose/rib-cartilage/602/" class="hero-img-wrap">
+        <!-- 방문마다 A·B 중 1장만 로드 (src를 스크립트로 지정해 이중 로딩 방지) -->
+        <img id="heroPhoto" alt="늑연골 코성형 김상호 원장 로코코성형외과" width="1600" height="1067" loading="eager" fetchpriority="high">
+        <script>
+        (function(){
+          var list=[
+            {s:'images/hero/rib-a.jpg',a:'김상호 원장이 코 상담 중인 모습 로코코성형외과'},
+            {s:'images/hero/rib-b.jpg',a:'김상호 원장이 늑연골 코성형 수술 중인 모습 로코코성형외과'}
+          ];
+          var p=list[Math.floor(Math.random()*list.length)];
+          var im=document.getElementById('heroPhoto');
+          im.src=p.s;im.alt=p.a;
+        })();
+        </script>
+        <noscript><img src="images/hero/rib-a.jpg" alt="김상호 원장 코 상담 로코코성형외과" width="1600" height="1067"></noscript>
         <div class="hero-img-overlay">
-          <span class="hero-cat">광대성형 · 케이스</span>
-          <h2 class="hero-img-title">변형 15분 광대축소술<br>흉터에 대해</h2>
+          <span class="hero-cat">코성형 · 늑연골</span>
+          <h2 class="hero-img-title">늑연골 코성형</h2>
         </div>
         <div class="hero-curtain" aria-hidden="true"></div>
       </a>
@@ -238,19 +251,19 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
     <div class="hero-right">
       <div class="hero-column">
         <span class="eyebrow">김상호 원장 집필</span>
-        <h1 class="hero-title">변형 15분 광대축소술<br>흉터에 대해</h1>
-        <p class="hero-desc">퀵광대 방식의 수술에서 절개 부위는 여성에서는 관자부위 두피 안쪽, 남성에서는 관자부위 헤어라인입니다.</p>
+        <h1 class="hero-title">늑연골 코성형</h1>
+        <p class="hero-desc">코 끝이 높아질수록 시간이 흐르면서 코 끝 연골비침이 생길 가능성이 높아지고, 만약 많이 비치게 되면 낮추는 코재수술을 하셔야 합니다.</p>
         <div class="hero-meta">
           <span>김상호 원장</span>
           <span class="dot">·</span>
-          <span>15분 광대축소술</span>
+          <span>자가늑연골 코재수술</span>
         </div>
-        <a href="cheekbone/quick/580/" class="btn-read">자세히 읽기 →</a>
+        <a href="nose/rib-cartilage/602/" class="btn-read">자세히 읽기 →</a>
       </div>
       <div class="hero-subs">
-        <a href="nose/rib-cartilage/602/" class="hero-sub">
-          <span class="sub-cat">코성형</span>
-          <span class="sub-title">자가늑연골 뾰족코 수술 &amp; 피노키오 코<br>교정위한 코재수술</span>
+        <a href="cheekbone/quick/580/" class="hero-sub">
+          <span class="sub-cat">광대성형</span>
+          <span class="sub-title">변형 15분 광대축소술<br>흉터에 대해</span>
         </a>
         <a href="nostril/alar-lowering/627/" class="hero-sub">
           <span class="sub-cat">콧구멍성형</span>
