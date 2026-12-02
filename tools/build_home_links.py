@@ -49,6 +49,15 @@ def landing_chips():
     return cards
 
 
+def column_count():
+    """원장님 칼럼(수술 케이스 글) 수 — 카테고리 하위 폴더 중 숫자 이름 폴더. 10 단위로 내림해 '580개 이상'처럼 쓴다."""
+    n = 0
+    for cat, _ in CATS:
+        for d in glob.glob(os.path.join(BASE, cat, '*', '')):
+            n += sum(1 for x in os.listdir(d) if x.isdigit() and os.path.isdir(os.path.join(d, x)))
+    return n // 10 * 10
+
+
 def build():
     cards = ''.join(guide_links.card(p, '') for p in [p for p in guide_links.posts() if (p.get('tag') or '') in HOME_GUIDE_TAGS][:6])
     return f'''{START}
@@ -92,6 +101,8 @@ def main():
         anchor = '<!-- 최근 케이스 -->'
         assert anchor in s, '삽입 기준점 없음'
         s = s.replace(anchor, block + '\n' + anchor, 1)
+    # 메인 구조화 데이터의 '○○개 이상의 수술 케이스 저널' 숫자를 실제 칼럼 수에 맞춘다
+    s = re.sub(r'\d+개 이상의 수술 케이스 저널', '%d개 이상의 수술 케이스 저널' % column_count(), s)
     out = s.replace('\n', nl).encode('utf-8')
     open(path, 'wb').write((b'\xef\xbb\xbf' if bom else b'') + out)
     print('홈 링크 섹션 적용')

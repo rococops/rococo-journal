@@ -144,6 +144,8 @@ export const FOOTER = (root) => `<footer class="site-footer">
       <div class="footer-links">
         <p class="footer-title">바로가기</p>
         <a href="https://rococops.com" target="_blank">기존 홈페이지</a>
+        <a href="${root}nose/revision/">코재수술</a>
+        <a href="${root}nose/rib-cartilage/">자가늑연골 코성형</a>
         <a href="${root}counsel/">상담·예약</a>
         <a href="${root}cases/">전후사진</a>
         <a href="${root}about/">About 로코코</a>

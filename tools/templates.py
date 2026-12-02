@@ -122,6 +122,8 @@ FOOTER_HTML = """<footer class="site-footer">
           </a>
         </div>
         <a href="https://rococops.com" target="_blank">기존 홈페이지</a>
+        <a href="{root}nose/revision/">코재수술</a>
+        <a href="{root}nose/rib-cartilage/">자가늑연골 코성형</a>
         <a href="{root}counsel/">온라인 상담</a>
         <a href="{root}cases/">전후사진</a>
         <a href="{root}about/">About 로코코</a>
@@ -330,6 +332,11 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
           <p class="sidebar-title">전후사진 보기</p>
           <p class="sidebar-desc">로코코에서 수술하신 분들의 실제 케이스를 확인하세요</p>
           <a href="{root}cases/" class="sidebar-btn">전후사진 열람 →</a>
+        </div>
+        <div class="sidebar-card sidebar-nose-links">
+          <p class="sidebar-title">코재수술·늑연골 코성형</p>
+          <a href="{root}nose/revision/" class="related-link">코재수술 안내 →</a>
+          <a href="{root}nose/rib-cartilage/" class="related-link">자가늑연골 코성형 안내 →</a>
         </div>
         <div class="sidebar-card">
           <p class="sidebar-title">온라인 상담</p>

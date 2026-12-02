@@ -11,15 +11,15 @@ P = 'nose/rib-cartilage/'
 
 
 def lines(n):
-    return L.lines(P + n)
+    return L.lines(n if '/' in n else P + n)
 
 
 def seg(n, *ranges):
-    return L.seg(P + n, *ranges)
+    return L.seg(n if '/' in n else P + n, *ranges)
 
 
 def src(n):
-    return f'{P}{n}'
+    return n if '/' in n else f'{P}{n}'
 
 
 IMG = 'https://rococops.com/files/editor/'
@@ -149,6 +149,12 @@ data = {
         {"q": "늑연골 채취는 안전한가요?", "a": seg('360', (20, 26)), "src": src('360')},
         {"q": "자가늑연골과 기증늑연골은 무엇이 다른가요?", "a": seg('359', (194, 200), (228, 232)), "src": src('359')},
         {"q": "콧대까지 늑연골로 높일 수 있나요?", "a": seg('375', (8, 9), (18, 22), (92, 97)), "src": src('375')},
+        # 2026-12-02 FAQ 확대(늑연골 전략 세션 초안 → 원장님 1인칭 칼럼 원문과 대조해 원문이 있는 것만)
+        {"q": "첫 코수술에도 자가늑연골을 쓰나요?", "a": seg('585', (33, 36)), "src": src('585')},
+        {"q": "코끝을 높게 수술한 코가 비칠 때, 재수술은 어떻게 하나요?", "a": seg('602', (1, 1), (76, 78)), "src": src('602')},
+        {"q": "높은 코끝을 낮추면 코가 작아지나요?", "a": seg('602', (81, 85)), "src": src('602')},
+        {"q": "자가늑연골로 들린코를 교정하는 수술은 얼마나 걸리나요?", "a": seg('nose/revision/122', (37, 39)), "src": src('nose/revision/122')},
+        {"q": "염증 뒤 구축코의 코 안쪽은 어떤 상태인가요?", "a": seg('nose/revision/315', (24, 26)), "src": src('nose/revision/315')},
     ],
 
     "related": [

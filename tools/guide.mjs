@@ -168,6 +168,8 @@ const FOOTER = (root) => `<footer class="site-footer">
       <div class="footer-links">
         <p class="footer-title">바로가기</p>
         <a href="https://rococops.com" target="_blank">기존 홈페이지</a>
+        <a href="${root}nose/revision/">코재수술</a>
+        <a href="${root}nose/rib-cartilage/">자가늑연골 코성형</a>
         <a href="${root}counsel/">상담·예약</a>
         <a href="${root}cases/">전후사진</a>
         <a href="${root}about/">About 로코코</a>
@@ -335,6 +337,11 @@ ${HEADER(root, nav)}
           <p class="sidebar-desc">로코코에서 수술하신 분들의 실제 케이스를 확인하세요</p>
           <a href="${root}cases/" class="sidebar-btn">전후사진 열람 →</a>
         </div>
+        <div class="sidebar-card sidebar-nose-links">
+          <p class="sidebar-title">코재수술·늑연골 코성형</p>
+          <a href="${root}nose/revision/" class="related-link">코재수술 안내 →</a>
+          <a href="${root}nose/rib-cartilage/" class="related-link">자가늑연골 코성형 안내 →</a>
+        </div>
         <div class="sidebar-card">
           <p class="sidebar-title">온라인 상담</p>
           <p class="sidebar-desc">02-2135-2702<br>월·화·수·금 09:00~18:00<br>목 휴진 및 예약진료<br>토 09:00~16:00<br>일·공휴일 휴진</p>
@@ -359,7 +366,10 @@ export function generateGuideIndex(posts) {
   const root = '../';
   const nav = navHtml(root, 'guide');
   const canonical = `${SITE_BASE}/${GUIDE.path}/`;
-  const sorted = [...posts].sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.slug).localeCompare(String(a.slug)));
+  // 2026-12-02 대표 결정(코 중심): 코 관련 태그 글을 위로, 같은 묶음 안에서는 최신순
+  const NOSE_TAGS = ['코성형', '코재수술', '콧구멍', '콧구멍성형'];
+  const noseFirst = p => (NOSE_TAGS.includes(p.tag) ? 0 : 1);
+  const sorted = [...posts].sort((a, b) => noseFirst(a) - noseFirst(b) || (b.date || '').localeCompare(a.date || '') || String(b.slug).localeCompare(String(a.slug)));
   const ogImage = `${SITE_BASE}/${DEFAULT_IMAGE}`;
 
   const schema = `[{"@context":"https://schema.org","@type":"CollectionPage","name":"${GUIDE.name}","description":"${jsonStr(GUIDE.listDescription)}","url":"${canonical}","inLanguage":"ko","publisher":{"@type":"MedicalBusiness","name":"로코코성형외과","url":"${SITE_BASE}"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"${SITE_BASE}/"},{"@type":"ListItem","position":2,"name":"${GUIDE.name}","item":"${canonical}"}]}]`;

@@ -23,11 +23,12 @@ jobs:
         run: |
           python tools/build_feed.py
           python tools/build_llms.py
+          python tools/build_home_links.py   # 메인 '최신 성형 가이드'·칼럼 수 자동 갱신
           python tools/localize_remote_images.py --guides
           python tools/seo_postprocess.py --guides
       - name: 바뀐 것이 있으면 커밋
         run: |
-          git add feed.xml llms.txt guide data/img_dims.json images/rococo
+          git add feed.xml llms.txt index.html guide data/img_dims.json images/rococo
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
