@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="저는 비절개 눈매교정으로 수술받았고, 한 번 풀렸는데 재수술 받을때 원장님께서 최선을 다해서 안풀리게 해주겠다고 하셔서 안심하고 수술받았습니다 감사드려요ㅠ 요즘은 지금 눈이 익숙해져서 별 생각없이 지내고있는데 오랜만에 옛날 사진보고">
 <meta property="og:title" content="비절개눈매교정 — 눈매교정술 수술후기">
 <meta property="og:description" content="저는 비절개 눈매교정으로 수술받았고, 한 번 풀렸는데 재수술 받을때 원장님께서 최선을 다해서 안풀리게 해주겠다고 하셔서 안심하고 수술받았습니다 감사드려요ㅠ 요즘은 지금 눈이 익숙해져서 별 생각없이 지내고있는데 오랜만에 옛날 사진보고">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20171111913846343.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/correction/reviews/609/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20171111913846343.jpeg" alt="눈매교정술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="눈매교정술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

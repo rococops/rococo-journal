@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="혼자서 같은 각도로 사진 찍는게 참 어렵네요ㅋㅋㅋ 저는 광대 고민만 8년 넘게 하고... 5년전 때 원장님과 상담한 후 마음을 접었다가 수술하려면 지금이 마지막 기회다 생각이 들어 재상담도 없이 덜컥 수술을 예약해버리고 말았습니다. 5년만에">
 <meta property="og:title" content="15분변형광대 8일차 후기 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="혼자서 같은 각도로 사진 찍는게 참 어렵네요ㅋㅋㅋ 저는 광대 고민만 8년 넘게 하고... 5년전 때 원장님과 상담한 후 마음을 접었다가 수술하려면 지금이 마지막 기회다 생각이 들어 재상담도 없이 덜컥 수술을 예약해버리고 말았습니다. 5년만에">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20220310767511520.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/709/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20220310767511520.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

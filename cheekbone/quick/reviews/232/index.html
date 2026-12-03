@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="^^ 방금 후기 30분 쓰던거 날아감... 멘붕...ㅠㅠㅠ하아.. 2개월넘은 변형광대15분+지방+보톡스 후기 경험담이요.. 저는 10.13에 수술을 했음 그 전날 상담받고 오후에 바로 받고 싶었으나 시간과 마취문제로 다음날 오">
 <meta property="og:title" content="2개월넘은 변형광대15분+지방+보톡스 후기 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="^^ 방금 후기 30분 쓰던거 날아감... 멘붕...ㅠㅠㅠ하아.. 2개월넘은 변형광대15분+지방+보톡스 후기 경험담이요.. 저는 10.13에 수술을 했음 그 전날 상담받고 오후에 바로 받고 싶었으나 시간과 마취문제로 다음날 오">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201212281117098178.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/232/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201212281117098178.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요 김상호 원장님 오랜만에 글을 남기게 됐습니다. 코수술하고 난지도 벌써 3달이 거의 다 되어가네요. 사실 코수술의 경우는 예전부터 생각은 있었지만 그렇게 크게 컴플렉스는 아니었어서 미루고 있다가 최근에 하게 된 수술입니다. 평소에는 잘">
 <meta property="og:title" content="코성형(실리콘2.5mm+귀연골) 후기 — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="안녕하세요 김상호 원장님 오랜만에 글을 남기게 됐습니다. 코수술하고 난지도 벌써 3달이 거의 다 되어가네요. 사실 코수술의 경우는 예전부터 생각은 있었지만 그렇게 크게 컴플렉스는 아니었어서 미루고 있다가 최근에 하게 된 수술입니다. 평소에는 잘">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20151126248521519.JPG">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/493/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20151126248521519.JPG" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

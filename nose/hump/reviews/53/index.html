@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="첫번째 사진은 추억의 성형전 사진- 매부리에 화살코ㅠ.ㅠ 두번째 사진은 옆라인 쏘옥 맘에 드는 성형 후 ^.^* (쑥스러워용) 사진 편집 기술이 없어서 넘 사진이 크고... 힝~ 쑥스러움을 무릅쓰고 많은 분들께 도움이 되고자..">
 <meta property="og:title" content="김상호 선생님^^께서 해주신 매부리코 재수술 — 매부리코 수술후기">
 <meta property="og:description" content="첫번째 사진은 추억의 성형전 사진- 매부리에 화살코ㅠ.ㅠ 두번째 사진은 옆라인 쏘옥 맘에 드는 성형 후 ^.^* (쑥스러워용) 사진 편집 기술이 없어서 넘 사진이 크고... 힝~ 쑥스러움을 무릅쓰고 많은 분들께 도움이 되고자..">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20110411570039669.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/hump/reviews/53/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20110411570039669.jpg" alt="매부리코 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="매부리코 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

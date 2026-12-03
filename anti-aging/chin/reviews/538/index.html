@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요ㅎㅎ 폰으로 적습니다 여태 광대 때문에 스트레슬 받다가 어제 병원에 내원을 했어요 5월 이벤트 때문에요 먼 경산에서 찾아와 상담받고 수술진행하려고했는데 원장님께서 광대가 문제가 아니라더군요ㅠ ㅠ 광대수술을 하더라도 별차이도없을 뿐더러 들어">
 <meta property="og:title" content="무턱 수술 2일째 — 무턱성형 수술후기">
 <meta property="og:description" content="안녕하세요ㅎㅎ 폰으로 적습니다 여태 광대 때문에 스트레슬 받다가 어제 병원에 내원을 했어요 5월 이벤트 때문에요 먼 경산에서 찾아와 상담받고 수술진행하려고했는데 원장님께서 광대가 문제가 아니라더군요ㅠ ㅠ 광대수술을 하더라도 별차이도없을 뿐더러 들어">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201605191592622885.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/anti-aging/chin/reviews/538/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201605191592622885.jpg" alt="무턱성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="무턱성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요 원장님^^ 코로나 바이러스로 온 나라가 뒤숭숭한데 건강히 지내시나요? 원장님께 2018년 10월에 비절개 눈매교정및 지방이식 수술받고, 이듬해 2월에 눈밑지방 재배치와 지방이식을 했었는데 기억하시려나요^^? 후기가 많이 늦었네요ㅎㅎ">
 <meta property="og:title" content="비절개 눈매교정 &amp; 눈밑지방재배치 — 눈매교정술 수술후기">
 <meta property="og:description" content="안녕하세요 원장님^^ 코로나 바이러스로 온 나라가 뒤숭숭한데 건강히 지내시나요? 원장님께 2018년 10월에 비절개 눈매교정및 지방이식 수술받고, 이듬해 2월에 눈밑지방 재배치와 지방이식을 했었는데 기억하시려나요^^? 후기가 많이 늦었네요ㅎㅎ">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20200516578901552.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/correction/reviews/676/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20200516578901552.jpeg" alt="눈매교정술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="눈매교정술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

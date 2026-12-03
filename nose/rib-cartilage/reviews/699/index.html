@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="전 진짜 가슴 한켠에 원장님을 묻고 사나봐요ㅋㅋㅋㅋ불현듯 떠올라서, 아!!엄청 감사한 사람ㅠㅠ!!♡ 하면서요 ㅋㅋㅋㅋ 제일 못나고 내 자존감 다 갉아먹던 코가 제일 자신있고 자존감 올려주는 이유가 되기까지 김상호 원장님이 있었어요. 원장님진실되고">
 <meta property="og:title" content="원장님 명절 잘보내셨어요? 복 많이 받으세요 — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="전 진짜 가슴 한켠에 원장님을 묻고 사나봐요ㅋㅋㅋㅋ불현듯 떠올라서, 아!!엄청 감사한 사람ㅠㅠ!!♡ 하면서요 ㅋㅋㅋㅋ 제일 못나고 내 자존감 다 갉아먹던 코가 제일 자신있고 자존감 올려주는 이유가 되기까지 김상호 원장님이 있었어요. 원장님진실되고">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20220203661260106.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/699/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20220203661260106.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

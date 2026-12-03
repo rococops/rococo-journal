@@ -342,3 +342,8 @@ writeFileSync(join(ROOT, '_review_bodies.json'), JSON.stringify(REVIEW_BODIES), 
 console.log(`후기 본문 ${REVIEW_BODIES.length}건 → _review_bodies.json (다음: node tools/lock_reviews.mjs --upload)`);
 
 console.log(`\n완료 — 신규 페이지 ${totalNew}건, 이미 있어서 건너뜀 ${totalSkipped}건, 목록 페이지 ${listingGroups.size}개`);
+
+// 목록·대표 사진 잠금(2026-12-03) — 다시 만든 목록을 서버로 옮기고 페이지에선 뺌. 빠뜨리면 목록이 공개됨.
+// 본문(_review_bodies.json)은 따로: node tools/lock_reviews.mjs --upload 후 --rewrite
+import('node:child_process').then(({ execFileSync }) =>
+  execFileSync(process.execPath, [join(ROOT, 'tools', 'lock_reviews.mjs'), '--lock-all'], { stdio: 'inherit' }));

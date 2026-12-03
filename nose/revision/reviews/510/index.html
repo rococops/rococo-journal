@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="코수술만 세번째인데 워낙코가 크고높은게 컴플렉스라 보형물안넣고 코작게 하고싶었어요 근데 보형물을 안넣다보니 옆모습이 울퉁불퉁 메부리코 처럼 되더군요 ㅠㅠ (첫번째수술은 실리콘깔앗엇고 두번째수술는 실리콘빼고 메부리깍앗엇는데 다시자란건가..모르겟어요">
 <meta property="og:title" content="코재수술한달째 — 코재수술 수술후기">
 <meta property="og:description" content="코수술만 세번째인데 워낙코가 크고높은게 컴플렉스라 보형물안넣고 코작게 하고싶었어요 근데 보형물을 안넣다보니 옆모습이 울퉁불퉁 메부리코 처럼 되더군요 ㅠㅠ (첫번째수술은 실리콘깔앗엇고 두번째수술는 실리콘빼고 메부리깍앗엇는데 다시자란건가..모르겟어요">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201601201462576348.png">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/510/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201601201462576348.png" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="후기읽고 많은 도움이 되서 저도 남겨요.. 첨부사진-&gt;모자쓴건 수술당일 이구요, 나머지 두개는 붓기가 젤심하다는 3일째?인 오늘입니당.. 전후사진은 경과를 더 지켜봐야 의미가 있을거 같아서 안올리구요 붓기만 보시라고 올립니당.. 9/*일 아침에">
 <meta property="og:title" content="변형광대후기! — 15분 광대축소술 수술후기">
 <meta property="og:description" content="후기읽고 많은 도움이 되서 저도 남겨요.. 첨부사진-&gt;모자쓴건 수술당일 이구요, 나머지 두개는 붓기가 젤심하다는 3일째?인 오늘입니당.. 전후사진은 경과를 더 지켜봐야 의미가 있을거 같아서 안올리구요 붓기만 보시라고 올립니당.. 9/*일 아침에">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20120910807095598.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/213/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20120910807095598.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요 원장님, 잘 지내시죠? 기억나시련지 모르겠지만 2월 2일 화요일 10시 30분인가 수술후 사정이 있어 한달 경과후기도 못갔네요.. 그래도 지금껏 아무런 이상없이 잘 지내서 다행이에요 원장님께서 수술 후 최소 6개월 이">
 <meta property="og:title" content="변형퀵광대+무턱 6개월차 후기 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="안녕하세요 원장님, 잘 지내시죠? 기억나시련지 모르겠지만 2월 2일 화요일 10시 30분인가 수술후 사정이 있어 한달 경과후기도 못갔네요.. 그래도 지금껏 아무런 이상없이 잘 지내서 다행이에요 원장님께서 수술 후 최소 6개월 이">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201608011127542097.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/550/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201608011127542097.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

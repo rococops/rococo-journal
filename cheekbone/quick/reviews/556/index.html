@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="다른분들처럼 수술전에 후기들을 통해 많은 도움 받았고 또한 원장님께 매우매우 감사드려서 이렇게 귀차니즘을 무릅쓰고 후기를 남깁니다. 원래 성격상 g마켓같은데서 물건사고 구매확정버튼 누르기도 귀찮아 하는 저인데 ㅋㅋ 이렇게 사진찍고 후기까">
 <meta property="og:title" content="변형광대+심부볼지방이식 2개월 후기! — 15분 광대축소술 수술후기">
 <meta property="og:description" content="다른분들처럼 수술전에 후기들을 통해 많은 도움 받았고 또한 원장님께 매우매우 감사드려서 이렇게 귀차니즘을 무릅쓰고 후기를 남깁니다. 원래 성격상 g마켓같은데서 물건사고 구매확정버튼 누르기도 귀찮아 하는 저인데 ㅋㅋ 이렇게 사진찍고 후기까">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201609021087779093.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/556/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201609021087779093.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

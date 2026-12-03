@@ -197,3 +197,7 @@ ${FOOTER('../')}
 
 writeFileSync(join(ROOT, 'reviews', 'index.html'), html, 'utf8');
 console.log('생성 완료: reviews/index.html');
+
+// 목록 잠금(2026-12-03) — 다시 만든 목록을 서버로 옮기고 페이지에선 뺌. 빠뜨리면 목록이 공개됨.
+import('node:child_process').then(({ execFileSync }) =>
+  execFileSync(process.execPath, [join(ROOT, 'tools', 'lock_reviews.mjs'), '--lock-all'], { stdio: 'inherit' }));

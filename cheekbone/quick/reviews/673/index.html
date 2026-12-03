@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="제가 2017년 2월에 수술을 받았으니, 3년이 좀 더 지났네요. 사실 오래 전에 받은 수술이라 상세한 수술 및 회복과정에 대한 후기는 들려드릴수가 없구요.. 한가지 분영한건 자연스러운 광대수술은 이곳에서 받아야한다는 겁니다! 저는 광대가 튀어나">
 <meta property="og:title" content="퀵광대+심부볼 지방이식 3년 지난 후기 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="제가 2017년 2월에 수술을 받았으니, 3년이 좀 더 지났네요. 사실 오래 전에 받은 수술이라 상세한 수술 및 회복과정에 대한 후기는 들려드릴수가 없구요.. 한가지 분영한건 자연스러운 광대수술은 이곳에서 받아야한다는 겁니다! 저는 광대가 튀어나">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20200328821716126.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/673/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20200328821716126.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

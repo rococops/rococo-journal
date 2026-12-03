@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="저는 광대수술 생각을 하고 상담을 받으러왔었으나 원장님께서 효과가 너무 미비하다고 하셔서 (솔직..감동) 심부볼+애교+팔자+앞볼 지방이식 수술과 함께 5년전 절개 수술 후 라인을 찾아보기 힘들었던 쌍커풀 수술까지 하기로 마음먹었어요 아! 저는">
 <meta property="og:title" content="비절개눈매재수술+지방(심부,팔자,애교,앞볼,관자) — 광대 재수술 수술후기">
 <meta property="og:description" content="저는 광대수술 생각을 하고 상담을 받으러왔었으나 원장님께서 효과가 너무 미비하다고 하셔서 (솔직..감동) 심부볼+애교+팔자+앞볼 지방이식 수술과 함께 5년전 절개 수술 후 라인을 찾아보기 힘들었던 쌍커풀 수술까지 하기로 마음먹었어요 아! 저는">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20160114263569328.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/revision/reviews/508/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20160114263569328.jpg" alt="광대 재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="광대 재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

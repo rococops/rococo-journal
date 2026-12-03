@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="15분 변형광대 수술 받은지 9일차입니다. 원장님 감사해요.. 아직 붓기가 많이 있지만 부드러운 인상을 갖게 해주셔서 고마워요.^^ 저희엄마께서 올해 제일 잘 한일이라고 ㅋㅋ 하시고요 저희언니는 땡김이 하는 동안 베스킨 소녀같다구 ㅎㅎ 광대뼈는">
 <meta property="og:title" content="15분 변형광대, 심부볼 지방이식 9일차 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="15분 변형광대 수술 받은지 9일차입니다. 원장님 감사해요.. 아직 붓기가 많이 있지만 부드러운 인상을 갖게 해주셔서 고마워요.^^ 저희엄마께서 올해 제일 잘 한일이라고 ㅋㅋ 하시고요 저희언니는 땡김이 하는 동안 베스킨 소녀같다구 ㅎㅎ 광대뼈는">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_2016030794668326.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/527/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_2016030794668326.jpeg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

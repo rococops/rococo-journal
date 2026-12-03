@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="평소 옆광대가 많이 나왔다고 생각해서 이리저리 알아보다가 9월에 상담이라도 받아보자 하고 로코코 문을 두드렸습니다. 수술은 간단해서 아무때나 와도 된다고 하셔서 기회만 엿보고 있었죠. 드디어 설 연휴가 시작입니다. 예약을 하고 디데이가 오기를 손꼽아">
 <meta property="og:title" content="15분 광대 후기 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="평소 옆광대가 많이 나왔다고 생각해서 이리저리 알아보다가 9월에 상담이라도 받아보자 하고 로코코 문을 두드렸습니다. 수술은 간단해서 아무때나 와도 된다고 하셔서 기회만 엿보고 있었죠. 드디어 설 연휴가 시작입니다. 예약을 하고 디데이가 오기를 손꼽아">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20120123917590173.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/152/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20120123917590173.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

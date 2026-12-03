@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="제가 아빠라고 불러야할것같은 김상호원장님 잘지내시죠? ㅋ^^ 제 2의 인생을 살게해주신덕에 늘 옆모습의 최강 자신감을 나타내며 산답니다. 측면사진은 극구 거부하던 제가 말이죠 ^^ 지하암반수와 만날것같이 끝도없이 굽어있던 제 매부리코가 너무">
 <meta property="og:title" content="매부리여 물럿거랏! (보형물 없는 매부리코 성형) — 매부리코 수술후기">
 <meta property="og:description" content="제가 아빠라고 불러야할것같은 김상호원장님 잘지내시죠? ㅋ^^ 제 2의 인생을 살게해주신덕에 늘 옆모습의 최강 자신감을 나타내며 산답니다. 측면사진은 극구 거부하던 제가 말이죠 ^^ 지하암반수와 만날것같이 끝도없이 굽어있던 제 매부리코가 너무">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20110628975969433.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/hump/reviews/89/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20110628975969433.jpg" alt="매부리코 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="매부리코 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

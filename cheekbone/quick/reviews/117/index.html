@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="저번주 금요일에 변형광대축소술 받았어요ㅋㅋ 후기도 진짜 많이 읽어보고 한동안 하루에도 로코코 홈페이지 두세번씩 들어와서 구경하면서 고민 많이 했었는데 음,하고싶은말은 고민만 하지말고 준비됐으면 믿고 지르세요-00-ㅋㅋㅋㅋ 지">
 <meta property="og:title" content="변형 15분 광대뼈축소술&amp;#65279;ㅎ.ㅎ — 15분 광대축소술 수술후기">
 <meta property="og:description" content="저번주 금요일에 변형광대축소술 받았어요ㅋㅋ 후기도 진짜 많이 읽어보고 한동안 하루에도 로코코 홈페이지 두세번씩 들어와서 구경하면서 고민 많이 했었는데 음,하고싶은말은 고민만 하지말고 준비됐으면 믿고 지르세요-00-ㅋㅋㅋㅋ 지">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201109092096206784.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/117/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201109092096206784.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

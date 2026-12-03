@@ -33,7 +33,15 @@ export function esc(s) {
 // 후기 페이지를 색인에서 빼기 때문(구글 공식 페이월 방식 유지, data-nosnippet).
 export const MEMBER_API = 'https://rococo-journal-api.vercel.app/api/member';
 
-export const MEMBER_GATE = (root) => `<script>
+const GATE_MSG = {
+  title: '수술후기는 회원만 열람하실 수 있습니다',
+  desc: '실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하면 전체를 볼 수 있습니다.'
+};
+export const CASES_MSG = {
+  title: '전후사진은 회원만 보실 수 있습니다',
+  desc: '실제 환자분들의 수술 전후 사진입니다.<br>카카오·네이버로 로그인하면 전체를 볼 수 있습니다.'
+};
+export const MEMBER_GATE = (root, msg = GATE_MSG) => `<script>
 (function(){
   var t = null;
   try {
@@ -47,8 +55,8 @@ export const MEMBER_GATE = (root) => `<script>
     if (document.documentElement.className.indexOf('review-locked') < 0) document.documentElement.className += ' review-locked';
     var box = document.createElement('div');
     box.className = 'paywall-notice';
-    box.innerHTML = '<p class="paywall-title">수술후기는 회원만 열람하실 수 있습니다</p>'
-      + '<p class="paywall-desc">실제 환자분들이 직접 남기신 후기입니다.<br>카카오·네이버로 로그인하면 전체를 볼 수 있습니다.</p>'
+    box.innerHTML = '<p class="paywall-title">${msg.title}</p>'
+      + '<p class="paywall-desc">${msg.desc}</p>'
       + '<a class="paywall-btn" href="${root}member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
     target.parentNode.insertBefore(box, target);
   }
@@ -66,7 +74,12 @@ export const MEMBER_GATE = (root) => `<script>
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -164,3 +177,51 @@ export const FOOTER = (root) => `<footer class="site-footer">
   </svg>
   카카오톡 상담 문의
 </a>`;
+
+// ── 후기 목록 잠금 (2026-12-03) ──
+// 목록(제목·미리보기·환자 사진 썸네일)도 로그인한 회원만 서버에서 받아 보게 함.
+// 목록 본문은 review_bodies 표에 음수 번호(목록 경로로 계산, 항상 같은 값)로 넣고,
+// 페이지에는 <div class="paywalled" data-review="음수"> 자리만 남김.
+// 더보기·분류 스크립트는 본문이 들어온 뒤(rococo-review-loaded) 시작하게 감쌈.
+export function listId(relPath) {
+  let h = 2166136261;
+  for (const ch of relPath) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return -((h % 2000000000) + 1);
+}
+const LIST_RE = /<div class="paywalled" data-nosnippet>\r?\n(\s*<div class="review-list[\s\S]*?id="loadMoreReviews"[\s\S]*?<\/div>)\r?\n\s*<\/div>/;
+// 스크립트 하나 안에서만 찾음(</script>를 넘지 않게) — 넘으면 앞의 로그인 게이트까지 감싸 버림
+const PAGER_RE = /(<script>\s*)\(function\(\)\{((?:(?!<\/script>)[\s\S])*?getElementById\('review-list'\)(?:(?!<\/script>)[\s\S])*?)\}\)\(\);(\s*<\/script>)/;
+// relPath 예: 'reviews/index.html', 'nose/hump/reviews/index.html'
+export function lockList(html, relPath) {
+  const id = listId(relPath);
+  let body = null;
+  html = html.replace(LIST_RE, (m, inner) => { body = { num: id, html: inner.trim() }; return `<div class="paywalled" data-nosnippet data-review="${id}"></div>`; });
+  if (!html.includes('rococo-review-loaded')) {
+    html = html.replace(PAGER_RE, (m, a, inner, b) => `${a}(function(){function init(){${inner}}
+if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+})();${b}`);
+  }
+  return { html, body };
+}
+
+// ── 전후사진 모음(cases/index.html) 잠금 (2026-12-03 대표: 전후사진·수술후기 페이지는 로그인해야 보이게) ──
+// 케이스 카드 묶음을 서버로 옮기고, 화면에서만 가리던 예전 잠금(앞 12개 공개)을 서버 게이트로 바꿈.
+// build_pages.py 가 다시 만들어도 lock_reviews.mjs --lock-all 로 다시 잠김.
+const CASES_GRID_RE = /<div class="card-grid" id="case-grid">\n[\s\S]*?\n    <\/div>(?=\n  <\/div>\n<\/section>)/;
+const CASES_OLD_LOCK_RE = /<script>\n\/\/ 전체 케이스 잠금[\s\S]*?<\/script>/;
+const CASES_SORT_RE = /<script>\n\(function\(\) \{\n  var grid = document\.getElementById\('case-grid'\);((?:(?!<\/script>)[\s\S])*?)\n\}\)\(\);\n<\/script>/;
+export function lockCases(html, relPath = 'cases/index.html') {
+  const id = listId(relPath);
+  let body = null;
+  html = html.replace(CASES_GRID_RE, m => { body = { num: id, html: m }; return `<div class="paywalled" data-nosnippet data-review="${id}"></div>`; });
+  if (!body) return { html, body };
+  html = html.replace(CASES_OLD_LOCK_RE, () => MEMBER_GATE('../', CASES_MSG));
+  html = html.replace(CASES_SORT_RE, (m, inner) => `<script>
+(function() {function init(){
+  var grid = document.getElementById('case-grid');${inner}
+}
+if (document.getElementById('case-grid')) init(); else document.addEventListener('rococo-review-loaded', init);
+})();
+</script>`);
+  return { html, body };
+}

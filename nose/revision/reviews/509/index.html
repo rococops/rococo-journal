@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="음 제가 원장님께 메일을 두번가량 보냈는데 보낸당일에 모두 친절하게 답변을해주시고..메일로 답변을 드릴까하다가 두달째 쓰려던 후기를 지금남겨요 ㅎㅎ전체얼굴은 좀 그래서 ㅎ 화장을 하고간적이 한번도 없어서 알아보시려나 모르겠지만 한달 되니 어느정도 큰붓">
 <meta property="og:title" content="한달째 입니당~ — 코재수술 수술후기">
 <meta property="og:description" content="음 제가 원장님께 메일을 두번가량 보냈는데 보낸당일에 모두 친절하게 답변을해주시고..메일로 답변을 드릴까하다가 두달째 쓰려던 후기를 지금남겨요 ㅎㅎ전체얼굴은 좀 그래서 ㅎ 화장을 하고간적이 한번도 없어서 알아보시려나 모르겠지만 한달 되니 어느정도 큰붓">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201601191795563997.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/509/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201601191795563997.jpg" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

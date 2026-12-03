@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="저도 원장님께 수술하기전에 여기감사글들을 보고 확신을 얻은터라 수술후에 꼭 감사글을 써야겠다 생각했어요!!ㅎㅎ 다른분들에 비해 아직 오랜시간 지난 후 후기는 아니지만, 수술전후로 느꼈던 것들과 2주만에 수술한지 아무도모르고 자연스러워진 저의 코를 ㅋ">
 <meta property="og:title" content="비개방코수술 2주차후기!ㅎㅎ — 흉터없는 코성형 수술후기">
 <meta property="og:description" content="저도 원장님께 수술하기전에 여기감사글들을 보고 확신을 얻은터라 수술후에 꼭 감사글을 써야겠다 생각했어요!!ㅎㅎ 다른분들에 비해 아직 오랜시간 지난 후 후기는 아니지만, 수술전후로 느꼈던 것들과 2주만에 수술한지 아무도모르고 자연스러워진 저의 코를 ㅋ">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_202202112117653840.png">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/scarless/reviews/702/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_202202112117653840.png" alt="흉터없는 코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="흉터없는 코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

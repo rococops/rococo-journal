@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="성형은 첨해보는 거라 수술 전부터 소감을 써봤어요. 저는 추석 전 토요일 1시에 수술했습니다. 처음 상담받았던건 7월 초이구요. 제가 여기 후기를 보면서 결심을 한 것 처럼 도움이 되었으면 해서 글을 남겨보아요~ 사실 저는 다른데 상담도">
 <meta property="og:title" content="복코 교정+고양이수술+변형광대 — 복코 수술후기">
 <meta property="og:description" content="성형은 첨해보는 거라 수술 전부터 소감을 써봤어요. 저는 추석 전 토요일 1시에 수술했습니다. 처음 상담받았던건 7월 초이구요. 제가 여기 후기를 보면서 결심을 한 것 처럼 도움이 되었으면 해서 글을 남겨보아요~ 사실 저는 다른데 상담도">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_2013092282431816.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/bulbous/reviews/322/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_2013092282431816.jpg" alt="복코 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="복코 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

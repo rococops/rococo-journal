@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -228,24 +233,10 @@
       <h2 class="section-label">콧구멍축소술 수술후기 (1건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 콧구멍축소술 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet>
-    <div class="review-list review-list-cols" id="review-list">
-      <a href="../../../nostril/alar-lowering/reviews/630/" class="review-row">
-        <div class="review-row-thumb-empty"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">원장님 안녕하세요~?^^</p>
-          <p class="review-row-desc">원장님 안녕하세요~? 저를 기억하시려는지 모르겠네요 저는 타 병원에서 몇번의 잘못된 코수술때문에 몇년을 고</p>
-          <p class="review-row-meta">김0원님 후기 · 2018.09</p>
-        </div>
-      </a>
-    </div>
-    <div style="text-align:center;margin-top:2rem;">
-      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
-    </div>
-    </div>
+    <div class="paywalled" data-nosnippet data-review="-1334624975"></div>
 
     <script>
-      (function(){
+      (function(){function init(){
         var PAGE = 30;
         var list = document.getElementById('review-list');
         var items = Array.prototype.slice.call(list.querySelectorAll('.review-row'));
@@ -257,7 +248,9 @@
         }
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
-      })();
+      }
+if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+})();
     </script>
   </div>
 </section>

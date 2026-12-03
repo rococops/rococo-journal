@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="올만에 글올려용.. 기억나실찌 ㅎㅎ... 애기때 광대하러 전라도 촌닭이ㅋㅋㅋ서울 가서 만나뵀는데 저 이제 아기둘 엄마 됐어용...ㅋㅋㅋㅋㅋㅋㅋ아가들 한테 코 맞을까바 완전 방어하며!!! 아직 코는 잘살아있습니다ㅋㅋㅋ 임신 출산 동안 살 30키로쪘">
 <meta property="og:title" content="코수술 4년?5년??차 변형광대 10년 넘음차 — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="올만에 글올려용.. 기억나실찌 ㅎㅎ... 애기때 광대하러 전라도 촌닭이ㅋㅋㅋ서울 가서 만나뵀는데 저 이제 아기둘 엄마 됐어용...ㅋㅋㅋㅋㅋㅋㅋ아가들 한테 코 맞을까바 완전 방어하며!!! 아직 코는 잘살아있습니다ㅋㅋㅋ 임신 출산 동안 살 30키로쪘">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20240911463068193.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/735/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20240911463068193.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

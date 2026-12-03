@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="무턱교정수술을 한지 세달 정도 지난 것 같습니다. 뜬금없지만 들어온김에 올려봅니다. 워낙 간단한 수술이라 원장님께서 제 얼굴을 기억못하실 지도 모르겠네요. 수술상담과 당일 수술등도 순식간에 끝나버릴 정도였으니깐요 ㅎㅎ; 아무튼 결과는 만족스럽습">
 <meta property="og:title" content="무턱교정 수술후기 — 무턱성형 수술후기">
 <meta property="og:description" content="무턱교정수술을 한지 세달 정도 지난 것 같습니다. 뜬금없지만 들어온김에 올려봅니다. 워낙 간단한 수술이라 원장님께서 제 얼굴을 기억못하실 지도 모르겠네요. 수술상담과 당일 수술등도 순식간에 끝나버릴 정도였으니깐요 ㅎㅎ; 아무튼 결과는 만족스럽습">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201205281348808441.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/anti-aging/chin/reviews/180/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201205281348808441.jpg" alt="무턱성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="무턱성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

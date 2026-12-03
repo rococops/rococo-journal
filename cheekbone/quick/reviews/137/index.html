@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="많은 분들이 수술을 결심하고 또는 결심하기 전에 얼마나 많이 이곳을 찾아 글을 읽어보는지 제가 겪어 보아 잘 알고 있어 결정이나걱정에 도움이 될까 글 남깁니다. 저는 남자입니다. 사진에 찍히는 못난 얼굴형에 컴플렉스가 있어 수술을">
 <meta property="og:title" content="15분광대 축소술 후기 — 15분 광대축소술 수술후기">
 <meta property="og:description" content="많은 분들이 수술을 결심하고 또는 결심하기 전에 얼마나 많이 이곳을 찾아 글을 읽어보는지 제가 겪어 보아 잘 알고 있어 결정이나걱정에 도움이 될까 글 남깁니다. 저는 남자입니다. 사진에 찍히는 못난 얼굴형에 컴플렉스가 있어 수술을">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201111191934153129.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/137/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201111191934153129.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

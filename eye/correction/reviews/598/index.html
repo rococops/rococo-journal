@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="** 수술 당일 날 아침 9시30분 수술이라 6시에 억지로 아침을 먹고 (수면마취를 하기 때문에 수술 3시간 전부터는 금식이라 합니다. 그치만 3시간 전에는 식사를 해서 혈당을 올려놔야 수면마취에서 회복시에 체력적으로 힘이">
 <meta property="og:title" content="비절개 눈매교정수술 후기 올려봅니다..^^ — 눈매교정술 수술후기">
 <meta property="og:description" content="** 수술 당일 날 아침 9시30분 수술이라 6시에 억지로 아침을 먹고 (수면마취를 하기 때문에 수술 3시간 전부터는 금식이라 합니다. 그치만 3시간 전에는 식사를 해서 혈당을 올려놔야 수면마취에서 회복시에 체력적으로 힘이">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20210216509930729.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/correction/reviews/598/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20210216509930729.jpg" alt="눈매교정술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="눈매교정술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

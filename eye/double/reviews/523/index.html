@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요~ 3일전 화욜 11시30분에 자연유착 수술받은 여인네랍니당 ㅋ 쌍커풀 후기가 많이 없는듯하여 저의 자연유착 3일 후기를 먼저 올려보아요~ 전 7년 전 매몰로 수술을 했는데 얼마전 특히 왼쪽 눈이 거의 풀리듯 라인만 &amp;#46945;">
 <meta property="og:title" content="자연유착 매몰 후기 — 쌍커풀 자연유착법 수술후기">
 <meta property="og:description" content="안녕하세요~ 3일전 화욜 11시30분에 자연유착 수술받은 여인네랍니당 ㅋ 쌍커풀 후기가 많이 없는듯하여 저의 자연유착 3일 후기를 먼저 올려보아요~ 전 7년 전 매몰로 수술을 했는데 얼마전 특히 왼쪽 눈이 거의 풀리듯 라인만 &amp;#46945;">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201602251662326847.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/double/reviews/523/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201602251662326847.jpeg" alt="쌍커풀 자연유착법 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="쌍커풀 자연유착법 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

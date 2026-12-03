@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요^-^ 의사선생님의 100마디 말보다 이러한 후기들이 저에겐 더 소중하여 조금이나마 수술을 고민,생각하시는 분들께 도움이 되었으면 하는 생각에 적어보아요^^ 원래 이런 글 적는 성격이 아닌데..... 훈남원장님에게 무한 신뢰가 생겨">
 <meta property="og:title" content="뒤트임!! 이게 말이 됩니까?? — 트임성형 수술후기">
 <meta property="og:description" content="안녕하세요^-^ 의사선생님의 100마디 말보다 이러한 후기들이 저에겐 더 소중하여 조금이나마 수술을 고민,생각하시는 분들께 도움이 되었으면 하는 생각에 적어보아요^^ 원래 이런 글 적는 성격이 아닌데..... 훈남원장님에게 무한 신뢰가 생겨">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201109071617228228.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/incision/reviews/116/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201109071617228228.jpg" alt="트임성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="트임성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

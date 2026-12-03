@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="2017년 10월에 로코코에서 늑연골 코재수술을 받았습니다. 딱 제가 원하는 대로 아주 맘에 듭니다! 예전에 타병원에서 코연장술을 했는데 비중격 연골이 없어졌고 완전 망했어죠ㅠㅠ 그후에 재수술을 하고 싶어도 겁이 많아서 늘 결정 내리지">
 <meta property="og:title" content="[늑연골 코수술]원장님 감사합니다! — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="2017년 10월에 로코코에서 늑연골 코재수술을 받았습니다. 딱 제가 원하는 대로 아주 맘에 듭니다! 예전에 타병원에서 코연장술을 했는데 비중격 연골이 없어졌고 완전 망했어죠ㅠㅠ 그후에 재수술을 하고 싶어도 겁이 많아서 늘 결정 내리지">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201904191132312081.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/649/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201904191132312081.jpeg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

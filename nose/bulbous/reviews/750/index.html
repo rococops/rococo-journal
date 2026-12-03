@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="2023.12.22에 a/s 받고 이제 벌써 3년차 입니다! 최근에 코가 예쁘다는 말을 몇 번 들어서 생각나가지구 후기 또 작성합니다! 흔쾌히 a/s 해주신다고 먼저 말씀주셨던 게 아직도 너무 감사해서ㅠㅠ..! 갈 때마다 꼼꼼하게 봐">
 <meta property="og:title" content="복코+매부리+코끝 3년차 후기 — 복코 수술후기">
 <meta property="og:description" content="2023.12.22에 a/s 받고 이제 벌써 3년차 입니다! 최근에 코가 예쁘다는 말을 몇 번 들어서 생각나가지구 후기 또 작성합니다! 흔쾌히 a/s 해주신다고 먼저 말씀주셨던 게 아직도 너무 감사해서ㅠㅠ..! 갈 때마다 꼼꼼하게 봐">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20260207301601141.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/bulbous/reviews/750/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20260207301601141.jpg" alt="복코 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="복코 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

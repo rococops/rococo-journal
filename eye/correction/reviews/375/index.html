@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="-일정? 7/22 수술 7/25 실밥제거(원래 7/23 실밥제거하는 날인데 제가 늦게 감.) 7/29 큰 붓기는 다 빠짐 이젠 막 싸돌아댕김(아침엔 얼굴 부어서 쫌 소시짘ㅋㅋ) -원장쌤께 성형의 흔적을 남기는거 매우 싫어하는데 참 맘에 들">
 <meta property="og:title" content="비절개눈매교정 7일차 후기 — 눈매교정술 수술후기">
 <meta property="og:description" content="-일정? 7/22 수술 7/25 실밥제거(원래 7/23 실밥제거하는 날인데 제가 늦게 감.) 7/29 큰 붓기는 다 빠짐 이젠 막 싸돌아댕김(아침엔 얼굴 부어서 쫌 소시짘ㅋㅋ) -원장쌤께 성형의 흔적을 남기는거 매우 싫어하는데 참 맘에 들">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/CYMERA_20140730_014854.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/correction/reviews/375/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/CYMERA_20140730_014854.jpg" alt="눈매교정술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="눈매교정술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

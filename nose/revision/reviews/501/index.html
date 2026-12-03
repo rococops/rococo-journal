@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="저는 재수술아니고 첫수술이라 비중격연골이랑 콧볼이 넓어서 콧볼줄이구 복코 교정 했어요. 오늘 7일 째라 실밥이랑 다 떼고 집오면서 블랙헤드 오일 사와서 집오자마자 써욤 ㅎㅎ 완전.. 감동 ㅜ 이름유명한 큰 병원들은 애초부터 할 생각 안했었지만 개인병">
 <meta property="og:title" content="원장님 짱.. — 코재수술 수술후기">
 <meta property="og:description" content="저는 재수술아니고 첫수술이라 비중격연골이랑 콧볼이 넓어서 콧볼줄이구 복코 교정 했어요. 오늘 7일 째라 실밥이랑 다 떼고 집오면서 블랙헤드 오일 사와서 집오자마자 써욤 ㅎㅎ 완전.. 감동 ㅜ 이름유명한 큰 병원들은 애초부터 할 생각 안했었지만 개인병">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20151226403825163.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/501/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20151226403825163.jpg" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

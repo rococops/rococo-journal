@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="김상호 원장님 안녕하세요 지금 (눈)수술을 받은지 한 달이 조금 안 됐는데요 하루하루 너무 만족하고 있습니다^^ 아직 붓기와 멍이 남아 있지만 거울을 보면 뿌듯하기도 하고, 주변 사람들 반응도 좋아서 자신감도 얻고 있어요">
 <meta property="og:title" content="감사합니다. 김상호 원장님 (눈재수술) — 쌍커풀 자연유착법 수술후기">
 <meta property="og:description" content="김상호 원장님 안녕하세요 지금 (눈)수술을 받은지 한 달이 조금 안 됐는데요 하루하루 너무 만족하고 있습니다^^ 아직 붓기와 멍이 남아 있지만 거울을 보면 뿌듯하기도 하고, 주변 사람들 반응도 좋아서 자신감도 얻고 있어요">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201104111726450993.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/double/reviews/57/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201104111726450993.jpg" alt="쌍커풀 자연유착법 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="쌍커풀 자연유착법 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

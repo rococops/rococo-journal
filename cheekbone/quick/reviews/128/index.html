@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="후기입니다 ~! 저는 15분 변형광대술 받았는데요 수술예약상담 받아보신분들은 아시겠지만 수술예약이 한참밀려서 수술을 당장받고 싶어도 받을 수가 없어서 저도 보름정도 수술예약대기해야 할 판이었는데 어떤분이 수술연기를 해버리시는바람에 펑크가 나서">
 <meta property="og:title" content="얼굴이 CD만해졌어요 !! — 15분 광대축소술 수술후기">
 <meta property="og:description" content="후기입니다 ~! 저는 15분 변형광대술 받았는데요 수술예약상담 받아보신분들은 아시겠지만 수술예약이 한참밀려서 수술을 당장받고 싶어도 받을 수가 없어서 저도 보름정도 수술예약대기해야 할 판이었는데 어떤분이 수술연기를 해버리시는바람에 펑크가 나서">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201110011340499958.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/128/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201110011340499958.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="먼저 제 코의 컨디션을 말씀드리면 2번의 재수술 실패 상태였고, 콧 날개도 어디로 사라졌고 구축에 코도 원래 짧고 작고 원래 코 끝 바로 위에 매부리처럼 살이 차있는 여로모로 어려운 코였습니다. 작년 4월에 나름 열심히 상담하고 알아보러">
 <meta property="og:title" content="수술 1년 동안의 후기를 감사의 마음을 담아 남깁니다. — 코재수술 수술후기">
 <meta property="og:description" content="먼저 제 코의 컨디션을 말씀드리면 2번의 재수술 실패 상태였고, 콧 날개도 어디로 사라졌고 구축에 코도 원래 짧고 작고 원래 코 끝 바로 위에 매부리처럼 살이 차있는 여로모로 어려운 코였습니다. 작년 4월에 나름 열심히 상담하고 알아보러">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_202304101942150882.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/723/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_202304101942150882.jpeg" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

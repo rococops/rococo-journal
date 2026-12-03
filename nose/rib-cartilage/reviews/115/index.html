@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="저는 비중격이용한 복코교정 &amp; 무턱수술 같이 했습니다~ 수술한지는 한달이 넘었네용^^ 저는 사실 압구정에 다른 성형외과에 예약다하고 지불까지 다한상태에서 그 병원에는 참 미안하지만 ㅡㅡ;; 수술당일날 취소를 하고 로코코병원에서 다시 날짜잡고 수술">
 <meta property="og:title" content="조금 늦은 코수술후기입니다^^* — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="저는 비중격이용한 복코교정 &amp; 무턱수술 같이 했습니다~ 수술한지는 한달이 넘었네용^^ 저는 사실 압구정에 다른 성형외과에 예약다하고 지불까지 다한상태에서 그 병원에는 참 미안하지만 ㅡㅡ;; 수술당일날 취소를 하고 로코코병원에서 다시 날짜잡고 수술">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201110251519752533.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/115/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201110251519752533.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="정말 로코코병원은 사랑입니다ㅜㅜ 잘못된 쌍꺼플수술로 메○성형외과에서 한 수술이 정말 소세지처럼 되어 이곳저곳 다 다녔지만 의사쌤들이 하려고 들지 않았고 가격도 재수술이라 비쌌고 일단 돈보다 신뢰가 가지 않더군요. 압구정서 크고 유">
 <meta property="og:title" content="꼭읽어주세요 — 코재수술 수술후기">
 <meta property="og:description" content="정말 로코코병원은 사랑입니다ㅜㅜ 잘못된 쌍꺼플수술로 메○성형외과에서 한 수술이 정말 소세지처럼 되어 이곳저곳 다 다녔지만 의사쌤들이 하려고 들지 않았고 가격도 재수술이라 비쌌고 일단 돈보다 신뢰가 가지 않더군요. 압구정서 크고 유">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201801041121439670.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/615/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201801041121439670.jpg" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

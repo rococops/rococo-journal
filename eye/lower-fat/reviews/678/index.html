@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요~ 작년 7월에 수술받은지도 벌써 1년이 다되어 갑니다. 예전에 다른 병원에서 매몰로 수술을 했는데 제 눈에 비해 너무 라인이 높아서 졸린눈처럼 보이는 상태였는데요.. 쌍커플 없애는 수술은 눈이 안감기는 부작용이 있다 하고 절개">
 <meta property="og:title" content="눈밑지방재배치 비절개눈매교정 11개월차 — 눈밑지방 재배치 수술후기">
 <meta property="og:description" content="안녕하세요~ 작년 7월에 수술받은지도 벌써 1년이 다되어 갑니다. 예전에 다른 병원에서 매몰로 수술을 했는데 제 눈에 비해 너무 라인이 높아서 졸린눈처럼 보이는 상태였는데요.. 쌍커플 없애는 수술은 눈이 안감기는 부작용이 있다 하고 절개">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_202006152090283191.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/lower-fat/reviews/678/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_202006152090283191.jpg" alt="눈밑지방 재배치 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="눈밑지방 재배치 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

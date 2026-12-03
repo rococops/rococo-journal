@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="수술한지 오늘이딱 일주일째인데요 어쩜 이리 어색하지안나여 선생님 저 수술한거맞아여? ㅋㅋ 코라인 예술이에요 김상호쌤 손은 인간문화재에요 말이필요없어요 이렇게 이쁘게 옆라인을 입매보세요 정말 대박이에요 역시 코수술에대가이십니다 휜코라 멍이">
 <meta property="og:title" content="정말 명품코 김상호원장님 감사합니다 다시태어난것 같아요 — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="수술한지 오늘이딱 일주일째인데요 어쩜 이리 어색하지안나여 선생님 저 수술한거맞아여? ㅋㅋ 코라인 예술이에요 김상호쌤 손은 인간문화재에요 말이필요없어요 이렇게 이쁘게 옆라인을 입매보세요 정말 대박이에요 역시 코수술에대가이십니다 휜코라 멍이">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201107051491401161.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/92/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201107051491401161.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

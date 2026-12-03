@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="코 첫수술. 콧대실리콘 2mm, 귀연골 비개방으로 수술했어요. 첫수술이라 흉터를 남기는게 부담스러웠고 자연스러우면서도 드라마틱 효과를 원했는데 김상호 원장님께서 비개방으로 추천해주셔서 일단 너무 좋았구요. 콧대 매부리가 콤플렉스여서 몇년간 필러를">
 <meta property="og:title" content="코수술 2개월차 후기 — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="코 첫수술. 콧대실리콘 2mm, 귀연골 비개방으로 수술했어요. 첫수술이라 흉터를 남기는게 부담스러웠고 자연스러우면서도 드라마틱 효과를 원했는데 김상호 원장님께서 비개방으로 추천해주셔서 일단 너무 좋았구요. 콧대 매부리가 콤플렉스여서 몇년간 필러를">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_202202061191608979.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/701/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_202202061191608979.jpeg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

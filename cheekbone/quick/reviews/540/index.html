@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="수술 후 2주째에 사진없이 후기 남겼었는데 4달이나 시간이 흘렀네요 ㅎㅎ 1)붓기경과 1주차-붓기는 붓는구나..하지만 뼈 수술한 사람의 붓기는 절대 아닌 정도의 붓기 2주차-옆 광대가 사라진 것은 확실히 느낄 수 있음. 앞광대는 아직 부어">
 <meta property="og:title" content="퀵광대 4달/눈매교정 후기~! — 15분 광대축소술 수술후기">
 <meta property="og:description" content="수술 후 2주째에 사진없이 후기 남겼었는데 4달이나 시간이 흘렀네요 ㅎㅎ 1)붓기경과 1주차-붓기는 붓는구나..하지만 뼈 수술한 사람의 붓기는 절대 아닌 정도의 붓기 2주차-옆 광대가 사라진 것은 확실히 느낄 수 있음. 앞광대는 아직 부어">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_2016052876012737.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/540/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_2016052876012737.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

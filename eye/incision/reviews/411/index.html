@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="변형광대는 아직 붓기도 짝짝이로남아있고 코보형물제거까지 한번에 여러개를 건드려서 얼굴존체공개는 무시무시해요^^ 첫번째는 수술 전 두번째는 수술당일 세번째는 16일차입니다 폰카메라라서 잘안보여요 ㅠㅠ 그냥 붓기상태만보이네요 무튼">
 <meta property="og:title" content="눈매몰+뒤트임+변형광대 — 트임성형 수술후기">
 <meta property="og:description" content="변형광대는 아직 붓기도 짝짝이로남아있고 코보형물제거까지 한번에 여러개를 건드려서 얼굴존체공개는 무시무시해요^^ 첫번째는 수술 전 두번째는 수술당일 세번째는 16일차입니다 폰카메라라서 잘안보여요 ㅠㅠ 그냥 붓기상태만보이네요 무튼">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201508212001869893.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/incision/reviews/411/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201508212001869893.jpg" alt="트임성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="트임성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요?좀더 자리잡으면 올려야지 올려야지 생각만 하다 이제서야 올리게 되었어요 음.. 사진으로 봐서는 누구인지 모르시겠죠? 항상 얼굴이 항상 엉망일때만 가서.. 지푸라기 라도 잡는 심정으로 로코코에 갔었는데 라인도 맘에들고 코끝높이도 제">
 <meta property="og:title" content="다섯번째 코수술 — 늑연골 명품코성형 수술후기">
 <meta property="og:description" content="안녕하세요?좀더 자리잡으면 올려야지 올려야지 생각만 하다 이제서야 올리게 되었어요 음.. 사진으로 봐서는 누구인지 모르시겠죠? 항상 얼굴이 항상 엉망일때만 가서.. 지푸라기 라도 잡는 심정으로 로코코에 갔었는데 라인도 맘에들고 코끝높이도 제">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20140805668944844.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/rib-cartilage/reviews/392/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20140805668944844.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="늑연골 명품코성형 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

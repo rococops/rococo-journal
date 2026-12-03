@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="오늘 실밥 제거하고 코모양보고 기분좋아서 처음으로 후기를 쓰게되네요^-^ 처음에 받았던 코 수술이 잘못되서 재수술을 진작받았어야 하는데 겁도나고 그냥 살자하고 있었는데 메이크업으로 커버하는것도 한계가 있고 자신감 문제 등등ㅎㅎ">
 <meta property="og:title" content="코재수술 받고 오늘 실밥 풀렀어요 — 코재수술 수술후기">
 <meta property="og:description" content="오늘 실밥 제거하고 코모양보고 기분좋아서 처음으로 후기를 쓰게되네요^-^ 처음에 받았던 코 수술이 잘못되서 재수술을 진작받았어야 하는데 겁도나고 그냥 살자하고 있었는데 메이크업으로 커버하는것도 한계가 있고 자신감 문제 등등ㅎㅎ">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201706301804575069.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/595/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201706301804575069.jpg" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

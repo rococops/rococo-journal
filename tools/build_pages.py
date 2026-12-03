@@ -532,6 +532,11 @@ def main():
 
     build_all_cases_and_homepage_data(cfg_rows, canonical_map)
 
+    # 전후사진 모음(cases/) 잠금(2026-12-03 대표): 케이스 카드를 서버로 옮기고 로그인한 회원만 보게 함.
+    # 빠뜨리면 전후사진 모음이 공개된 채로 push 됨.
+    import subprocess
+    subprocess.run(['node', os.path.join(BASE, 'tools', 'lock_reviews.mjs'), '--lock-all'], check=True)
+
 
 if __name__ == '__main__':
     main()

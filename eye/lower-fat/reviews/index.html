@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -228,80 +233,10 @@
       <h2 class="section-label">눈밑지방 재배치 수술후기 (8건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 눈밑지방 재배치 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet>
-    <div class="review-list review-list-cols" id="review-list">
-      <a href="678/" class="review-row">
-        <div class="review-row-thumb"><img src="/images/rococo/postscript/attach1/1_202006152090283191.webp" alt="" loading="lazy"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">눈밑지방재배치 비절개눈매교정 11개월차</p>
-          <p class="review-row-desc">안녕하세요~ 작년 7월에 수술받은지도 벌써 1년이 다되어 갑니다. 예전에 다른 병원에서 매몰로 수술을 했는</p>
-          <p class="review-row-meta">S님 후기 · 2020.06</p>
-        </div>
-      </a>
-      <a href="../../../eye/correction/reviews/676/" class="review-row">
-        <div class="review-row-thumb"><img src="/images/rococo/postscript/attach1/1_20200516578901552.webp" alt="" loading="lazy"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">비절개 눈매교정 &amp; 눈밑지방재배치</p>
-          <p class="review-row-desc">안녕하세요 원장님^^ 코로나 바이러스로 온 나라가 뒤숭숭한데 건강히 지내시나요? 원장님께 2018년 10</p>
-          <p class="review-row-meta">ㅇㅇㅈ님 후기 · 2020.05</p>
-        </div>
-      </a>
-      <a href="672/" class="review-row">
-        <div class="review-row-thumb-empty"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">눈밑지방재배치 한달후기</p>
-          <p class="review-row-desc">20대 후반이되면서 나이가 든것도 있고 유전적으로 외가쪽이 다 눈밑 지방이 심하게 있어요.. 그래서 고민</p>
-          <p class="review-row-meta">눈밑지방재배치님 후기 · 2020.03</p>
-        </div>
-      </a>
-      <a href="../../../anti-aging/chin/reviews/585/" class="review-row">
-        <div class="review-row-thumb-empty"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">무턱교정+눈밑지방재배치 1년6개월!</p>
-          <p class="review-row-desc">안녕하세요!! 1년6개월쯤 전에 사실 다른분들과 비슷하게 광대때문에 처음 엄마랑 원장님께 상담을 갔었</p>
-          <p class="review-row-meta">Kate님 후기 · 2017.03</p>
-        </div>
-      </a>
-      <a href="535/" class="review-row">
-        <div class="review-row-thumb-empty"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">눈밑지방 변형15분</p>
-          <p class="review-row-desc">선생니임~~~♥♥ 바쁘시죠? 저수술한지 벌써 2주하고몇일이 흘렀네용 세상에서 젤루빠른게 시간인것 같아</p>
-          <p class="review-row-meta">사랑해용님 후기 · 2016.04</p>
-        </div>
-      </a>
-      <a href="../../../cheekbone/quick/reviews/530/" class="review-row">
-        <div class="review-row-thumb"><img src="/images/rococo/postscript/attach1/1_20160319193085388.webp" alt="" loading="lazy"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">변형15분광대+눈밑지방재배치 수술후10일차</p>
-          <p class="review-row-desc">안녕하세요^^ 어느정도 회복이 되면 후기올려야지 생각하고는 실천으로 옮깁니다 저는 12년도에 로코</p>
-          <p class="review-row-meta">이뻐지고파님 후기 · 2016.03</p>
-        </div>
-      </a>
-      <a href="490/" class="review-row">
-        <div class="review-row-thumb-empty"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">눈밑지방재배치.안검하수비절개눈매교정,심부볼지방이식</p>
-          <p class="review-row-desc">지방이식 2차까지 끝낸지 딱 2주가 됐네요. 먹긴 무지 잘먹는데 나이가들고 밤에일하는 직업과 교정까지</p>
-          <p class="review-row-meta">삐삐님 후기 · 2015.11</p>
-        </div>
-      </a>
-      <a href="../../../nose/rib-cartilage/reviews/26/" class="review-row">
-        <div class="review-row-thumb-empty"></div>
-        <div class="review-row-body">
-          <p class="review-row-title">-신이 내린 손 김상호 원장님-</p>
-          <p class="review-row-desc">올초 봄에 코성형을 하고 친구가 실수로 코를 치면서 휘어진 코때문에 한숨과 눈물로 6개월을 보냈었죠.</p>
-          <p class="review-row-meta">아 속상해님 후기 · 2009.11</p>
-        </div>
-      </a>
-    </div>
-    <div style="text-align:center;margin-top:2rem;">
-      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
-    </div>
-    </div>
+    <div class="paywalled" data-nosnippet data-review="-1080648695"></div>
 
     <script>
-      (function(){
+      (function(){function init(){
         var PAGE = 30;
         var list = document.getElementById('review-list');
         var items = Array.prototype.slice.call(list.querySelectorAll('.review-row'));
@@ -313,7 +248,9 @@
         }
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
-      })();
+      }
+if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+})();
     </script>
   </div>
 </section>

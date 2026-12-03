@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="작년 9월말에 코재수술하고 일주일전에 코끝에이에스 수술하고 글올려요 ^^ 아 모르고 리얼셀카 거기다올렸는데 잘못올려서 여기다 다시올려용 20살때부터 두세차례 과도한코수술로 부작용나서 코끝에 구멍도생기고 결국 구축도오고 ..ㅠㅠ 나중에는 구멍매꾸는수">
 <meta property="og:title" content="원장님 넘 감사해요 ^^ — 코재수술 수술후기">
 <meta property="og:description" content="작년 9월말에 코재수술하고 일주일전에 코끝에이에스 수술하고 글올려요 ^^ 아 모르고 리얼셀카 거기다올렸는데 잘못올려서 여기다 다시올려용 20살때부터 두세차례 과도한코수술로 부작용나서 코끝에 구멍도생기고 결국 구축도오고 ..ㅠㅠ 나중에는 구멍매꾸는수">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_201607061636028505.png">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/545/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_201607061636028505.png" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

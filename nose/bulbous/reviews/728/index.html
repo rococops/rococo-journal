@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="드디어 코수술을 결심하고 로코코에서 받은지 한달 조금 넘어가고있습니다! 저는 복코가 너무 콤플렉스여서 높이보다는 얄쌍해지는게 우선순위였어요. 여러곳에서 상담받으면서 높일수록 얇아질거라는 말을 많이 들었는데 높이욕심도 없고 제 피부가 두껍다보니 오">
 <meta property="og:title" content="평생 콤플렉스였던 복코 교정 완! — 복코 수술후기">
 <meta property="og:description" content="드디어 코수술을 결심하고 로코코에서 받은지 한달 조금 넘어가고있습니다! 저는 복코가 너무 콤플렉스여서 높이보다는 얄쌍해지는게 우선순위였어요. 여러곳에서 상담받으면서 높일수록 얇아질거라는 말을 많이 들었는데 높이욕심도 없고 제 피부가 두껍다보니 오">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_202403062141252716.jpeg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/bulbous/reviews/728/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_202403062141252716.jpeg" alt="복코 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="복코 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="원장님 안녕하세요 저 2012.10.22날 변형광대받았엇어요ㅎㅎ지금 현재 까지도 부작용없이 지내는점 우선으로감사합니다 .실명과 지역은거론하지말아쥬세요ㅠ.ㅠ 저~ 광대한후에 다들 어딘가 이뻐졋다고.달라졋어 하는데 워낙 회복기간이며뭐며 짧았어서 수술이라곤">
 <meta property="og:title" content="12년도에 변형광대 받은 썰~ — 15분 광대축소술 수술후기">
 <meta property="og:description" content="원장님 안녕하세요 저 2012.10.22날 변형광대받았엇어요ㅎㅎ지금 현재 까지도 부작용없이 지내는점 우선으로감사합니다 .실명과 지역은거론하지말아쥬세요ㅠ.ㅠ 저~ 광대한후에 다들 어딘가 이뻐졋다고.달라졋어 하는데 워낙 회복기간이며뭐며 짧았어서 수술이라곤">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/CYMERA_20140801_094034-1.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/388/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/CYMERA_20140801_094034-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

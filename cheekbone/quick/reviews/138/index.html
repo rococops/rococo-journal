@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="어느덧 수술하고는 두달이 훌쩍 넘었습니다. 수술전엔 수술하자마자 바로 올라오는 후기글들을 보며 어떻게 결과가 보이지도 않을텐데 바로바로 올리나 의아했지요. 믿을수도 없었구요. 그런데 수술을해보니.. 15분광대는 수술후 바로 알수 있더라">
 <meta property="og:title" content="&lt;변형광대+이마지방이식&gt;두달반지난 리얼 후기!!!! — 15분 광대축소술 수술후기">
 <meta property="og:description" content="어느덧 수술하고는 두달이 훌쩍 넘었습니다. 수술전엔 수술하자마자 바로 올라오는 후기글들을 보며 어떻게 결과가 보이지도 않을텐데 바로바로 올리나 의아했지요. 믿을수도 없었구요. 그런데 수술을해보니.. 15분광대는 수술후 바로 알수 있더라">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20121013272565761.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/cheekbone/quick/reviews/138/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20121013272565761.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="15분 광대축소술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

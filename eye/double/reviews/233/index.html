@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요 원장님~^^ 이틀전에 매몰법으로 눈 수술한 환자(?)에요. '요즘 쌍꺼풀 수술은 수술도 아니다'라는 말이 정말 공감됐던게 수술이 제가 생각했던 것 보다도 훨씬 간단해서 그동안 수없이 고민하고 걱정했던게 허무할 정도네요..ㅋㅋ 저는">
 <meta property="og:title" content="아무도 모르게 예뻐지기^^ — 쌍커풀 자연유착법 수술후기">
 <meta property="og:description" content="안녕하세요 원장님~^^ 이틀전에 매몰법으로 눈 수술한 환자(?)에요. '요즘 쌍꺼풀 수술은 수술도 아니다'라는 말이 정말 공감됐던게 수술이 제가 생각했던 것 보다도 훨씬 간단해서 그동안 수없이 고민하고 걱정했던게 허무할 정도네요..ㅋㅋ 저는">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_2012122842944049.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/eye/double/reviews/233/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_2012122842944049.jpg" alt="쌍커풀 자연유착법 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="쌍커풀 자연유착법 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>

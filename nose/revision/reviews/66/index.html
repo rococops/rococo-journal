@@ -34,7 +34,12 @@
       body: JSON.stringify({ num: num })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(res){
-        if (res.ok && res.d.html) { target.innerHTML = res.d.html; return; }
+        if (res.ok && res.d.html) {
+          target.innerHTML = res.d.html;
+          var ev; try { ev = new Event('rococo-review-loaded'); } catch(e) { ev = document.createEvent('Event'); ev.initEvent('rococo-review-loaded', false, false); }
+          document.dispatchEvent(ev);
+          return;
+        }
         if (res.status === 401) {
           localStorage.removeItem('rococo_member_token');
           localStorage.removeItem('rococo_member_name');
@@ -55,7 +60,7 @@
 <meta name="description" content="안녕하세요 김상호원장님~ 수술당일날부터 매일같이 거울보고 살고있어요 입이쏙 들어간게 너무신기하기도 하고 우선적으로 라인이 너무예뻐서 나도모르게 거울삼매경에 빠져있게되요~ 정말너무너무 감사합니당 (__)(--)꾸벅 앞">
 <meta property="og:title" content="이건뭐말로하기도그렇고 대박!! — 코재수술 수술후기">
 <meta property="og:description" content="안녕하세요 김상호원장님~ 수술당일날부터 매일같이 거울보고 살고있어요 입이쏙 들어간게 너무신기하기도 하고 우선적으로 라인이 너무예뻐서 나도모르게 거울삼매경에 빠져있게되요~ 정말너무너무 감사합니당 (__)(--)꾸벅 앞">
-<meta property="og:image" content="https://rococops.com/files/postscript/attach1/1_20110510937707591.jpg">
+<meta property="og:image" content="../../../../images/thumbnails/1-1.jpg">
 <meta property="og:url" content="https://journal.rococops.com/nose/revision/reviews/66/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
@@ -219,7 +224,7 @@
           <span class="meta-clinic">로코코성형외과</span>
         </div>
       </div>
-      <div class="article-hero-img"><img src="https://rococops.com/files/postscript/attach1/1_20110510937707591.jpg" alt="코재수술 환자 후기" loading="eager"></div>
+      <div class="article-hero-img"><img src="../../../../images/thumbnails/1-1.jpg" alt="코재수술 환자 후기" loading="eager"></div>
     </div>
   </div>
 </section>
