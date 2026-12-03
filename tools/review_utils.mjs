@@ -65,7 +65,7 @@ export const MEMBER_GATE = (root, msg = GATE_MSG) => `<script>
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -217,13 +217,20 @@ const LIST_RE = /<div class="paywalled" data-nosnippet>\r?\n(\s*<div class="revi
 // 스크립트 하나 안에서만 찾음(</script>를 넘지 않게) — 넘으면 앞의 로그인 게이트까지 감싸 버림
 const PAGER_RE = /(<script>\s*)\(function\(\)\{((?:(?!<\/script>)[\s\S])*?getElementById\('review-list'\)(?:(?!<\/script>)[\s\S])*?)\}\)\(\);(\s*<\/script>)/;
 // relPath 예: 'reviews/index.html', 'nose/hump/reviews/index.html'
-export function lockList(html, relPath) {
+// mosaic(src) → 공개 목록에 넣을 모자이크 사진 주소. 공개 목록은 실제 제목·링크(검색 노출용)에 사진만 모자이크.
+export function lockList(html, relPath, mosaic = null) {
   const id = listId(relPath);
   let body = null;
-  html = html.replace(LIST_RE, (m, inner) => { body = { num: id, html: inner.trim() }; return `<div class="paywalled" data-nosnippet data-review="${id}"></div>`; });
+  html = html.replace(LIST_RE, (m, inner) => {
+    body = { num: id, html: inner.trim() };
+    return mosaic ? `<div class="paywalled paywall-list" data-nosnippet data-review="${id}">
+${publicList(inner, mosaic)}
+    </div>` : `<div class="paywalled" data-nosnippet data-review="${id}"></div>`;
+  });
   if (!html.includes('rococo-review-loaded')) {
     html = html.replace(PAGER_RE, (m, a, inner, b) => `${a}(function(){function init(){${inner}}
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();${b}`);
   }
   return { html, body };
@@ -235,18 +242,30 @@ if (document.getElementById('review-list')) init(); else document.addEventListen
 const CASES_GRID_RE = /<div class="card-grid" id="case-grid">\n[\s\S]*?\n    <\/div>(?=\n  <\/div>\n<\/section>)/;
 const CASES_OLD_LOCK_RE = /<script>\n\/\/ 전체 케이스 잠금[\s\S]*?<\/script>/;
 const CASES_SORT_RE = /<script>\n\(function\(\) \{\n  var grid = document\.getElementById\('case-grid'\);((?:(?!<\/script>)[\s\S])*?)\n\}\)\(\);\n<\/script>/;
-export function lockCases(html, relPath = 'cases/index.html') {
+export function lockCases(html, relPath = 'cases/index.html', mosaic = null) {
+  if (html.includes('paywall-list')) return { html, body: null }; // 이미 잠금
   const id = listId(relPath);
   let body = null;
-  html = html.replace(CASES_GRID_RE, m => { body = { num: id, html: m }; return `<div class="paywalled" data-nosnippet data-review="${id}"></div>`; });
+  html = html.replace(CASES_GRID_RE, m => {
+    body = { num: id, html: m };
+    return mosaic ? `<div class="paywalled paywall-list" data-nosnippet data-review="${id}">
+${publicList(m, mosaic)}
+    </div>` : `<div class="paywalled" data-nosnippet data-review="${id}"></div>`;
+  });
   if (!body) return { html, body };
   html = html.replace(CASES_OLD_LOCK_RE, () => MEMBER_GATE('../', CASES_MSG));
   html = html.replace(CASES_SORT_RE, (m, inner) => `<script>
 (function() {function init(){
   var grid = document.getElementById('case-grid');${inner}
 }
-if (document.getElementById('case-grid')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('case-grid')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
 </script>`);
   return { html, body };
+}
+
+// 공개 목록: 사진 주소만 모자이크로 바꿈(기본 썸네일은 그대로). 로그인하면 서버의 실제 목록으로 바뀜
+function publicList(inner, mosaic) {
+  return inner.replace(/(<img\b[^>]*?\bsrc=")([^"]+)(")/g, (m, a, src, c) => a + (/images\/thumbnails\//.test(src) ? src : mosaic(src)) + c);
 }

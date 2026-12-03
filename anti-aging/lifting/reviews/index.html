@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,29 @@
       <h2 class="section-label">엘라스티꿈 실리프팅 수술후기 (2건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 엘라스티꿈 실리프팅 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-468245553"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-468245553">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="../../../nose/revision/reviews/615/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/47c271aa3822e9cc.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">꼭읽어주세요</p>
+          <p class="review-row-desc">정말 로코코병원은 사랑입니다ㅜㅜ 잘못된 쌍꺼플수술로 메○성형외과에서 한 수술이 정말 소세지처럼 되어</p>
+          <p class="review-row-meta">이*희님 후기 · 2018.01</p>
+        </div>
+      </a>
+      <a href="../../../nose/rib-cartilage/reviews/183/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">수술을 못한 후기입니다...그러나 언젠가 꼭!!</p>
+          <p class="review-row-desc">원장님, 어제 오전에방문해서 상담했던 환자(?)입니다. 에고...어제 하루를 어찌 보냈는지 거의 멘붕 상</p>
+          <p class="review-row-meta">언젠가꼭님 후기 · 2012.05</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +296,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

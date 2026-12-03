@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,21 @@
       <h2 class="section-label">절골술 수술후기 (1건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 절골술 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-1517413705"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-1517413705">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="../../../nose/bulbous/reviews/52/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/6703fdf2b362f47e.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 샘~</p>
+          <p class="review-row-desc">김상호 샘~ 안녕하세요~ 추석때 복코 수술과 입매 받았는데 기억나시죠?ㅎㅎ 너무 늦게 감사인사 드리게 되서</p>
+          <p class="review-row-meta">이0선님 후기 · 2011.01</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +288,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

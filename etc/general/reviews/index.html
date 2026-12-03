@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -257,7 +257,37 @@
       <h2 class="section-label">기타 수술후기 (3건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 기타 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-516319171"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-516319171">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="666/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">앞으로 저는 원장님께만 수술받을거에요^^</p>
+          <p class="review-row-desc">안녕하세요, 호주에서 한국으로 3주여정을잡고 입국해 수술을 진행했었어요 . 처음엔 다른병원들은 돈만이체해주면</p>
+          <p class="review-row-meta">❤️정 에스더님 후기 · 2019.12</p>
+        </div>
+      </a>
+      <a href="522/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">존경하는 선생님께</p>
+          <p class="review-row-desc">선생님 안녕하세요~ 아이디 조회하면 실명이 보이실테니 제가 누군진 언급안해도 아시리라 생각해요^0^ 지난</p>
+          <p class="review-row-meta">Y님 후기 · 2016.02</p>
+        </div>
+      </a>
+      <a href="28/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호원장님 감사합니다 ^^</p>
+          <p class="review-row-desc">수술을 하기까지 심적으로 고민도 많이하고 수술실에 들어가기까지가 꿈만 같았는데 어느새 2주가 지났어요</p>
+          <p class="review-row-meta">경희님 후기 · 2009.11</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -273,7 +303,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

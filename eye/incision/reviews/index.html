@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,253 @@
       <h2 class="section-label">트임성형 수술후기 (30건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 트임성형 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-1282786228"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-1282786228">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="607/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/1c8dcb69dbd5e8d0.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">원장님 저 기억하시나요?ㅎㅎ</p>
+          <p class="review-row-desc">작년 이맘때쯤 수술한거같은데,,벌써 1년이라는 시간이 흘렀네요 그때 시간이 타이트해서 다른 병원에서 뒷트임</p>
+          <p class="review-row-meta">슈가님 후기 · 2017.10</p>
+        </div>
+      </a>
+      <a href="605/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">존경하는 원장선생님~♡</p>
+          <p class="review-row-desc">안녕하세요~2주전에 밑트임+뒤트임 수술한 행복한여자라고 합니다ㅋㅋㅋ 1년전에 타병원서 3번이나 잘못된수</p>
+          <p class="review-row-meta">최0나님 후기 · 2017.10</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/582/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">15분변형광대랑 눈 뒷트임</p>
+          <p class="review-row-desc">수술..많이 해봤지만 이렇게 후기를작성하는 경우는 정말 정말... 처음. 붓기 빼려고 산책 운동 집에서 스</p>
+          <p class="review-row-meta">아롱잉님 후기 · 2017.02</p>
+        </div>
+      </a>
+      <a href="../../../nose/rib-cartilage/reviews/573/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">신의손 김상호원장님 ~~~^^</p>
+          <p class="review-row-desc">세상태어나 구매후기한번 안써본 여자입니닷, 수술을 고민하시는 분들에게 조금이나 도움이 되시길 바라며 적</p>
+          <p class="review-row-meta">이0민님 후기 · 2017.01</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/536/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/63fdf42aef8ce6e8.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">감사드려요~^^</p>
+          <p class="review-row-desc">안녕하세요 원장님~ 저는 수술받은지 한달 반 정도 된 여자사람입니다. 처음 수술직후부터 체질때문인지...</p>
+          <p class="review-row-meta">빅토리아님 후기 · 2016.05</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/revision/reviews/508/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/3e5f5ded18670641.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">비절개눈매재수술+지방(심부,팔자,애교,앞볼,관자)</p>
+          <p class="review-row-desc">저는 광대수술 생각을 하고 상담을 받으러왔었으나 원장님께서 효과가 너무 미비하다고 하셔서 (솔직..감동)</p>
+          <p class="review-row-meta">로코코님 후기 · 2016.01</p>
+        </div>
+      </a>
+      <a href="411/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/a0f78b3aac441233.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">눈매몰+뒤트임+변형광대</p>
+          <p class="review-row-desc">변형광대는 아직 붓기도 짝짝이로남아있고 코보형물제거까지 한번에 여러개를 건드려서 얼굴존체공개는 무시무시해요</p>
+          <p class="review-row-meta">땡땡땡님 후기 · 2014.10</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/394/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">8/9 토요일에 수술했어요~</p>
+          <p class="review-row-desc">말그대로 정말 토요일 오후에 변형15분광대 수술하고 8/11 월요일인 오늘 출근했어요~ 다른 분들 만</p>
+          <p class="review-row-meta">주말수술님 후기 · 2014.08</p>
+        </div>
+      </a>
+      <a href="357/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">뒷트임</p>
+          <p class="review-row-desc">뒷트임 수술했어요~~ 사실 뒷트임은 몇년을 고민하다가 한 수술이예요 다시 붙거나 흉터가 진다는 등 워낙</p>
+          <p class="review-row-meta">톨님 후기 · 2014.06</p>
+        </div>
+      </a>
+      <a href="../../../nose/revision/reviews/319/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/b59dd4db1929392d.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">쌍꺼플 절개 1년 후 매몰로 AS 재수술 받았어요</p>
+          <p class="review-row-desc">작년 2월에 로코코에서 쌍꺼플절개&amp;변형광대 했습니다. 벌써 1년 반이라는 시간이 흘렀고, 쌍꺼플에 대한</p>
+          <p class="review-row-meta">이0용님 후기 · 2013.09</p>
+        </div>
+      </a>
+      <a href="309/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">어제붙지않는뒤트임/비절개눈매교정했어요!!</p>
+          <p class="review-row-desc">부기 빠지면 사진도 올릴게요, 오늘은 감사에 마음을 전하려 글을 남깁니다. 일단 저는 저희 신랑이 성</p>
+          <p class="review-row-meta">에떼르넬님 후기 · 2013.08</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/228/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/5ba598bc317f073d.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">↓↓밑에글 변형광대+뒤트임 7일차 후기</p>
+          <p class="review-row-desc">대략적인 설명은 사진에 첨부합니다 ㅋ 오늘 실밥풀르고 아직 일상으로 복귀할 얼굴은 아니지만 기분이 너무</p>
+          <p class="review-row-meta">아비용님 후기 · 2012.12</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/227/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/6b22e60b01c3f262.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">변형광대+뒤트임 오늘했어요</p>
+          <p class="review-row-desc">안녕하세요 오늘 오전에 수술받은 환자(?)에요 수술 첫날인데 무슨 후기인가..라고 저도 생각하면서 도저히</p>
+          <p class="review-row-meta">아비용님 후기 · 2012.11</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/revision/reviews/214/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/197410b2024c62db.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">원장님과의 인연으로 결국...</p>
+          <p class="review-row-desc">아마 저처럼 게시판 후기 남기시는 분은 없을거라 생각하면서, 7월 중순에 옆광대 축소술만 했었습니다 그러</p>
+          <p class="review-row-meta">혜진님 후기 · 2012.09</p>
+        </div>
+      </a>
+      <a href="../../../nose/hump/reviews/208/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/5447c990278f7ebb.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">오랫만이에요~^^</p>
+          <p class="review-row-desc">계절이 바뀔때마다 사람들은 기분이 좋아지곤 합니다! ^^ 가을이 성큼 다가와 기분이 좋아지는 것 같아</p>
+          <p class="review-row-meta">첼리님 후기 · 2012.08</p>
+        </div>
+      </a>
+      <a href="132/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/6cefdc2f7c074c99.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">선생님. 저 부산 왔어요~~</p>
+          <p class="review-row-desc">어제 수술하공. 친구집에서 신나게 놀다가 이제 막 부산 도착했어요~^^ 어제 충분히 부산을 돌아 왔어도 됐</p>
+          <p class="review-row-meta">이뻐지고파님 후기 · 2011.10</p>
+        </div>
+      </a>
+      <a href="../../../nose/rib-cartilage/reviews/125/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">완전자연스러움!!!!</p>
+          <p class="review-row-desc">정말 이런거 안쓰는데 너무 감사드려서 쓰게&amp;#46124;어요... 낮고넓은코가 항상 컴플렉스여서 이왕하는김</p>
+          <p class="review-row-meta">김0경님 후기 · 2011.09</p>
+        </div>
+      </a>
+      <a href="116/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/de735bd337e5fd24.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">뒤트임!! 이게 말이 됩니까??</p>
+          <p class="review-row-desc">안녕하세요^-^ 의사선생님의 100마디 말보다 이러한 후기들이 저에겐 더 소중하여 조금이나마 수술을 고민</p>
+          <p class="review-row-meta">마이더스의손님 후기 · 2011.09</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/85/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/18dbfa36d62d1560.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">광대축소술 앞트임+뒷트임 했어요 ㅎㅎ</p>
+          <p class="review-row-desc">선생님~~ ㅎㅎ 안녕하세요 수술 너무 잘되어서.. 감사하는 마음으로 후기 올려봅니다 ^^ 수술 23</p>
+          <p class="review-row-meta">헤헤님 후기 · 2011.06</p>
+        </div>
+      </a>
+      <a href="../../../eye/double/reviews/57/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/f66f1ab902a87524.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">감사합니다. 김상호 원장님 (눈재수술)</p>
+          <p class="review-row-desc">김상호 원장님 안녕하세요 지금 (눈)수술을 받은지 한 달이 조금 안 됐는데요 하루하루</p>
+          <p class="review-row-meta">오0미님 후기 · 2011.02</p>
+        </div>
+      </a>
+      <a href="../../../nose/bulbous/reviews/52/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/6703fdf2b362f47e.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 샘~</p>
+          <p class="review-row-desc">김상호 샘~ 안녕하세요~ 추석때 복코 수술과 입매 받았는데 기억나시죠?ㅎㅎ 너무 늦게 감사인사 드리게 되서</p>
+          <p class="review-row-meta">이0선님 후기 · 2011.01</p>
+        </div>
+      </a>
+      <a href="38/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">눈뒷트임, 코수술 후기입니다~~^^</p>
+          <p class="review-row-desc">김상호 원장님께 수술 받았습니다~~^^ 사실 처음 병원에 갔을때 코성형만 계획을 하고 있었어요~</p>
+          <p class="review-row-meta">이0주님 후기 · 2010.07</p>
+        </div>
+      </a>
+      <a href="35/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 원장님감사해여 ^^</p>
+          <p class="review-row-desc">3월31일날 명품코성형, 눈뒷트임수술받은 김진 이에여 ^^ 2번실패한 코수술때문에 코수술은 아예 생각해보</p>
+          <p class="review-row-meta">김진님 후기 · 2010.04</p>
+        </div>
+      </a>
+      <a href="32/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 원장님께 &gt; _&lt;</p>
+          <p class="review-row-desc">정말 정말 감사해요!! 완전 대박이예요! 대박 ㅋ 김상호 원장님!&gt;_&lt; 진짜 이쁜눈</p>
+          <p class="review-row-meta">김0영님 후기 · 2010.02</p>
+        </div>
+      </a>
+      <a href="24/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 선생님 최고^^!!</p>
+          <p class="review-row-desc">김상호 선생님^^ 저 8월달에 성공적인 뒷트임한 미*이예요^^ 뒷트임 정말 티도 안나게 잘되서 너무</p>
+          <p class="review-row-meta">미인대기님 후기 · 2009.08</p>
+        </div>
+      </a>
+      <a href="20/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">귀족과 뒤트임 김상호 원장님께 받았어요~^^</p>
+          <p class="review-row-desc">한살 한살 나이먹으니 팔자 주름이 푹패여서 필러를 맞았어요. 필러는 정말 금방 꺼지더라구요. 아싸</p>
+          <p class="review-row-meta">김0련님 후기 · 2009.06</p>
+        </div>
+      </a>
+      <a href="../../../nose/revision/reviews/13/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 원장님께 수술받은 후기입니다~~^^</p>
+          <p class="review-row-desc">안녕하세요^^ 1월 말 쯤 김상호 원장님께 코와 눈 수술받았습니다~ “자연스럽게 해주세요~”를 수술실</p>
+          <p class="review-row-meta">sunny님 후기 · 2009.03</p>
+        </div>
+      </a>
+      <a href="../../../nose/rib-cartilage/reviews/10/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호원장님(스탠다드코+비순윤곽+앞턱실리+지방이식+매몰법+앞트임+뒷트임)</p>
+          <p class="review-row-desc">안녕하세요?! 수술한지 6일째 되는 syj입니다. 코성형만 하려고 상담받았었는데 스탠다</p>
+          <p class="review-row-meta">dream님 후기 · 2009.01</p>
+        </div>
+      </a>
+      <a href="../../../eye/correction/reviews/9/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호원장님~~~~~~~~~~~</p>
+          <p class="review-row-desc">저1/8일에 눈매교정, 앞트임, 뒷트임 했었던손민지에요ㅎㅎㅎ 막상 쓰려니까 쑥스럽네요 ㅎㅎ 눈매교정도</p>
+          <p class="review-row-meta">손0지님 후기 · 2009.01</p>
+        </div>
+      </a>
+      <a href="4/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호원장님♡ (눈뒷트임후기)</p>
+          <p class="review-row-desc">원장님 오늘 경과보러갔던...허경미라구해용^^ 오늘이 3주째인데 수술한후에 너무 만족스러워서</p>
+          <p class="review-row-meta">허0미님 후기 · 2008.05</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +520,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

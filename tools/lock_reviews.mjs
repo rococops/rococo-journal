@@ -17,10 +17,27 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, relative, sep } from 'node:path';
 import { MEMBER_GATE, CASES_MSG, lockList, lockCases } from './review_utils.mjs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BODIES = join(ROOT, '_review_bodies.json');
-const LISTS = join(ROOT, '_review_lists.json');   // 후기 목록 본문(음수 번호), gitignore
+const LISTS = join(ROOT, '_review_lists.json');
+// 공개 목록용 모자이크 사진: 원본 주소 → images/mosaic/<해시>.png (tools/make_mosaic.py 가 만듦)
+const MOSAIC_JOBS = new Map();
+function mosaicFor(src, pagePath) {
+  const clean = src.split('?')[0].split('#')[0];
+  const SELF = /^https?:\/\/journal\.rococops\.com\//;
+  let from;
+  if (SELF.test(clean)) from = join(ROOT, clean.replace(SELF, ''));
+  else if (/^https?:/.test(clean)) from = clean;
+  else if (clean.startsWith('/')) from = join(ROOT, clean.slice(1));
+  else from = join(dirname(pagePath), clean);
+  const id = /^https?:/.test(from) ? from : relative(ROOT, from).split(sep).join('/');
+  const key = createHash('sha1').update(id).digest('hex').slice(0, 16);
+  const out = `images/mosaic/${key}.png`;
+  MOSAIC_JOBS.set(key, { out, src: from });
+  return '/' + out;
+}   // 후기 목록 본문(음수 번호), gitignore
 const SUPABASE_URL = 'https://dppqorqiahdhdlufmqqj.supabase.co';
 // 공개용(anon) 키 — 브라우저에 노출돼도 되는 키. RLS와 업로드 토큰으로 보호됨.
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || (existsSync(join(ROOT, '.supabase_anon'))
@@ -102,15 +119,27 @@ if (mode === '--extract') {
   const out = [];
   let applied = 0;
   const skipped = [];
+  const pending = [];
   for (const p of listPages) {
     const rel = relative(ROOT, p).split(sep).join('/');
-    const { html, body } = rel === 'cases/index.html' ? lockCases(readLF(p), rel) : lockList(readLF(p), rel);
+    const mosaic = have ? (src => mosaicFor(src, p)) : null;
+    const { html, body } = rel === 'cases/index.html' ? lockCases(readLF(p), rel, mosaic) : lockList(readLF(p), rel, mosaic);
     if (!body) continue; // 이미 잠근 목록
     out.push(body);
     if (have) {
       if (!have.has(body.num)) { skipped.push(rel); continue; } // 서버에 없으면 건드리지 않음
-      writeLike(p, html);
+      pending.push([p, html]);
       applied++;
+    }
+  }
+  if (have && pending.length) {
+    // 공개 목록의 모자이크 사진 만들기 → 못 만든 것은 기본 썸네일로
+    const jobsFile = join(ROOT, '_mosaic_jobs.json');
+    writeFileSync(jobsFile, JSON.stringify([...MOSAIC_JOBS.values()]), 'utf8');
+    try { execFileSync('python', [join(ROOT, 'tools', 'make_mosaic.py'), jobsFile], { stdio: 'inherit' }); } catch (e) { console.error('모자이크 생성 오류', e.message); }
+    for (let [pp, h] of pending) {
+      for (const j of MOSAIC_JOBS.values()) if (!existsSync(join(ROOT, j.out))) h = h.split('/' + j.out).join('/images/thumbnails/1-1.jpg');
+      writeLike(pp, h);
     }
   }
   if (!have) { writeFileSync(LISTS, JSON.stringify(out), 'utf8'); console.log(`목록 ${out.length}쪽 추출 → _review_lists.json`); }

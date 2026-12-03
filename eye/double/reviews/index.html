@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,101 @@
       <h2 class="section-label">쌍커풀 자연유착법 수술후기 (11건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 쌍커풀 자연유착법 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-741609111"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-741609111">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="../../../cheekbone/quick/reviews/536/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/63fdf42aef8ce6e8.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">감사드려요~^^</p>
+          <p class="review-row-desc">안녕하세요 원장님~ 저는 수술받은지 한달 반 정도 된 여자사람입니다. 처음 수술직후부터 체질때문인지...</p>
+          <p class="review-row-meta">빅토리아님 후기 · 2016.05</p>
+        </div>
+      </a>
+      <a href="523/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/9b117a14d4ad1ef6.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">자연유착 매몰 후기</p>
+          <p class="review-row-desc">안녕하세요~ 3일전 화욜 11시30분에 자연유착 수술받은 여인네랍니당 ㅋ 쌍커풀 후기가 많이 없는듯하</p>
+          <p class="review-row-meta">이0영님 후기 · 2016.02</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/revision/reviews/508/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/3e5f5ded18670641.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">비절개눈매재수술+지방(심부,팔자,애교,앞볼,관자)</p>
+          <p class="review-row-desc">저는 광대수술 생각을 하고 상담을 받으러왔었으나 원장님께서 효과가 너무 미비하다고 하셔서 (솔직..감동)</p>
+          <p class="review-row-meta">로코코님 후기 · 2016.01</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/401/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">8/9 토요일에 수술했어요~ 세번째이야기</p>
+          <p class="review-row-desc">수술후기에 일일이 답글달아주시니 원장님 너무 감사하네요~ 오늘은 9월1일 딱 수술한지 3주째가 지났어요~</p>
+          <p class="review-row-meta">주말수술님 후기 · 2014.09</p>
+        </div>
+      </a>
+      <a href="233/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/45b68c6347b73b15.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">아무도 모르게 예뻐지기^^</p>
+          <p class="review-row-desc">안녕하세요 원장님~^^ 이틀전에 매몰법으로 눈 수술한 환자(?)에요. '요즘 쌍꺼풀 수술은 수술도 아니다</p>
+          <p class="review-row-meta">삐삐님 후기 · 2012.12</p>
+        </div>
+      </a>
+      <a href="142/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">쌍커풀..솔직하신 원장님 싸랑해여!!</p>
+          <p class="review-row-desc">안녕하세요 원장님ㅠㅠ 먼저 감사하다는 말씀 드릴께요.. 저는 원래 광대때문에 엄마랑 상담을 갔었는데 실망하</p>
+          <p class="review-row-meta">원장님감사합니다님 후기 · 2011.12</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/98/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">15분 광대+쌍꺼풀</p>
+          <p class="review-row-desc">저는 5월에 광대수술을 했고요, 6월 중순에 눈 수술을 하였어요~ 우선 광대는 만족해요*^^* 아주</p>
+          <p class="review-row-meta">황0이님 후기 · 2011.07</p>
+        </div>
+      </a>
+      <a href="../../../nose/rib-cartilage/reviews/75/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">감사합니다!:)  (코성형+쌍커풀 매몰법)</p>
+          <p class="review-row-desc">고등학교 졸업이후, 쌍커풀과 코성형에 대해서 계속 고민해 왔던 것 같네요. 성형외과를 몇군데 들러 봤지만 딱</p>
+          <p class="review-row-meta">sh님 후기 · 2011.05</p>
+        </div>
+      </a>
+      <a href="57/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/f66f1ab902a87524.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">감사합니다. 김상호 원장님 (눈재수술)</p>
+          <p class="review-row-desc">김상호 원장님 안녕하세요 지금 (눈)수술을 받은지 한 달이 조금 안 됐는데요 하루하루</p>
+          <p class="review-row-meta">오0미님 후기 · 2011.02</p>
+        </div>
+      </a>
+      <a href="../../../nose/bulbous/reviews/52/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/6703fdf2b362f47e.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 샘~</p>
+          <p class="review-row-desc">김상호 샘~ 안녕하세요~ 추석때 복코 수술과 입매 받았는데 기억나시죠?ㅎㅎ 너무 늦게 감사인사 드리게 되서</p>
+          <p class="review-row-meta">이0선님 후기 · 2011.01</p>
+        </div>
+      </a>
+      <a href="../../../eye/correction/reviews/9/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호원장님~~~~~~~~~~~</p>
+          <p class="review-row-desc">저1/8일에 눈매교정, 앞트임, 뒷트임 했었던손민지에요ㅎㅎㅎ 막상 쓰려니까 쑥스럽네요 ㅎㅎ 눈매교정도</p>
+          <p class="review-row-meta">손0지님 후기 · 2009.01</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +368,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

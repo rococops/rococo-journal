@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,37 @@
       <h2 class="section-label">콧날개올리기 수술후기 (3건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 콧날개올리기 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-677448168"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-677448168">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="../../../nostril/alar-lowering/reviews/697/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/72ea65fa8f500870.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">비공내리기 + 콧날개올리기 수술 받았어요!</p>
+          <p class="review-row-desc">콧구멍이 짝짝이라 너무 스트레스였는데 원장님 덕분에 콤플렉스에서 벗어났어요ㅜㅜ 다른 곳에서 비공내리기 받</p>
+          <p class="review-row-meta">^^님 후기 · 2021.12</p>
+        </div>
+      </a>
+      <a href="696/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/6050e0e5ab1a83dd.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">콧날개 올리기 단독수술 후기</p>
+          <p class="review-row-desc">위에 사진이 수술 전이고 아래가 수술 4주 후입니다 콧날개가 내려와서 들창코처럼 보이는 게 스트레스였고</p>
+          <p class="review-row-meta">키키님 후기 · 2021.12</p>
+        </div>
+      </a>
+      <a href="677/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/f0b401b162671080.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">콧날개 올리기 후기 + 콧볼축소 광대축소</p>
+          <p class="review-row-desc">위에가 전 아래가 후 사진입니다 코만 봐주세용! 후기가 너무긴데 긴거싫으신분들 마지막 줄만 읽</p>
+          <p class="review-row-meta">양0링님 후기 · 2020.05</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +304,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

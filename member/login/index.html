@@ -11,47 +11,34 @@
 <link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
 <style>
-/* 로그인 — 왼쪽은 무엇을 보게 되는지(흐린 미리보기), 오른쪽은 로그인 패널 */
-.login-stage { background: var(--gray-50); border-bottom: 1px solid var(--gray-100); padding: 2.25rem 0 5.5rem; }
-.login-stage .article-breadcrumb { margin-bottom: 2.75rem; }
-.login-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4.5rem; align-items: center; }
-.login-copy .article-title { margin-bottom: 1rem; }
-.login-lead { font-size: 1rem; color: var(--gray-600); line-height: 1.85; word-break: keep-all; max-width: 30em; }
-.login-preview { position: relative; margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; border-radius: 6px; overflow: hidden; }
-.login-preview span { display: block; aspect-ratio: 3 / 4; background: var(--gray-200) center / cover no-repeat; filter: blur(9px) saturate(.75); transform: scale(1.2); }
-.login-preview .tile { overflow: hidden; }
-.login-preview-cap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; background: rgba(248,248,246,.35); color: var(--black); text-align: center; }
-.login-preview-cap svg { width: 26px; height: 26px; }
-.login-preview-cap b { font-size: .92rem; font-weight: 800; letter-spacing: -.01em; }
-.login-preview-cap small { font-size: .78rem; color: var(--gray-800); }
-
-.login-panel { background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; padding: 2.5rem 2.25rem 2rem; box-shadow: 0 18px 40px -24px rgba(17,17,17,.18); }
-.login-panel-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .35rem; }
-.login-panel-sub { font-size: .84rem; color: var(--gray-600); margin-bottom: 1.75rem; word-break: keep-all; }
-.r-error { color: #b3261e; background: #fbeceb; border-radius: 6px; font-size: .82rem; padding: .7rem .9rem; margin-bottom: 1rem; display: none; text-align: center; word-break: keep-all; }
+.member-section { padding: 3rem 0 5rem; }
+.member-wrap { max-width: 420px; margin: 0 auto; }
+.rsec { background: #fff; border-radius: 14px; padding: 1.75rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 6px 20px -4px rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.04); }
+.r-group { margin-bottom: 1.1rem; }
+.r-label { display: block; font-size: .8rem; font-weight: 800; color: var(--black); margin-bottom: .45rem; }
+.r-input { width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--gray-200); border-radius: 10px; font-size: 16px; font-family: inherit; color: var(--black); background: #fff; transition: border .15s; }
+.r-input:focus { outline: none; border-color: var(--accent); }
+.r-error { color: #c0392b; font-size: .82rem; margin-top: .6rem; display: none; text-align: center; }
 .r-error.show { display: block; }
-.sns-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; border-radius: 8px; font-size: .95rem; font-weight: 800; text-decoration: none; margin-bottom: .65rem; transition: filter .15s ease, transform .15s ease; }
-.sns-btn svg { position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); }
-.sns-btn:hover { filter: brightness(.96); }
-.sns-btn:active { transform: translateY(1px); }
-.sns-btn:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
-.sns-kakao { background: #FEE500; color: rgba(0,0,0,.85); }
-.sns-naver { background: #03C75A; color: #fff; }
+.r-submit { width: 100%; padding: 1rem; background: var(--black); color: #fff; border: none; border-radius: 12px; font-size: .95rem; font-weight: 800; font-family: inherit; cursor: pointer; transition: all .15s; margin-top: .5rem; }
+.r-submit:hover { background: #222; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.r-submit:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; box-shadow: none; }
+.sns-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; padding: .95rem 1rem; border-radius: 12px; font-size: .95rem; font-weight: 800; font-family: inherit; text-decoration: none; margin-bottom: .7rem; transition: filter .15s; }
+.sns-btn:hover { filter: none; }
+.sns-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* 홈페이지 톤(검정·흰색)에 맞춤 — 카카오·네이버 색은 아이콘에만 */
+.sns-kakao { background: var(--black); color: #fff; border: 1px solid var(--black); }
+.sns-kakao:hover { background: var(--gray-800); }
+.sns-naver { background: #fff; color: var(--black); border: 1px solid var(--gray-200); }
+.sns-naver:hover { border-color: var(--black); }
+.sns-btn svg { flex: none; }
 .login-note, .member-help { word-break: keep-all; }
-.login-note { font-size: .78rem; color: var(--gray-600); line-height: 1.8; margin-top: 1.25rem; text-align: center; }
-.login-note a, .member-help a { color: var(--gray-800); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.member-help { text-align: center; font-size: .78rem; color: var(--gray-600); line-height: 1.8; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-100); }
-::selection { background: rgba(184,149,106,.28); }
-
-@media (max-width: 900px) {
-  .login-stage { padding: 1.5rem 0 3.5rem; }
-  .login-stage .article-breadcrumb { margin-bottom: 1.75rem; }
-  .login-grid { grid-template-columns: 1fr; gap: 2.25rem; }
-  .login-panel { order: 2; padding: 2rem 1.5rem 1.75rem; }
-  .login-copy { order: 1; }
-  .login-preview { margin-top: 1.75rem; grid-template-columns: repeat(4, 1fr); }
-  .login-preview span { aspect-ratio: 1 / 1; }
-}
+.login-note { font-size: .78rem; color: var(--gray-600); line-height: 1.75; margin-top: 1rem; text-align: center; }
+.login-note a { color: var(--gray-600); font-weight: 700; text-decoration: underline; }
+.member-foot { text-align: center; font-size: .84rem; color: var(--gray-600); margin-top: 1.25rem; }
+.member-foot a { color: var(--accent); font-weight: 700; text-decoration: underline; }
+.member-help { text-align: center; font-size: .76rem; color: var(--gray-400); line-height: 1.7; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-100); }
+.member-help a { color: var(--gray-600); font-weight: 700; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -78,32 +65,30 @@
   </div>
 </header>
 
-<section class="login-stage">
+<section class="article-hero">
   <div class="container">
     <div class="article-breadcrumb"><a href="../../">홈</a><span>›</span><span>로그인</span></div>
-    <div class="login-grid">
-      <div class="login-copy">
+    <div class="article-hero-inner" style="grid-template-columns:1fr">
+      <div class="article-hero-text">
+        <span class="eyebrow">MEMBER</span>
         <h1 class="article-title">로그인</h1>
-        <p class="login-lead">수술후기와 전후사진은 카카오 또는 네이버로 로그인하시면 열람하실 수 있습니다.</p>
-        <div class="login-preview" aria-hidden="true">
-          <div class="tile"><span style="background-image:url(../../images/thumbnails/7-2.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-3.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-4.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-5.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-7.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-6.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-8.jpg)"></span></div><div class="tile"><span style="background-image:url(../../images/thumbnails/7-9.jpg)"></span></div>
-          <div class="login-preview-cap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-            <b>회원 전용</b>
-            <small>수술후기 · 전후사진</small>
-          </div>
-        </div>
+        <p class="article-summary">수술후기와 전후사진은 카카오 또는 네이버로 로그인하시면 열람하실 수 있습니다.</p>
       </div>
-      <div class="login-panel">
-        <h2 class="login-panel-title">간편 로그인</h2>
-        <p class="login-panel-sub">따로 가입할 필요 없이 바로 로그인됩니다.</p>
-        <p class="r-error" id="err-login" role="alert"></p>
+    </div>
+  </div>
+</section>
+
+<section class="member-section">
+  <div class="container">
+    <div class="member-wrap">
+      <div class="rsec">
+        <p class="r-error" id="err-login"></p>
         <a class="sns-btn sns-kakao" id="btn-kakao" href="#">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.78 1.86 5.22 4.66 6.6l-.95 3.48c-.08.3.26.54.52.37l4.15-2.74c.53.07 1.07.1 1.62.1 5.52 0 10-3.48 10-7.81S17.52 3 12 3z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FEE500" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.78 1.86 5.22 4.66 6.6l-.95 3.48c-.08.3.26.54.52.37l4.15-2.74c.53.07 1.07.1 1.62.1 5.52 0 10-3.48 10-7.81S17.52 3 12 3z"/></svg>
           카카오 로그인
         </a>
         <a class="sns-btn sns-naver" id="btn-naver" href="#">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.27 12.84 7.46 0H0v24h7.73V11.16L16.54 24H24V0h-7.73z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#03C75A" d="M16.27 12.84 7.46 0H0v24h7.73V11.16L16.54 24H24V0h-7.73z"/></svg>
           네이버 로그인
         </a>
         <p class="login-note">처음 로그인하시면 회원으로 가입됩니다.<br><a href="../terms/" target="_blank">이용약관·개인정보 수집</a>에 동의한 것으로 봅니다.<br>받는 정보는 회원번호와 닉네임뿐입니다.</p>

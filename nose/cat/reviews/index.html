@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,61 @@
       <h2 class="section-label">비순각 고양이 입매교정 수술후기 (6건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 비순각 고양이 입매교정 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-1961900680"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-1961900680">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="../../../nose/revision/reviews/615/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/47c271aa3822e9cc.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">꼭읽어주세요</p>
+          <p class="review-row-desc">정말 로코코병원은 사랑입니다ㅜㅜ 잘못된 쌍꺼플수술로 메○성형외과에서 한 수술이 정말 소세지처럼 되어</p>
+          <p class="review-row-meta">이*희님 후기 · 2018.01</p>
+        </div>
+      </a>
+      <a href="../../../nose/bulbous/reviews/322/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/aec5513aa5c7b996.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">복코 교정+고양이수술+변형광대</p>
+          <p class="review-row-desc">성형은 첨해보는 거라 수술 전부터 소감을 써봤어요. 저는 추석 전 토요일 1시에 수술했습니다. 처음 상담</p>
+          <p class="review-row-meta">새로운 인생님 후기 · 2013.09</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/revision/reviews/321/" class="review-row">
+        <div class="review-row-thumb"><img src="/images/mosaic/8378407434837461.png" alt="" loading="lazy"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">변형광대 + 코재수술 + 입매교정</p>
+          <p class="review-row-desc">안녕하세요 원장님~ 여기 수술 후기를 보면서 저도 수술 잘 되면 자랑하듯? 후기 남기고 싶다는 생각을</p>
+          <p class="review-row-meta">선글래스님 후기 · 2013.09</p>
+        </div>
+      </a>
+      <a href="../../../cheekbone/quick/reviews/298/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">변형광대.코.입매교정술 2주되는날 (행복후기)</p>
+          <p class="review-row-desc">6월7일 변형광대, 코, 입매교정술을 함께 했어요~ 오래전부터 코성형을 하고싶었지만 여러가지 상황때문에</p>
+          <p class="review-row-meta">피피님 후기 · 2013.06</p>
+        </div>
+      </a>
+      <a href="150/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">코+고양이+무턱</p>
+          <p class="review-row-desc">안녕하세요^.^ 저는1월9일에 실리콘콧대+귀연골, 고양이, 무턱 이렇게 수술했어요~ 항상 입이 돌출되어보</p>
+          <p class="review-row-meta">로코코로님 후기 · 2012.01</p>
+        </div>
+      </a>
+      <a href="7/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 원장님!ㅋ 완전 감사드려욤^-^ㅋ</p>
+          <p class="review-row-desc">전 이번에 수능을 친 수험생이에욥ㅋㅋ 수시에 합격하고ㅋㅋㅋ 꼭 하고 싶었던 코 성형!!ㅋ 전 지방</p>
+          <p class="review-row-meta">J.G님 후기 · 2008.12</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +328,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

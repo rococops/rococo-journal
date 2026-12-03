@@ -25,7 +25,7 @@
       stage.className = 'paywall-stage';
       target.parentNode.insertBefore(stage, target);
       stage.appendChild(target);
-      target.innerHTML = decoy();
+      if (!target.children.length) target.innerHTML = decoy(); // 공개 목록(모자이크)이 없을 때만 가짜 목록
       box.className += ' paywall-overlay';
       stage.appendChild(box);
       return;
@@ -258,7 +258,29 @@
       <h2 class="section-label">비염수술 수술후기 (2건)</h2>
       <a href="../" style="font-size:0.85rem;color:var(--gray-600);">← 비염수술 케이스 글 보기</a>
     </div>
-    <div class="paywalled" data-nosnippet data-review="-867456850"></div>
+    <div class="paywalled paywall-list" data-nosnippet data-review="-867456850">
+    <div class="review-list review-list-cols" id="review-list">
+      <a href="../../../nose/revision/reviews/589/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">벌써 1년이 지났네요~</p>
+          <p class="review-row-desc">작년 4월 25일날 코 재수술을 했는데 코안에 박트로반 연고를 열심히 바르던게 얼마 전인 것 같은데 벌써 시</p>
+          <p class="review-row-meta">*^^*님 후기 · 2017.04</p>
+        </div>
+      </a>
+      <a href="47/" class="review-row">
+        <div class="review-row-thumb-empty"></div>
+        <div class="review-row-body">
+          <p class="review-row-title">김상호 원장님 감사합니다. (비염수술+휜코교정+매부리교정)</p>
+          <p class="review-row-desc">안녕하세요. 저는 고민끝에 비중격교정+비염수술+매부리코 교정 수술을 하게된 26세 청년.. 아.. 해</p>
+          <p class="review-row-meta">이0제님 후기 · 2011.01</p>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button type="button" class="sort-btn" id="loadMoreReviews" style="padding:0.7rem 2rem;">더보기</button>
+    </div>
+    </div>
 
     <script>
       (function(){function init(){
@@ -274,7 +296,8 @@
         if (moreBtn) moreBtn.addEventListener('click', function(){ shown += PAGE; apply(); });
         apply();
       }
-if (document.getElementById('review-list')) init(); else document.addEventListener('rococo-review-loaded', init);
+if (document.getElementById('review-list')) init();
+document.addEventListener('rococo-review-loaded', init);
 })();
     </script>
   </div>

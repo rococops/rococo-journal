@@ -2177,6 +2177,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .review-locked .paywall-stage .paywalled { max-height: 620px; filter: blur(4px) saturate(.85); opacity: .85; }
 .review-locked .paywall-stage .paywalled::after { height: 260px; }
 .paywall-decoy img { width: 100%; height: 100%; object-fit: cover; }
+.review-locked .paywall-list img { image-rendering: pixelated; }
 .paywall-notice.paywall-overlay {
   position: absolute; z-index: 2; top: 64px; left: 50%; transform: translateX(-50%);
   width: min(92%, 440px); margin: 0; background: var(--white);
