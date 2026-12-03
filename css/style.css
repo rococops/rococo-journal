@@ -2157,7 +2157,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   text-align: center;
   margin-bottom: 1.5rem;
 }
-.paywall-title { font-size: 1.05rem; font-weight: 800; color: var(--black); margin-bottom: .6rem; }
+.paywall-title { font-size: 1.05rem; font-weight: 800; color: var(--black); margin-bottom: .6rem; word-break: keep-all; }
 .paywall-desc { word-break: keep-all; font-size: .85rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 1.5rem; }
 .paywall-btn {
   display: inline-block;
@@ -2171,6 +2171,21 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .paywall-btn:hover { background: var(--accent); }
 .paywall-sub { display: block; margin-top: .9rem; font-size: .82rem; color: var(--gray-600); text-decoration: underline; }
 .paywall-sub:hover { color: var(--accent); }
+
+/* 목록 잠금(후기 목록·전후사진 모음): 흐린 가짜 목록 위에 로그인 안내를 띄움 */
+.paywall-stage { position: relative; }
+.review-locked .paywall-stage .paywalled { max-height: 620px; filter: blur(4px) saturate(.85); opacity: .85; }
+.review-locked .paywall-stage .paywalled::after { height: 260px; }
+.paywall-decoy img { width: 100%; height: 100%; object-fit: cover; }
+.paywall-notice.paywall-overlay {
+  position: absolute; z-index: 2; top: 64px; left: 50%; transform: translateX(-50%);
+  width: min(92%, 440px); margin: 0; background: var(--white);
+  box-shadow: 0 24px 48px -24px rgba(17,17,17,.28); border-radius: 8px;
+}
+@media (max-width: 768px) {
+  .paywall-notice.paywall-overlay { top: 32px; padding: 1.75rem 1.25rem; }
+  .review-locked .paywall-stage .paywalled { max-height: 520px; }
+}
 
 /* ===== 회원 로그인 상태 표시줄 (수술후기 게이트 통과 페이지 상단) =====
    헤더가 position:fixed라 그냥 두면 표시줄이 헤더 밑에 깔려 안 보임 —

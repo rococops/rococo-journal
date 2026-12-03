@@ -58,7 +58,32 @@ export const MEMBER_GATE = (root, msg = GATE_MSG) => `<script>
     box.innerHTML = '<p class="paywall-title">${msg.title}</p>'
       + '<p class="paywall-desc">${msg.desc}</p>'
       + '<a class="paywall-btn" href="${root}member/login/?return=' + encodeURIComponent(location.pathname) + '">카카오·네이버로 로그인</a>';
+    if (Number(target.getAttribute('data-review')) < 0) {
+      // 목록(후기 목록·전후사진 모음): 흐린 가짜 목록을 깔고 그 위에 로그인 안내를 띄움.
+      // 가짜 목록은 기본 썸네일(모델 사진)과 일반 문구뿐 — 환자 사진·실제 후기는 들어가지 않음
+      var stage = document.createElement('div');
+      stage.className = 'paywall-stage';
+      target.parentNode.insertBefore(stage, target);
+      stage.appendChild(target);
+      target.innerHTML = decoy();
+      box.className += ' paywall-overlay';
+      stage.appendChild(box);
+      return;
+    }
     target.parentNode.insertBefore(box, target);
+  }
+  function decoy(){
+    var cases = /\\/cases\\//.test(location.pathname);
+    var T = ['7-2','7-3','7-4','7-5','7-6','7-7','7-8','7-9','7-1','7-3','7-5','7-7'];
+    var N = ['코재수술','매부리코','눈매교정','광대축소','이마거상','콧볼축소','안면거상','쌍꺼풀'];
+    var h = '';
+    for (var i = 0; i < 12; i++) {
+      var img = '${root}images/thumbnails/' + T[i] + '.jpg';
+      h += cases
+        ? '<div class="card"><div class="card-img"><img src="' + img + '" alt=""></div><div class="card-body"><p class="card-title">' + N[i % 8] + ' 수술 전후 케이스</p><p class="card-desc">수술 전후 사진과 원장 설명</p></div></div>'
+        : '<div class="review-row"><div class="review-row-thumb"><img src="' + img + '" alt=""></div><div class="review-row-body"><p class="review-row-title">' + N[i % 8] + ' 수술 후기</p><p class="review-row-desc">실제 환자분이 직접 남기신 후기</p><p class="review-row-meta">회원 전용</p></div></div>';
+    }
+    return '<div class="paywall-decoy ' + (cases ? 'card-grid' : 'review-list review-list-cols') + '" aria-hidden="true">' + h + '</div>';
   }
   if (!t) document.documentElement.className += ' review-locked';
   document.addEventListener('DOMContentLoaded', function(){
