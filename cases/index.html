@@ -6311,6 +6311,119 @@ if (document.getElementById('case-grid')) init();
 document.addEventListener('rococo-review-loaded', init);
 })();
 </script>
+<style>
+/* 전후사진 모음 부위별 탭(2026-12-04 대표: 카테고리가 없어 보기 불편함) — style.css는 건드리지 않고 이 페이지에만 둠 */
+.case-tabs { margin: -0.5rem 0 1.5rem; }
+.case-tab-row, .case-chip-row { display: flex; gap: 0.5rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.case-tab-row::-webkit-scrollbar, .case-chip-row::-webkit-scrollbar { display: none; }
+.case-chip-row { margin-top: 0.75rem; }
+.case-tab, .case-chip { flex: 0 0 auto; white-space: nowrap; cursor: pointer; font-family: inherit; border-radius: 999px; transition: var(--transition, .2s ease); }
+.case-tab { font-size: 14px; font-weight: 700; padding: 0.55rem 1.1rem; border: 1px solid var(--gray-200, #dedede); background: var(--white, #fff); color: var(--gray-600, #555); }
+.case-tab:hover { border-color: var(--gray-400, #999); color: var(--black, #111); }
+.case-tab.active { background: var(--black, #111); border-color: var(--black, #111); color: var(--white, #fff); }
+.case-chip { font-size: 12px; font-weight: 600; padding: 0.35rem 0.8rem; border: 1px solid var(--gray-200, #dedede); background: var(--gray-50, #f8f8f6); color: var(--gray-600, #555); }
+.case-chip:hover { color: var(--black, #111); }
+.case-chip.active { border-color: var(--accent, #b8956a); background: var(--white, #fff); color: var(--accent, #b8956a); }
+.case-tab small, .case-chip small { font-weight: 400; opacity: .7; margin-left: 3px; }
+.card.case-hide { display: none !important; }
+@media (max-width: 768px) { .case-tab { font-size: 13px; padding: 0.5rem 0.95rem; min-height: 38px; } .case-chip { min-height: 32px; } }
+</style>
+<script>
+// 전후사진 모음 부위별 탭: 카드 링크 경로(../부위/세부/번호/)로 묶음을 나눔. 회원 로그인 후 목록이 바뀌어도 다시 적용됨
+(function() {
+  var GROUPS = [
+    { key: 'nose', name: '코', test: function(c, s) { return c === 'nose' && s !== 'revision' && s !== 'column'; } },
+    { key: 'revision', name: '코재수술', test: function(c, s) { return c === 'nose' && s === 'revision'; } },
+    { key: 'nostril', name: '콧볼·콧구멍', test: function(c) { return c === 'nostril'; } },
+    { key: 'cheekbone', name: '광대', test: function(c) { return c === 'cheekbone'; } },
+    { key: 'eye', name: '눈', test: function(c) { return c === 'eye'; } },
+    { key: 'forehead', name: '이마', test: function(c) { return c === 'forehead'; } },
+    { key: 'anti-aging', name: '동안·리프팅', test: function(c) { return c === 'anti-aging'; } },
+    { key: 'column', name: '진료단상', test: function(c, s) { return c === 'nose' && s === 'column'; } },
+    { key: 'all', name: '전체', test: function() { return true; } }
+  ];
+  var SUBS = {
+    'nose/septal': '비중격연골', 'nose/rib-cartilage': '자가늑연골', 'nose/hump': '매부리코', 'nose/bulbous': '복코',
+    'nose/scarless': '비개방', 'nose/columella': '비주내리기·올리기', 'nose/rhinitis': '비염수술', 'nose/male': '남자 코성형',
+    'nose/osteotomy': '코 절골술', 'nose/cat': '고양이 수술', 'nose/long': '긴 코', 'nose/revision': '코재수술', 'nose/column': '진료단상',
+    'nostril/alar-lowering': '비공내리기', 'nostril/alar-raising': '콧날개올리기', 'nostril/alar-base': '콧볼축소',
+    'nostril/reduction': '콧구멍축소', 'nostril/v-shape': 'V형 콧구멍교정',
+    'cheekbone/quick': '퀵광대', 'cheekbone/rear': '뒷광대축소', 'cheekbone/revision': '광대 재수술',
+    'cheekbone/fat-graft': '관자·심부볼 지방이식', 'cheekbone/liposuction': '광대라인 지방흡입',
+    'eye/incision': '트임', 'eye/correction': '눈매교정', 'eye/double': '쌍커풀(매몰)', 'eye/lower-fat': '눈밑지방 재배치',
+    'eye/fat-graft': '꺼진눈 지방이식', 'eye/brow-lift': '눈썹하거상',
+    'forehead/endoscopic': '내시경 이마거상', 'forehead/reduction': '이마축소',
+    'anti-aging/chin': '무턱수술', 'anti-aging/fat-graft': '미세지방이식', 'anti-aging/blepharoplasty': '상·하안검',
+    'anti-aging/filler-botox': '필러·보톡스', 'anti-aging/lifting': '실리프팅'
+  };
+  var state = { group: 'nose', sub: '' };
+  var head = document.querySelector('.section-head');
+  if (!head) return;
+  var label = head.querySelector('.section-label');
+  var box = document.createElement('div');
+  box.className = 'case-tabs';
+  box.innerHTML = '<div class="case-tab-row" role="tablist" aria-label="부위별 보기"></div><div class="case-chip-row" aria-label="세부 시술"></div>';
+  head.parentNode.insertBefore(box, head.nextSibling);
+  var tabRow = box.firstChild, chipRow = box.lastChild;
+
+  function info(card) {
+    var m = /\.\.\/([a-z-]+)\/([a-z0-9-]+)\//.exec(card.getAttribute('href') || '');
+    return m ? { c: m[1], s: m[2], k: m[1] + '/' + m[2] } : null;
+  }
+  function cards() {
+    var grid = document.getElementById('case-grid');
+    return grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
+  }
+  function groupOf(key) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].key === key) return GROUPS[i]; return GROUPS[0]; }
+  function btn(cls, text, n, on, click) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls + (on ? ' active' : '');
+    b.innerHTML = text + ' <small>' + n + '</small>';
+    b.addEventListener('click', click);
+    return b;
+  }
+  function render() {
+    var list = cards(), g = groupOf(state.group), counts = {}, subCounts = {}, subOrder = [], shown = 0;
+    GROUPS.forEach(function(x) { counts[x.key] = 0; });
+    list.forEach(function(card) {
+      var f = info(card);
+      GROUPS.forEach(function(x) { if (!f ? x.key === 'all' : x.test(f.c, f.s)) counts[x.key]++; });
+      var inGroup = f ? g.test(f.c, f.s) : g.key === 'all';
+      if (inGroup && f) {
+        if (!subCounts[f.k]) { subCounts[f.k] = 0; subOrder.push(f.k); }
+        subCounts[f.k]++;
+      }
+      var show = inGroup && (!state.sub || (f && f.k === state.sub));
+      card.classList.toggle('case-hide', !show);
+      if (show) shown++;
+    });
+    tabRow.innerHTML = '';
+    GROUPS.forEach(function(x) {
+      if (!counts[x.key]) return;
+      tabRow.appendChild(btn('case-tab', x.name, counts[x.key], x.key === g.key, function() {
+        state.group = x.key; state.sub = '';
+        if (history.replaceState) history.replaceState(null, '', x.key === 'nose' ? location.pathname : '#' + x.key);
+        render();
+      }));
+    });
+    chipRow.innerHTML = '';
+    subOrder.sort(function(a, b) { return subCounts[b] - subCounts[a]; });
+    if (subOrder.length > 1) {
+      chipRow.appendChild(btn('case-chip', g.name + ' 전체', counts[g.key], !state.sub, function() { state.sub = ''; render(); }));
+      subOrder.forEach(function(k) {
+        chipRow.appendChild(btn('case-chip', SUBS[k] || k, subCounts[k], state.sub === k, function() { state.sub = k; render(); }));
+      });
+    }
+    chipRow.style.display = subOrder.length > 1 ? '' : 'none';
+    if (label) label.textContent = (g.key === 'all' ? '전체' : g.name) + ' 케이스 (' + shown + '개)';
+  }
+  var h = location.hash.slice(1);
+  if (h && GROUPS.some(function(x) { return x.key === h; })) state.group = h;
+  render();
+  document.addEventListener('rococo-review-loaded', render);
+})();
+</script>
 <script>
 (function(){
   var t = null;
