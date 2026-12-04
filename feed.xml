@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>코재수술 상담, 이렇게 질문하세요</title>
+    <link>https://journal.rococops.com/guide/revision-rhinoplasty-consultation/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/revision-rhinoplasty-consultation/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>코재수술</category>
+    <description>코재수술 상담에서는 무엇을 묻느냐에 따라 얻는 정보가 달라집니다. 이전 수술 기록을 솔직하게 적어야 하는 이유, 객관적인 질문을 해야 하는 이유, 수술 목표를 정하는 법을 정리했습니다.</description>
+  </item>
   <item>
     <title>광대축소술만으로 부족한 이유 — 광대가 나와 보이는 세 가지 원인</title>
     <link>https://journal.rococops.com/guide/cheekbone-reduction-liposuction/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>광대성형</category>
     <description>퀵광대로 옆광대를 넣으면 입을 못 벌리게 된다는 이야기가 있습니다. 어떤 경우에 불편이 생길 수 있는지, 입 벌릴 때 귀 앞이 볼록해지는 건 무엇인지 정리했습니다.</description>
-  </item>
-  <item>
-    <title>코재수술 새부리 변형, 교정법은 세 가지입니다</title>
-    <link>https://journal.rococops.com/guide/revision-rhinoplasty-bird-beak/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/revision-rhinoplasty-bird-beak/</guid>
-    <pubDate>Tue, 03 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>코재수술</category>
-    <description>코성형 후 세월이 지나 코끝만 낮아지면 새부리 변형이 생기고, 코재수술 상담에서 자주 보는 모양입니다. 새부리 변형이 생기는 원리와 코끝을 높이거나 콧대를 낮추는 세 가지 교정법, 각각의 장단점을 설명합니다.</description>
   </item>
 </channel>
 </rss>
