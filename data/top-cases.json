@@ -300,16 +300,6 @@
     "date": "2015-09-18"
   },
   {
-    "title": "코(재)수술로 바꿀 수 없는 것 - 얼굴의 축이 틀어져 생기는 휜코 수술법과 그때 생기는 문제점",
-    "summary": "코성형을 전문으로 하는 선생님인데 저 사진을 보고 수술이 잘못되었다.. 라고 판단한다면 아직 한참 더 공력을 쌓으셔야 합니다.",
-    "url": "nose/column/388/",
-    "img": "https://rococops.com/files/sitecontents/attach1/1_202104201961068851.jpg",
-    "heroImg": "images/thumbnails/2-1.jpg",
-    "catTag": "진료단상",
-    "views": 22334,
-    "date": "2021-04-19"
-  },
-  {
     "title": "비대칭이 심한 눈에서 비절개눈매교정과 내시경 이마거상술",
     "summary": "절개식 눈매교정수술은 일단 흉터가 남고, 붓기가 당연히 심해지고, 수술의 오차가 생기는 경우에 교정을 위한 재수술 역시 새로운 절개를 해야하며, 눈매교정이 과하게 된 경우에는 교정이 매우 힘들어지는 한마디로 아주 고난이도의 리스크가 높은 수술이었습니다.",
     "url": "forehead/endoscopic/196/",
@@ -370,16 +360,6 @@
     "date": "2015-09-18"
   },
   {
-    "title": "코(재)수술로 바꿀 수 없는 것 - 염증이 생긴 경우의 증상과 대처법",
-    "summary": "오늘은 코성형 후 생기는 보형물 거부반응, 염증에 대해서 알려드리겠습니다.",
-    "url": "nose/column/393/",
-    "img": "https://rococops.com/files/sitecontents/attach1/1_20210510924840177.jpg",
-    "heroImg": "images/thumbnails/2-1.jpg",
-    "catTag": "진료단상",
-    "views": 20526,
-    "date": "2021-05-09"
-  },
-  {
     "title": "광대축소술의 종류와 각 수술법의 장단점은? -vol.2-",
     "summary": "고정 vs 비고정 2편",
     "url": "cheekbone/quick/89/",
@@ -398,5 +378,25 @@
     "catTag": "비순각 고양이 입매교정",
     "views": 20229,
     "date": "2011-09-18"
+  },
+  {
+    "title": "비중격연골이용한 코성형 + 자가혈 이마 미세지방이식",
+    "summary": "어느병원에 상담을 갔는데 \"코성형은 무조건 어떤 연골을 써야 좋은 수술이고, 어떤 연골은 좋지 않은 재료이다.. \" 라고 말한다면 글쎄요.. 잘 생각해보시기 바랍니다.",
+    "url": "nose/septal/214/",
+    "img": "https://rococops.com/files/sitecontents/attach1/1_201906181675338927.jpg",
+    "heroImg": "images/thumbnails/2-1.jpg",
+    "catTag": "비중격연골 코성형",
+    "views": 19911,
+    "date": "2011-10-21"
+  },
+  {
+    "title": "쁘띠 성형",
+    "summary": "보톡스와 필러성형",
+    "url": "anti-aging/filler-botox/34/",
+    "img": "images/thumbnails/6-1.jpg",
+    "heroImg": "images/thumbnails/6-1.jpg",
+    "catTag": "필러·보톡스",
+    "views": 18675,
+    "date": "2017-02-09"
   }
 ]
