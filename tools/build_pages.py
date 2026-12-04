@@ -471,8 +471,8 @@ def build_all_cases_and_homepage_data(cfg_rows, canonical_map):
     print(f'완료: cases/ - {len(case_entries)}개 케이스 통합 페이지')
 
     # ── 홈페이지 히어로용 인기글(조회수 상위) JSON ──
-    # 인기 케이스도 전후사진 글만(진료단상 제외, 2026-12-04 대표)
-    top_cases = sorted(case_entries, key=lambda e: e['views'], reverse=True)[:40]
+    # 인기 케이스는 코성형·코재수술(nose/*) 전후사진 글만, 진료단상 제외(2026-12-04 대표)
+    top_cases = sorted([e for e in case_entries if e['cat_path'] == 'nose'], key=lambda e: e['views'], reverse=True)[:40]
     top_cases_out = [{
         'title': e['title'],
         'summary': e['summary'],
