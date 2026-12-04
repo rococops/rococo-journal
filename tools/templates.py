@@ -647,20 +647,19 @@ CASES_FILTER_HTML = r"""<style>
 // 전후사진 모음 부위별 탭: 카드 링크 경로(../부위/세부/번호/)로 묶음을 나눔. 회원 로그인 후 목록이 바뀌어도 다시 적용됨
 (function() {
   var GROUPS = [
-    { key: 'nose', name: '코', test: function(c, s) { return c === 'nose' && s !== 'revision' && s !== 'column'; } },
+    { key: 'nose', name: '코', test: function(c, s) { return c === 'nose' && s !== 'revision'; } },
     { key: 'revision', name: '코재수술', test: function(c, s) { return c === 'nose' && s === 'revision'; } },
     { key: 'nostril', name: '콧볼·콧구멍', test: function(c) { return c === 'nostril'; } },
     { key: 'cheekbone', name: '광대', test: function(c) { return c === 'cheekbone'; } },
     { key: 'eye', name: '눈', test: function(c) { return c === 'eye'; } },
     { key: 'forehead', name: '이마', test: function(c) { return c === 'forehead'; } },
     { key: 'anti-aging', name: '동안·리프팅', test: function(c) { return c === 'anti-aging'; } },
-    { key: 'column', name: '진료단상', test: function(c, s) { return c === 'nose' && s === 'column'; } },
     { key: 'all', name: '전체', test: function() { return true; } }
   ];
   var SUBS = {
     'nose/septal': '비중격연골', 'nose/rib-cartilage': '자가늑연골', 'nose/hump': '매부리코', 'nose/bulbous': '복코',
     'nose/scarless': '비개방', 'nose/columella': '비주내리기·올리기', 'nose/rhinitis': '비염수술', 'nose/male': '남자 코성형',
-    'nose/osteotomy': '코 절골술', 'nose/cat': '고양이 수술', 'nose/long': '긴 코', 'nose/revision': '코재수술', 'nose/column': '진료단상',
+    'nose/osteotomy': '코 절골술', 'nose/cat': '고양이 수술', 'nose/long': '긴 코', 'nose/revision': '코재수술',
     'nostril/alar-lowering': '비공내리기', 'nostril/alar-raising': '콧날개올리기', 'nostril/alar-base': '콧볼축소',
     'nostril/reduction': '콧구멍축소', 'nostril/v-shape': 'V형 콧구멍교정',
     'cheekbone/quick': '퀵광대', 'cheekbone/rear': '뒷광대축소', 'cheekbone/revision': '광대 재수술',

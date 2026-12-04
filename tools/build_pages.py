@@ -435,7 +435,9 @@ def build_all_cases_and_homepage_data(cfg_rows, canonical_map):
             })
 
     # ── 전체 케이스 통합 페이지 ──
-    entries_by_date = sorted(entries, key=lambda e: e['date'], reverse=True)
+    # 진료단상(nose/column)은 전후사진이 아닌 칼럼이라 전후사진 모음에서 뺌(2026-12-04 대표). 글·주소는 그대로
+    case_entries = [e for e in entries if not (e['cat_path'] == 'nose' and e['sub_dir'] == 'column')]
+    entries_by_date = sorted(case_entries, key=lambda e: e['date'], reverse=True)
     cards = []
     for e in entries_by_date:
         img = e['img'] if e['img'].startswith('http') else f"../{e['img']}"
@@ -453,20 +455,20 @@ def build_all_cases_and_homepage_data(cfg_rows, canonical_map):
     os.makedirs(out_dir, exist_ok=True)
     root = '../'
     all_cases_page = ALL_CASES_PAGE.format(
-        description=f'로코코성형외과 김상호 원장의 시술 케이스 전체 모음 ({len(entries)}개) — 최신순/조회수순으로 확인할 수 있습니다.',
+        description=f'로코코성형외과 김상호 원장의 시술 케이스 전체 모음 ({len(case_entries)}개) — 최신순/조회수순으로 확인할 수 있습니다.',
         og_image=THUMB_BASE_URL + '7-1.jpg',
         og_url='https://journal.rococops.com/cases/',
         hero_src=f'{root}images/thumbnails/7-1.jpg',
         root=root,
         header=header(root, 'none'),
         footer=footer(root),
-        count=len(entries),
+        count=len(case_entries),
         cards='\n'.join(cards),
         sort_script=SORT_SCRIPT_HTML + CASES_FILTER_HTML + CASES_LOCK_SCRIPT_HTML,
     )
     with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(all_cases_page)
-    print(f'완료: cases/ - {len(entries)}개 케이스 통합 페이지')
+    print(f'완료: cases/ - {len(case_entries)}개 케이스 통합 페이지')
 
     # ── 홈페이지 히어로용 인기글(조회수 상위) JSON ──
     top_cases = sorted(entries, key=lambda e: e['views'], reverse=True)[:40]
