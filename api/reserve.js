@@ -1,16 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { verifyTurnstile } from './_turnstile.js';
+import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
-
-// 조용 시간(한국시간 23:00~08:00)에는 ntfy 지연 전달(Delay)로 다음 08:00에 도착하게 함
-function ntfyDelay() {
-  const kst = new Date(Date.now() + 9 * 3600 * 1000);   // UTC getter로 한국시간 읽기
-  const h = kst.getUTCHours();
-  if (h >= 8 && h < 23) return null;
-  const next = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + (h >= 23 ? 1 : 0), 8) - 9 * 3600 * 1000;
-  return String(Math.floor(next / 1000));
-}
 
 function toMin(t) { const [h,m] = t.split(':').map(Number); return h*60+m; }
 function toTime(m) { return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; }
@@ -68,19 +60,8 @@ export default async function handler(req, res) {
 
     const { error } = await supabase.from('reservations').insert({ name, phone, contact_method, visit_type, category, date, time });
     if (error) return res.status(500).json({ error: error.message });
-    // 휴대폰(ntfy) 알림 — 건수·종류만(이름·연락처 금지). 실패해도 예약 접수에 영향 없음
-    try {
-      if (process.env.NTFY_TOPIC) {
-        await fetch(`https://ntfy.sh/${process.env.NTFY_TOPIC}`, {
-          method: 'POST',
-          headers: { Title: 'Rococo', Priority: 'high', ...(ntfyDelay() ? { Delay: ntfyDelay() } : {}) },
-          body: '[저널] 새 진료 예약 도착',
-          signal: AbortSignal.timeout(5000)
-        });
-      }
-    } catch (e) {
-      console.error('ntfy send error:', e.message);
-    }
+    // 휴대폰(ntfy) 알림 — 건수·종류만(이름·연락처·내용 금지). 대표님(NTFY_TOPIC)·직원(NTFY_STAFF_TOPIC, 있을 때만) 따로 보내고 실패해도 접수에 영향 없음
+    await notifyNew('[저널] 새 진료 예약 도착', '새 예약 1건');
     return res.status(200).json({ ok:true });
   }
 

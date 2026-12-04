@@ -5,18 +5,10 @@ import { createClient } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { verifyTurnstile, makeTicket } from './_turnstile.js';
+import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
-
-// 조용 시간(한국시간 23:00~08:00)에는 ntfy 지연 전달(Delay)로 다음 08:00에 도착하게 함
-function ntfyDelay() {
-  const kst = new Date(Date.now() + 9 * 3600 * 1000);   // UTC getter로 한국시간 읽기
-  const h = kst.getUTCHours();
-  if (h >= 8 && h < 23) return null;
-  const next = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + (h >= 23 ? 1 : 0), 8) - 9 * 3600 * 1000;
-  return String(Math.floor(next / 1000));
-}
 
 const ALLOWED_CONTACT_METHODS = ['전화', '카카오톡', '이메일'];
 const BUCKET = 'consult-photos';
@@ -262,19 +254,8 @@ async function handleSubmit(req, res) {
     console.error('Resend send error:', mailError);
   }
 
-  // 휴대폰(ntfy) 알림 — 건수·종류만 보냄(ntfy.sh는 공개·비암호화라 이름·연락처·내용 금지). 실패해도 접수에 영향 없음
-  try {
-    if (process.env.NTFY_TOPIC) {
-      await fetch(`https://ntfy.sh/${process.env.NTFY_TOPIC}`, {
-        method: 'POST',
-        headers: { Title: 'Rococo', Priority: 'high', ...(ntfyDelay() ? { Delay: ntfyDelay() } : {}) },
-        body: '[저널] 새 상담 도착',
-        signal: AbortSignal.timeout(5000)
-      });
-    }
-  } catch (ntfyError) {
-    console.error('ntfy send error:', ntfyError.message);
-  }
+  // 휴대폰(ntfy) 알림 — 건수·종류만(이름·연락처·내용 금지). 대표님(NTFY_TOPIC)·직원(NTFY_STAFF_TOPIC, 있을 때만) 따로 보내고 실패해도 접수에 영향 없음
+  await notifyNew('[저널] 새 상담 도착', '새 상담 1건');
 
   return res.status(200).json({ ok: true });
 }
