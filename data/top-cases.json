@@ -10,16 +10,6 @@
     "date": "2015-09-18"
   },
   {
-    "title": "고양이 수술(입매교정술)",
-    "summary": "비주에서 윗입술로 이어지는 라인에 볼룸을 주어 예쁜 입매를 만들어줍니다.",
-    "url": "nose/cat/16/",
-    "img": "https://rococops.com/files/sitecontents/attach1/1_201906121656156714.jpg",
-    "heroImg": "images/thumbnails/2-1.jpg",
-    "catTag": "비순각 고양이 입매교정",
-    "views": 29454,
-    "date": "2015-09-18"
-  },
-  {
     "title": "복코 성형",
     "summary": "복코교정에서 코끝이 작아져야 한다는 것은 기본적인 사항이고 수술에서 가장 중요한 포인트는 두가지입니다.",
     "url": "nose/bulbous/10/",
@@ -28,16 +18,6 @@
     "catTag": "복코",
     "views": 20878,
     "date": "2015-09-18"
-  },
-  {
-    "title": "옆라인의 디자인 - 고양이 수술 (입매교정술)",
-    "summary": "비주에서 윗입술로 이어지는 라인에 볼룸을 주어 예쁜 입매를 만들어줍니다.",
-    "url": "nose/cat/74/",
-    "img": "https://rococops.com/files/sitecontents/attach1/1_201906211666468646.jpg",
-    "heroImg": "images/thumbnails/2-1.jpg",
-    "catTag": "비순각 고양이 입매교정",
-    "views": 20229,
-    "date": "2011-09-18"
   },
   {
     "title": "비중격연골이용한 코성형 + 자가혈 이마 미세지방이식",
@@ -398,5 +378,25 @@
     "catTag": "비중격연골 코성형",
     "views": 8569,
     "date": "2015-09-18"
+  },
+  {
+    "title": "비중격연골 명품코성형 재수술 - 복코성형, 절골술",
+    "summary": "오래전에 실리콘 보형물로 코성형을 하신 분입니다. 복코의 교정을 위해 상담을 오섰습니다.",
+    "url": "nose/bulbous/113/",
+    "img": "https://rococops.com/files/sitecontents/attach1/1_20190618524750553.jpg",
+    "heroImg": "images/thumbnails/2-1.jpg",
+    "catTag": "복코",
+    "views": 8503,
+    "date": "2015-09-18"
+  },
+  {
+    "title": "남자의 명품코성형",
+    "summary": "안면비대칭이 동반된 휜코 교정 및 남자의 명품코성형 (휜코교정 및 복코와 매부리코 성형)",
+    "url": "nose/hump/228/",
+    "img": "https://rococops.com/files/sitecontents/attach1/1_201906191914547572.jpg",
+    "heroImg": "images/thumbnails/2-1.jpg",
+    "catTag": "매부리코",
+    "views": 8485,
+    "date": "2011-07-18"
   }
 ]
