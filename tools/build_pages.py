@@ -542,4 +542,11 @@ def main():
 
 
 if __name__ == '__main__':
+    # 전체 재생성 금지(2026-12-04 관리자 A): 생성 뒤 HTML을 직접 고친 것이 많아 다시 만들면 사라짐.
+    # 12/4 사본 시험: HTML 860개가 바뀌고 canonical 659곳(10/8 원글 canonical·11/24 중복 묶음)이 되돌아감,
+    # 상단 메뉴·상담 버튼(?from=)·외국어 안내·speakable 형식도 사라짐. 필요한 부분만 따로 만들 것.
+    if '--force-full' not in sys.argv:
+        sys.exit('[중단] build_pages.py 전체 재생성 금지: canonical 659곳, 상단 메뉴, 상담 버튼 등 '
+                 '생성 뒤 손으로 고친 부분이 사라집니다. 부분 생성만 하세요. '
+                 '(정말 필요하면 별도 사본에서 --force-full 로 돌리고 차이를 확인한 뒤 판단)')
     main()

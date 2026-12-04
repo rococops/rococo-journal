@@ -138,7 +138,7 @@ def apply_meta_description(page, desc):
     page = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + e + m.group(2), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + e + m.group(2), page, count=1)
     j = json_escape(desc)
-    page = re.sub(r'("description"\s*:\s*")((?:[^"\]|\.)*)(")', lambda m: m.group(1) + j + m.group(3), page, count=1)
+    page = re.sub(r'("description"\s*:\s*")((?:[^"\\]|\\.)*)(")', lambda m: m.group(1) + j + m.group(3), page, count=1)
     return page
 
 

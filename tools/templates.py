@@ -186,16 +186,16 @@ DETAIL_PAGE = """<!DOCTYPE html>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Y6WHB6J6X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
   gtag('config', 'G-0Y6WHB6J6X');
 </script>
 <script>
-fetch('https://rococo-journal-api.vercel.app/api/track', {
+fetch('https://rococo-journal-api.vercel.app/api/track', {{
   method: 'POST',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({path: location.pathname, referrer: document.referrer})
-}).catch(function(){});
+  headers: {{'Content-Type': 'application/json'}},
+  body: JSON.stringify({{path: location.pathname, referrer: document.referrer}})
+}}).catch(function(){{}});
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -365,16 +365,16 @@ LIST_PAGE = """<!DOCTYPE html>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Y6WHB6J6X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
   gtag('config', 'G-0Y6WHB6J6X');
 </script>
 <script>
-fetch('https://rococo-journal-api.vercel.app/api/track', {
+fetch('https://rococo-journal-api.vercel.app/api/track', {{
   method: 'POST',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({path: location.pathname, referrer: document.referrer})
-}).catch(function(){});
+  headers: {{'Content-Type': 'application/json'}},
+  body: JSON.stringify({{path: location.pathname, referrer: document.referrer}})
+}}).catch(function(){{}});
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -535,16 +535,16 @@ ALL_CASES_PAGE = """<!DOCTYPE html>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Y6WHB6J6X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
   gtag('config', 'G-0Y6WHB6J6X');
 </script>
 <script>
-fetch('https://rococo-journal-api.vercel.app/api/track', {
+fetch('https://rococo-journal-api.vercel.app/api/track', {{
   method: 'POST',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({path: location.pathname, referrer: document.referrer})
-}).catch(function(){});
+  headers: {{'Content-Type': 'application/json'}},
+  body: JSON.stringify({{path: location.pathname, referrer: document.referrer}})
+}}).catch(function(){{}});
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
