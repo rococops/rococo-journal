@@ -459,6 +459,7 @@ const RESERVE_API = 'https://rococo-journal-api.vercel.app/api/reserve';
 let selectedDate = null;
 let selectedTime = null;
 let schedule = null;
+let closedSet = null;   // 서버가 계산한 문 닫는 날(일요일·공휴일·휴진 요일·휴진일), 앞으로 1년
 let calYear, calMonth;
 
 const MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
@@ -470,7 +471,7 @@ async function loadSchedule() {
   try {
     const res = await fetch('https://rococo-journal-api.vercel.app/api/schedule');
     const d = await res.json();
-    if (d.ok) schedule = d.schedule;
+    if (d.ok) { schedule = d.schedule; if (Array.isArray(d.closed_dates)) closedSet = new Set(d.closed_dates); }
   } catch(e) {}
 }
 
@@ -559,6 +560,10 @@ function renderCal() {
 
 function isClosedDay(dateStr, dow) {
   if (!schedule) return false;
+  // 당일 예약은 관리 화면 설정이 켜져 있을 때만
+  const t = new Date(); const todayStr = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  if (dateStr === todayStr && !(schedule.same_day && schedule.same_day.enabled)) return true;
+  if (closedSet && closedSet.has(dateStr)) return true;
   if ((schedule.blocked_dates||[]).includes(dateStr)) return true;
   if ((schedule.custom_dates||{})[dateStr]) return !(schedule.custom_dates[dateStr].enabled ?? true);
   const dayCfg = schedule.weekdays?.[String(dow)];

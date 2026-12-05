@@ -1,11 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 import { verifyTurnstile } from './_turnstile.js';
 import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
+import { openSlots } from './_reserve_rules.js';   // 휴무일(일요일·공휴일)·당일 예약 규칙
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
 
-function toMin(t) { const [h,m] = t.split(':').map(Number); return h*60+m; }
-function toTime(m) { return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; }
+async function loadSchedule() {
+  const { data: row } = await supabase.from('settings').select('value').eq('key','schedule').single();
+  return row?.value || {};
+}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -17,22 +20,12 @@ export default async function handler(req, res) {
     const { date } = req.query;
     if (!date) return res.status(400).json({ error: 'date 필요' });
 
-    const { data: row } = await supabase.from('settings').select('value').eq('key','schedule').single();
-    const sch = row?.value || {};
-
-    if ((sch.blocked_dates||[]).includes(date)) {
-      return res.status(200).json({ ok:true, slots:[], closed:true, reason:'휴진일' });
-    }
-
-    const dow = new Date(date + 'T12:00:00Z').getDay();
-    const dayCfg = (sch.custom_dates||{})[date] || sch.weekdays?.[String(dow)];
-    if (!dayCfg?.enabled) {
-      return res.status(200).json({ ok:true, slots:[], closed:true, reason:'휴진' });
-    }
-
-    const dur = sch.slot_duration || 30;
-    const slots = [];
-    for (let m = toMin(dayCfg.open); m < toMin(dayCfg.close); m += dur) slots.push(toTime(m));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: '날짜 형식 오류' });
+    const sch = await loadSchedule();
+    // 휴진일·일요일·공휴일·지난 날짜·당일(설정에 따라) 처리는 _reserve_rules.js
+    const open = openSlots(date, sch);
+    if (open.closed) return res.status(200).json({ ok:true, slots:[], closed:true, reason: open.reason });
+    const slots = open.slots;
 
     const { data: booked } = await supabase
       .from('reservations').select('time').eq('date', date).neq('status','cancelled');
@@ -52,6 +45,12 @@ export default async function handler(req, res) {
     if (!captcha.ok) {
       console.warn('캡차 실패:', captcha.reason);
       return res.status(400).json({ error: '자동 등록 방지 확인을 마친 뒤 다시 눌러주세요.' });
+    }
+
+    // 화면을 거치지 않은 요청도 막도록 서버에서 다시 확인(휴무일·당일 규칙·운영시간 밖 시간)
+    const open = /^\d{4}-\d{2}-\d{2}$/.test(date) ? openSlots(date, await loadSchedule()) : { closed: true, slots: [] };
+    if (open.closed || !open.slots.includes(time)) {
+      return res.status(400).json({ error: '선택하신 날짜·시간은 예약할 수 없습니다. 다른 시간을 선택해주세요.' });
     }
 
     const { data: dup } = await supabase

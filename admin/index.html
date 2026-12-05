@@ -594,6 +594,13 @@ body{overflow-x:hidden}
         <p class="card-title">운영시간 설정</p>
         <div id="schedule-wrap"><p style="color:#aaa;font-size:.85rem">불러오는 중...</p></div>
       </div>
+
+      <!-- 일요일·공휴일 휴무 카드 (2026-12-05 대표: 기본 휴무, 날짜별로 진료함/휴무 전환) -->
+      <div class="card" id="offday-card">
+        <p class="card-title">일요일·공휴일 (앞으로 1년)</p>
+        <p style="font-size:.76rem;color:var(--gray-400);margin:-.3rem 0 .8rem">기본은 휴무입니다. 버튼을 누르면 그날만 '진료함'으로 바뀌고 바로 저장됩니다. 진료함으로 바꾼 날은 그 요일 운영시간으로 열리고, 일요일·목요일처럼 휴진 요일이면 월요일 운영시간으로 열립니다.</p>
+        <div id="offday-wrap"><p style="color:#aaa;font-size:.85rem">불러오는 중...</p></div>
+      </div>
     </div>
 
     <!-- 새 글 작성 -->
@@ -1616,7 +1623,7 @@ document.querySelectorAll('.nav-item').forEach(el => {
 // ── 예약 관리 ───────────────────────────────────
 const RESV_STATUS = { new:'신규', confirmed:'확정', cancelled:'취소' };
 const RESV_BADGE  = { new:'sb-new', confirmed:'sb-done', cancelled:'sb-inprogress' };
-let resvCache = null, resvFilter = 'all', scheduleData = null;
+let resvCache = null, resvFilter = 'all', scheduleData = null, offDays = [];
 
 function initCalendar() {
   if (calYear === undefined) { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); }
@@ -1690,7 +1697,8 @@ function resvRow(r) {
       <div style="margin-top:.4rem;display:flex;gap:.3rem;flex-wrap:wrap">${stBtns}</div>
     </td>
     <td style="font-size:.8rem">${esc(r.category)}<br><span style="color:var(--gray-400)">${esc(r.visit_type)}</span></td>
-    <td><span class="status-badge ${RESV_BADGE[st]}">${RESV_STATUS[st]}</span></td>
+    <td><span class="status-badge ${RESV_BADGE[st]}">${RESV_STATUS[st]}</span>
+      <br><button class="btn-memo-toggle" style="color:var(--red)" onclick="deleteResv('${esc(r.id)}',this)">🗑 삭제</button></td>
   </tr>`;
 }
 
@@ -1713,6 +1721,7 @@ function renderResvList() {
         <div class="consult-phone">${esc(r.phone)}</div>
         <div style="margin-top:.4rem;display:flex;gap:.3rem;flex-wrap:wrap">${stBtns}</div>
         <button class="btn-memo-toggle" onclick="toggleMemo(this)">${hasNote?'📝 메모 보기':'+ 메모'}</button>
+        <button class="btn-memo-toggle" style="color:var(--red)" onclick="deleteResv('${esc(r.id)}',this)">🗑 삭제</button>
         <div class="memo-area ${hasNote?'open':''}">
           <textarea class="memo-textarea" placeholder="메모 (확정 연락 내용 등)">${esc(r.note||'')}</textarea>
           <div class="memo-footer"><span class="memo-saved">저장됨 ✓</span>
@@ -1746,6 +1755,27 @@ async function updateResvStatus(id, status, btn) {
   row.querySelectorAll('.sbtn').forEach(b => b.disabled=false);
 }
 
+// 예약 1건 삭제(확인 창 한 번). 되돌릴 수 없음
+async function deleteResv(id, btn) {
+  const r = (resvCache||[]).find(x => x.id === id);
+  const label = r ? `${r.date} ${r.time} ${r.name}` : '이 예약';
+  if (!confirm(`${label} 예약을 삭제할까요?\n삭제하면 되돌릴 수 없습니다.`)) return;
+  btn.disabled = true;
+  try {
+    const res = await fetch(RESV_API, { method:'DELETE', headers:authHead({'Content-Type':'application/json'}),
+      body: JSON.stringify({ id }) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) { alert('삭제 실패: ' + (d.error || res.status)); btn.disabled = false; return; }
+    resvCache = (resvCache||[]).filter(x => x.id !== id);
+    calData = {};
+    resvCache.forEach(x => { (calData[x.date] = calData[x.date] || []).push(x); });
+    const row = btn.closest('tr');
+    row.style.transition = 'opacity .3s'; row.style.opacity = '0'; setTimeout(() => row.remove(), 300);
+    renderResvCal();
+    updateBadges();
+  } catch(e) { alert('오류: ' + e.message); btn.disabled = false; }
+}
+
 async function saveResvNote(id, btn) {
   const area = btn.closest('.memo-area');
   const note = area.querySelector('.memo-textarea').value;
@@ -1766,7 +1796,7 @@ async function loadScheduleSettings() {
   try {
     const res = await fetch(SCHED_API, {headers:authHead()});
     const d = await res.json();
-    if (d.ok) { scheduleData = d.schedule; renderScheduleUI(); }
+    if (d.ok) { scheduleData = d.schedule; offDays = d.off_days || []; renderScheduleUI(); renderOffDays(); }
   } catch(e) {}
 }
 
@@ -1802,6 +1832,16 @@ function renderScheduleUI() {
         <option value="60" ${s.slot_duration===60?'selected':''}>1시간</option>
       </select>
     </div>
+    <div style="margin:1rem 0 .5rem;padding:.7rem .8rem;background:var(--gray-100);border-radius:8px">
+      <label style="display:flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.82rem;font-weight:700">
+        <input type="checkbox" id="sched-sameday" ${s.same_day?.enabled?'checked':''} style="accent-color:var(--adm)"> 당일 예약 받기
+      </label>
+      <div style="font-size:.78rem;margin-top:.45rem;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap">
+        켜면 지금 시각에서
+        <input type="number" id="sched-lead" min="0" max="12" step="0.5" value="${s.same_day?.lead_hours ?? 2}" style="width:4.2rem;border:1.5px solid var(--gray-200);border-radius:6px;padding:.25rem .4rem;font-size:.8rem;font-family:inherit">
+        시간 뒤 슬롯부터 열립니다. 끄면 오늘 날짜는 예약할 수 없습니다(기본: 끔).
+      </div>
+    </div>
     <div style="margin:1rem 0 .5rem">
       <p style="font-size:.78rem;font-weight:700;margin-bottom:.4rem">휴진일 지정</p>
       <div id="blocked-list" style="margin-bottom:.5rem">${blocked}</div>
@@ -1814,6 +1854,44 @@ function renderScheduleUI() {
       <button class="btn btn-primary" onclick="saveSchedule()">운영시간 저장</button>
       <span id="sched-saved" style="font-size:.78rem;color:var(--adm);display:none">저장됨 ✓</span>
     </div>`;
+}
+
+// 일요일·공휴일 목록: 날짜마다 진료함/휴무 전환(바로 저장)
+function renderOffDays() {
+  const wrap = document.getElementById('offday-wrap');
+  if (!wrap) return;
+  if (!offDays.length) { wrap.innerHTML = '<p class="empty-state">목록이 없습니다.</p>'; return; }
+  const DOW = ['일','월','화','수','목','금','토'];
+  const rows = offDays.map(o => {
+    const dow = DOW[new Date(o.date + 'T12:00:00Z').getUTCDay()];
+    return `<tr>
+      <td style="white-space:nowrap;font-weight:700">${o.date} (${dow})</td>
+      <td style="font-size:.8rem">${esc(o.name)}</td>
+      <td style="text-align:right"><button class="sbtn ${o.open?'s-done active':'s-inprogress active'}" onclick="toggleOffDay('${o.date}',this)">${o.open?'진료함':'휴무'}</button></td>
+    </tr>`;
+  }).join('');
+  const nOpen = offDays.filter(o => o.open).length;
+  wrap.innerHTML = `<p style="font-size:.75rem;color:var(--gray-600);margin-bottom:.5rem">총 ${offDays.length}일 · 진료함 ${nOpen}일</p>
+    <div style="max-height:420px;overflow:auto"><table class="data-table"><tbody>${rows}</tbody></table></div>`;
+}
+
+async function toggleOffDay(date, btn) {
+  btn.disabled = true;
+  try {
+    // 다른 칸에서 저장하지 않은 수정이 섞이지 않게 서버의 최신 설정을 받아 이 항목만 바꿔 저장
+    const cur = await (await fetch(SCHED_API, {headers:authHead()})).json();
+    if (!cur.ok) throw new Error(cur.error || '설정을 불러오지 못했습니다');
+    const sch = cur.schedule;
+    const list = new Set(sch.holiday_open || []);
+    if (list.has(date)) list.delete(date); else list.add(date);
+    sch.holiday_open = [...list].sort();
+    const res = await fetch(SCHED_API, { method:'PATCH', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ password: savedPw, schedule: sch }) });
+    if (!res.ok) throw new Error('저장 실패');
+    scheduleData.holiday_open = sch.holiday_open;
+    offDays = offDays.map(o => o.date === date ? { ...o, open: list.has(date) } : o);
+    renderOffDays();
+  } catch(e) { alert('오류: ' + e.message); btn.disabled = false; }
 }
 
 function schedToggleDay(dow, chk) {
@@ -1838,7 +1916,9 @@ function removeBlockedDate(d) {
 }
 
 async function saveSchedule() {
-  const updated = { ...scheduleData, slot_duration: parseInt(document.getElementById('sched-duration').value) };
+  const updated = { ...scheduleData, slot_duration: parseInt(document.getElementById('sched-duration').value),
+    same_day: { enabled: document.getElementById('sched-sameday').checked,
+                lead_hours: Number(document.getElementById('sched-lead').value) || 0 } };
   [1,2,3,4,5,6,0].forEach(i => {
     const openEl = document.getElementById(`sched-open-${i}`);
     const closeEl = document.getElementById(`sched-close-${i}`);
