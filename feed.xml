@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>트임 수술 중 뒷트임이 가능한 눈과 어려운 눈 — 눈꼬리 공간 4mm 기준</title>
+    <link>https://journal.rococops.com/guide/eye-incision-rear-canthoplasty-limit/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/eye-incision-rear-canthoplasty-limit/</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>눈성형</category>
+    <description>뒷트임으로 눈이 얼마나 커질 수 있는지는 수술 방법이나 실력이 아니라 눈꼬리 뒤 공간으로 이미 정해져 있습니다. 원장이 수술을 권하는 기준과 수술 후 생길 수 있는 증상을 정리했습니다.</description>
+  </item>
   <item>
     <title>코재수술 상담, 이렇게 질문하세요</title>
     <link>https://journal.rococops.com/guide/revision-rhinoplasty-consultation/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>코성형</category>
     <description>이미 늑연골 코성형을 받은 코를 재수술할 때 새로 늑연골을 얻지 않고 기존 연골을 다시 쓸 수 있는 경우가 많습니다. 기존 늑연골 재활용과 진피를 함께 쓰는 방법, 주의할 점을 정리했습니다.</description>
-  </item>
-  <item>
-    <title>퀵광대 하면 입을 못 벌리게 된다? 턱관절과의 관계</title>
-    <link>https://journal.rococops.com/guide/quick-cheekbone-jaw-opening/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/quick-cheekbone-jaw-opening/</guid>
-    <pubDate>Wed, 04 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>광대성형</category>
-    <description>퀵광대로 옆광대를 넣으면 입을 못 벌리게 된다는 이야기가 있습니다. 어떤 경우에 불편이 생길 수 있는지, 입 벌릴 때 귀 앞이 볼록해지는 건 무엇인지 정리했습니다.</description>
   </item>
 </channel>
 </rss>
