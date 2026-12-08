@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>콧볼축소술을 하면 안 되는 코 — 피부 여유가 없는 콧볼에서 생기는 일</title>
+    <link>https://journal.rococops.com/guide/alar-base-reduction-not-suitable/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/alar-base-reduction-not-suitable/</guid>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>콧구멍</category>
+    <description>콧볼축소술은 간단해 보이지만 원상복구가 불가능한 수술입니다. 콧볼 바깥쪽 여유가 없는 코에서 수술하면 생기는 문제와 수술 가능한 콧볼의 조건을 원장이 설명합니다.</description>
+  </item>
   <item>
     <title>트임 수술 중 뒷트임이 가능한 눈과 어려운 눈 — 눈꼬리 공간 4mm 기준</title>
     <link>https://journal.rococops.com/guide/eye-incision-rear-canthoplasty-limit/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>콧구멍성형</category>
     <description>콧구멍 짝짝이는 대부분 한쪽 콧구멍이 찝혀 올라간 경우라 그쪽만 비공내리기를 해서 교정할 수 있습니다. 한쪽 수술의 과정과 시간, 비대칭이 심할 때 두 번에 나눠 수술하는 이유를 설명합니다.</description>
-  </item>
-  <item>
-    <title>늑연골 코성형 재수술, 기존 늑연골 재활용과 진피 보강</title>
-    <link>https://journal.rococops.com/guide/rib-cartilage-reuse-dermis/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/rib-cartilage-reuse-dermis/</guid>
-    <pubDate>Wed, 04 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>코성형</category>
-    <description>이미 늑연골 코성형을 받은 코를 재수술할 때 새로 늑연골을 얻지 않고 기존 연골을 다시 쓸 수 있는 경우가 많습니다. 기존 늑연골 재활용과 진피를 함께 쓰는 방법, 주의할 점을 정리했습니다.</description>
   </item>
 </channel>
 </rss>
