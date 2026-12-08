@@ -1,4 +1,7 @@
 {
+  "regions": [
+    "hnd1"
+  ],
   "functions": {
     "api/publish.js": {
       "maxDuration": 60
