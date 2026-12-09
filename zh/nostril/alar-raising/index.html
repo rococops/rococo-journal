@@ -224,5 +224,6 @@ function run(el){var to=+el.dataset.to,dur=to<10?700:1400,t0=null;
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){run(en.target);io.unobserve(en.target);}});},{threshold:.6});
 els.forEach(function(el){io.observe(el);});})();
 </script>
+<script src="/js/source.js"></script><!-- 유입 경로(첫 방문) 기록 -->
 </body>
 </html>

@@ -266,6 +266,7 @@ def render(lang, key):
 btn.addEventListener('click',function(e){{e.stopPropagation();dd.classList.toggle('open');}});document.addEventListener('click',function(){{dd.classList.remove('open');}});}})();
 </script>
 {COUNTUP_JS}
+<script src="/js/source.js"></script><!-- 유입 경로(첫 방문) 기록 -->
 </body>
 </html>
 '''
