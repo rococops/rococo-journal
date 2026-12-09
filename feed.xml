@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>복코교정, 코끝 피부가 얇으면 더 조심해야 한다 — 찝혀 보이지 않게 좁히는 기준</title>
+    <link>https://journal.rococops.com/guide/bulbous-nose-thin-skin-pinched/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/bulbous-nose-thin-skin-pinched/</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>코성형</category>
+    <description>복코교정의 핵심은 코끝을 좁히되 집게로 집은 것처럼 보이지 않게, 코끝이 너무 높아지지 않게 하는 것입니다. 코끝 피부가 얇은 경우와 두꺼운 경우의 차이를 원장 사례로 정리했습니다.</description>
+  </item>
   <item>
     <title>콧볼축소술을 하면 안 되는 코 — 피부 여유가 없는 콧볼에서 생기는 일</title>
     <link>https://journal.rococops.com/guide/alar-base-reduction-not-suitable/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>광대성형</category>
     <description>광대축소술 대신 경락이나 마사지로 광대를 줄이려는 분들이 있습니다. 광대뼈 위의 살을 계속 문지르면 흉살이 생겨 오히려 광대가 커지고 수술 결과에도 영향을 주는 이유를 설명합니다.</description>
-  </item>
-  <item>
-    <title>비공내리기로 콧구멍 짝짝이 교정 — 한쪽만, 때로는 두 번에 나눠서</title>
-    <link>https://journal.rococops.com/guide/alar-lowering-asymmetry/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/alar-lowering-asymmetry/</guid>
-    <pubDate>Thu, 05 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>콧구멍성형</category>
-    <description>콧구멍 짝짝이는 대부분 한쪽 콧구멍이 찝혀 올라간 경우라 그쪽만 비공내리기를 해서 교정할 수 있습니다. 한쪽 수술의 과정과 시간, 비대칭이 심할 때 두 번에 나눠 수술하는 이유를 설명합니다.</description>
   </item>
 </channel>
 </rss>
