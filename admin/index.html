@@ -425,6 +425,8 @@ body{overflow-x:hidden}
       <div class="card">
         <p class="card-title">채널별 월 접수 (상담 / 예약, 최근 6개월)</p>
         <div id="dash-channels" style="overflow-x:auto"><p class="empty-state">불러오는 중...</p></div>
+        <p class="card-title" style="margin:1.6rem 0 1rem">채널별 문의 버튼 클릭 (LINE·WeChat·메일·전화·인스타·카카오, 최근 6개월)</p>
+        <div id="dash-clicks" style="overflow-x:auto"><p class="empty-state">불러오는 중...</p></div>
         <p style="font-size:.72rem;color:var(--gray-400);margin-top:.8rem">채널은 처음 들어온 경로 기준(UTM 주소 우선, 없으면 이전 사이트). 월은 접수한 날 기준. 규칙표: 관리자\유입추적_UTM규칙_1209.md</p>
       </div>
     </div>
@@ -1338,7 +1340,8 @@ async function loadChannels() {
   try {
     const res = await fetch(STATS_API + '?view=channels', {headers:authHead()});
     const d = await res.json();
-    if (!res.ok) { wrap.innerHTML = '<p class="empty-state">불러오지 못했습니다.</p>'; return; }
+    if (!res.ok) { wrap.innerHTML = document.getElementById('dash-clicks').innerHTML = '<p class="empty-state">불러오지 못했습니다.</p>'; return; }
+    renderClicks(d, m => Number(m.slice(5)) + '월');   // 클릭 표는 접수 표와 따로(접수 칸이 없어도 표시)
     if (d.missing && !d.rows.length) {
       wrap.innerHTML = '<p class="empty-state">DB에 유입 칸이 아직 없습니다(api/_inquiry_source.sql 실행 전).</p>'; return;
     }
@@ -1364,6 +1367,27 @@ async function loadChannels() {
     console.error(e);
     wrap.innerHTML = '<p class="empty-state">불러오지 못했습니다.</p>';
   }
+}
+
+// 채널별 문의 버튼 클릭 표 — 칸 = 클릭 수, 마지막 칸 = 6개월 종류별(전화번호·ID는 저장 안 함)
+const CLICK_KIND_LABEL = { line:'LINE', wechat:'WeChat', email:'메일', phone:'전화', instagram:'인스타', kakao:'카카오', whatsapp:'WhatsApp' };
+function renderClicks(d, mLabel) {
+  const box = document.getElementById('dash-clicks');
+  if (d.clicksMissing) { box.innerHTML = '<p class="empty-state">클릭 기록 표가 아직 없습니다(api/_inquiry_source.sql 실행 전).</p>'; return; }
+  const rows = d.clickRows || [];
+  if (!rows.length) { box.innerHTML = '<p class="empty-state">아직 클릭 기록이 없습니다.</p>'; return; }
+  const total = {};
+  const body = rows.map(r => {
+    let sum = 0;
+    const tds = d.months.map(m => { const v = r.months[m] || 0; sum += v; total[m] = (total[m] || 0) + v;
+      return `<td style="text-align:center">${v || '<span style="color:var(--gray-300)">–</span>'}</td>`; }).join('');
+    const kinds = Object.entries(r.kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(CLICK_KIND_LABEL[k] || k)} ${v}`).join(' · ');
+    return `<tr><td>${esc(r.label)}</td>${tds}<td style="text-align:center;font-weight:700">${sum}</td><td style="font-size:.75rem;color:var(--gray-400)">${kinds}</td></tr>`;
+  }).join('');
+  const all = d.months.reduce((a, m) => a + (total[m] || 0), 0);
+  box.innerHTML = `<table class="data-table">
+      <thead><tr><th>채널</th>${d.months.map(m => `<th style="text-align:center">${mLabel(m)}</th>`).join('')}<th style="text-align:center">합계</th><th>종류별</th></tr></thead>
+      <tbody>${body}<tr><td style="font-weight:700">합계</td>${d.months.map(m => `<td style="text-align:center;font-weight:700">${total[m] || 0}</td>`).join('')}<td style="text-align:center;font-weight:700">${all}</td><td></td></tr></tbody></table>`;
 }
 
 // ── 상담 목록 ─────────────────────────────────────

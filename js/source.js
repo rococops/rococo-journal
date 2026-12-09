@@ -45,4 +45,30 @@
   window.RococoSource = {
     get: function () { return read() || saved; }
   };
+
+  // 문의 버튼 클릭 기록 — 종류(line·wechat·email·phone·instagram·kakao·whatsapp)와 지금 페이지, 첫 방문 값만 보냄.
+  // 전화번호·LINE ID·메일 주소 같은 링크 값은 보내지 않음. 서버: api/track.js(type=click) → contact_clicks 표
+  function kindOf(href) {
+    var h = (href || '').toLowerCase();
+    if (h.indexOf('tel:') === 0) return 'phone';
+    if (h.indexOf('mailto:') === 0) return 'email';
+    if (/^https?:\/\/([a-z0-9-]+\.)*line\.me\//.test(h) || /^https?:\/\/lin\.ee\//.test(h)) return 'line';
+    if (/^https?:\/\/([a-z0-9-]+\.)*wechat\.com\//.test(h) || h.indexOf('weixin://') === 0) return 'wechat';
+    if (/^https?:\/\/([a-z0-9-]+\.)*instagram\.com\//.test(h)) return 'instagram';
+    if (/^https?:\/\/pf\.kakao\.com\//.test(h)) return 'kakao';
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) return 'whatsapp';
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    var kind = a && kindOf(a.getAttribute('href'));
+    if (!kind) return;
+    var body = JSON.stringify({ type: 'click', kind: kind, path: location.pathname, src: window.RococoSource.get() });
+    var url = 'https://rococo-journal-api.vercel.app/api/track';
+    // 페이지를 떠나도 전송되도록 sendBeacon(text/plain이라 CORS 사전 요청 없음)
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+    } catch (err) {}
+    try { fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }).catch(function () {}); } catch (err) {}
+  }, true);
 })();

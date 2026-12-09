@@ -139,5 +139,25 @@ async function channelTable(res) {
   const rows = Object.keys(labels)
     .filter(ch => counts[ch])
     .map(ch => ({ channel: ch, label: labels[ch], months: counts[ch] }));
-  return res.status(200).json({ ok: true, missing, months, rows });
+
+  // 문의 버튼 클릭(contact_clicks) — 행=채널, 칸=월별 클릭 수, kinds=6개월 종류별 합
+  const clickCounts = {};
+  let clicksMissing = false;   // 표가 아직 없음(SQL 실행 전)
+  for (let from = 0; from < 50000; from += 1000) {
+    const { data, error } = await supabase.from('contact_clicks').select('channel, kind, created_at')
+      .gte('created_at', since).order('created_at', { ascending: true }).range(from, from + 999);
+    if (error) { clicksMissing = true; break; }
+    for (const r of data) {
+      const m = new Date(Date.parse(r.created_at) + KST).toISOString().slice(0, 7);
+      const ch = CHANNELS[r.channel] ? r.channel : 'other';
+      const c = clickCounts[ch] = clickCounts[ch] || { months: {}, kinds: {} };
+      c.months[m] = (c.months[m] || 0) + 1;
+      c.kinds[r.kind] = (c.kinds[r.kind] || 0) + 1;
+    }
+    if (data.length < 1000) break;
+  }
+  const clickRows = Object.keys(CHANNELS)
+    .filter(ch => clickCounts[ch])
+    .map(ch => ({ channel: ch, label: CHANNELS[ch], ...clickCounts[ch] }));
+  return res.status(200).json({ ok: true, missing, months, rows, clicksMissing, clickRows });
 }
