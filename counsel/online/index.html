@@ -493,7 +493,8 @@ form.addEventListener('submit', async function (e) {
       source: params.get('from') || '온라인 상담 페이지',
       website: document.getElementById('website').value,        // 허니팟(사람은 항상 빈 값)
       elapsed: Date.now() - formOpenedAt,                         // 폼을 연 뒤 제출까지 걸린 시간
-      captcha: window.RococoCaptcha ? RococoCaptcha.token() : ''  // 턴스타일 캡차 토큰
+      captcha: window.RococoCaptcha ? RococoCaptcha.token() : '', // 턴스타일 캡차 토큰
+      src: window.RococoSource ? RococoSource.get() : null        // 유입 경로(첫 방문 referrer·UTM·첫 페이지, js/main.js)
     };
 
     const headers = { 'Content-Type': 'application/json' };

@@ -1,5 +1,51 @@
 // ROCOCO JOURNAL — main.js
 
+// 유입 경로(첫 방문) 기록 — 상담·예약 접수 때 어디서 왔는지 함께 보내려고 브라우저에만 저장.
+// 이름·연락처 같은 개인정보는 없음: 이전 사이트 주소(도메인+경로), UTM 값, 처음 본 페이지.
+// 규칙: 처음 값만 저장(90일 지나면 새로). 단, 저장된 값에 UTM이 없고 지금 UTM 주소로 들어오면 UTM 쪽으로 바꿈.
+// 상담·예약 폼은 RococoSource.get()으로 꺼내 body.src로 보냄(채널 판단은 서버 api/_source.js).
+(function () {
+  var KEY = 'rococo_src', MAX_AGE = 90 * 24 * 3600 * 1000;
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+  function current() {
+    var q = new URLSearchParams(location.search);
+    var ref = '', internal = false, land = location.pathname;
+    if (document.referrer) {
+      try {
+        var r = new URL(document.referrer);
+        if (r.host === location.host) {
+          // 사이트 안에서 넘어옴 = main.js가 없는 페이지(외국어 대표페이지 등)가 첫 페이지였던 경우.
+          // 지금 주소에 UTM이 있으면 지금 페이지가 입구이므로 그대로 둠
+          if (!q.get('utm_source')) {
+            internal = true; land = r.pathname;
+            if (r.searchParams.get('utm_source')) q = r.searchParams;   // 그 페이지 주소의 UTM 사용
+          }
+        } else {
+          ref = r.host + r.pathname;   // 쿼리(검색어 등)는 버림
+        }
+      } catch (e) {}
+    }
+    var v = { ref: ref.slice(0, 200), land: land.slice(0, 200), t: Date.now() };
+    if (internal) v.internal = 1;
+    ['source', 'medium', 'campaign'].forEach(function (k) {
+      var x = q.get('utm_' + k);
+      if (x) v['u' + k[0]] = x.slice(0, 60);   // us·um·uc
+    });
+    return v;
+  }
+  var saved = read(), now = current();
+  var stale = !saved || !saved.t || Date.now() - saved.t > MAX_AGE;
+  if (stale || (!saved.us && now.us)) {
+    try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    saved = now;
+  }
+  window.RococoSource = {
+    get: function () { return read() || saved; }
+  };
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
 
   // 헤더 정리 (페이지마다 헤더 HTML이 따로라 여기서 한 번에 처리 — 구조가 다르면 아무것도 안 함)

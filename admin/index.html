@@ -421,6 +421,12 @@ body{overflow-x:hidden}
         <p class="card-title">유입 경로 TOP 10 (최근 7일)</p>
         <div id="dash-referrers"><p class="empty-state">불러오는 중...</p></div>
       </div>
+
+      <div class="card">
+        <p class="card-title">채널별 월 접수 (상담 / 예약, 최근 6개월)</p>
+        <div id="dash-channels" style="overflow-x:auto"><p class="empty-state">불러오는 중...</p></div>
+        <p style="font-size:.72rem;color:var(--gray-400);margin-top:.8rem">채널은 처음 들어온 경로 기준(UTM 주소 우선, 없으면 이전 사이트). 월은 접수한 날 기준. 규칙표: 관리자\유입추적_UTM규칙_1209.md</p>
+      </div>
     </div>
 
     <!-- 온라인 상담 -->
@@ -1225,6 +1231,7 @@ document.getElementById('reload-members-btn').addEventListener('click', loadMemb
 
 // ── 대시보드 ─────────────────────────────────────
 async function loadDashboard() {
+  loadChannels();   // 채널별 월 접수 표(따로 불러옴 — 실패해도 나머지 대시보드는 그대로)
   try {
     const res = await fetch(STATS_API, {headers:authHead()});
     const d = await res.json();
@@ -1321,6 +1328,41 @@ async function loadDashboard() {
       </table>`;
   } catch(e) {
     console.error(e);
+  }
+}
+
+// ── 채널별 월 접수 표 ──────────────────────────────
+// 칸 = '상담 / 예약' 건수. api/stats?view=channels (api/_source.js가 채널 판단)
+async function loadChannels() {
+  const wrap = document.getElementById('dash-channels');
+  try {
+    const res = await fetch(STATS_API + '?view=channels', {headers:authHead()});
+    const d = await res.json();
+    if (!res.ok) { wrap.innerHTML = '<p class="empty-state">불러오지 못했습니다.</p>'; return; }
+    if (d.missing && !d.rows.length) {
+      wrap.innerHTML = '<p class="empty-state">DB에 유입 칸이 아직 없습니다(api/_inquiry_source.sql 실행 전).</p>'; return;
+    }
+    const mLabel = m => Number(m.slice(5)) + '월';
+    const cell = v => v ? `${v.consult} / ${v.reserve}` : '<span style="color:var(--gray-300)">–</span>';
+    const total = { };
+    const body = d.rows.map(r => {
+      let c = 0, v = 0;
+      const tds = d.months.map(m => {
+        const x = r.months[m]; if (x) { c += x.consult; v += x.reserve;
+          total[m] = total[m] || {consult:0,reserve:0}; total[m].consult += x.consult; total[m].reserve += x.reserve; }
+        return `<td style="text-align:center">${cell(x)}</td>`;
+      }).join('');
+      return `<tr><td>${esc(r.label)}</td>${tds}<td style="text-align:center;font-weight:700">${c} / ${v}</td></tr>`;
+    }).join('');
+    const sum = d.months.reduce((a, m) => { const x = total[m]; if (x) { a.consult += x.consult; a.reserve += x.reserve; } return a; }, {consult:0,reserve:0});
+    const foot = `<tr><td style="font-weight:700">합계</td>${d.months.map(m => `<td style="text-align:center;font-weight:700">${cell(total[m])}</td>`).join('')}<td style="text-align:center;font-weight:700">${sum.consult} / ${sum.reserve}</td></tr>`;
+    wrap.innerHTML = d.rows.length ? `<table class="data-table">
+        <thead><tr><th>채널</th>${d.months.map(m => `<th style="text-align:center">${mLabel(m)}</th>`).join('')}<th style="text-align:center">합계</th></tr></thead>
+        <tbody>${body}${foot}</tbody></table>`
+      : '<p class="empty-state">아직 접수가 없습니다.</p>';
+  } catch (e) {
+    console.error(e);
+    wrap.innerHTML = '<p class="empty-state">불러오지 못했습니다.</p>';
   }
 }
 

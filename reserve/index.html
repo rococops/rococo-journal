@@ -647,7 +647,8 @@ async function submitReserve() {
   try {
     const res = await fetch(RESERVE_API, {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ name, phone, contact_method: contact, visit_type: vt, category: cat, date: selectedDate, time: selectedTime, captcha })
+      body: JSON.stringify({ name, phone, contact_method: contact, visit_type: vt, category: cat, date: selectedDate, time: selectedTime, captcha,
+        src: window.RococoSource ? RococoSource.get() : null })   // 유입 경로(js/main.js)
     });
     const d = await res.json();
     if (!res.ok) { if (window.RococoCaptcha) RococoCaptcha.reset(); alert(d.error || '오류가 발생했습니다.'); btn.disabled = false; btn.textContent = '예약 신청하기'; return; }

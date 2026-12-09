@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { verifyTurnstile, makeTicket } from './_turnstile.js';
 import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
+import { cleanSource, insertWithSource } from './_source.js';   // 유입 경로(첫 방문 referrer·UTM·채널)
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
@@ -217,15 +218,14 @@ async function handleSubmit(req, res) {
   const photoPaths = Array.isArray(photos) ? photos.filter(p => typeof p === 'string').slice(0, 5) : [];
   const post_password_hash = password ? await bcrypt.hash(String(password), 10) : null;
 
-  const { error: dbError } = await supabase
-    .from('inquiries')
-    .insert({
+  // 유입 경로 칸(first_referrer·landing_path·utm_*·channel)은 DB에 칸이 없으면 빼고 저장됨
+  const { error: dbError } = await insertWithSource(supabase, 'inquiries', {
       name, phone: phone || null, email: email || null, contact_method, message, source,
       title: (title && String(title).trim()) || '상담 문의',
       photos: photoPaths, post_password_hash,
       member_id: member ? member.sub : null,
       client_ip: ip
-    });
+    }, cleanSource((req.body || {}).src));
 
   if (dbError) {
     console.error('Supabase insert error:', dbError);
