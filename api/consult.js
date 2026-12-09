@@ -6,7 +6,8 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { verifyTurnstile, makeTicket } from './_turnstile.js';
 import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
-import { cleanSource, insertWithSource } from './_source.js';   // 유입 경로(첫 방문 referrer·UTM·채널)
+import { cleanSource, insertWithSource } from './_source.js';
+import { cleanPhone } from './_phone.js';   // 전화번호 정리(+82·띄어쓰기 허용)   // 유입 경로(첫 방문 referrer·UTM·채널)
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
@@ -174,7 +175,7 @@ async function tooManyRecent(ip) {
 }
 
 async function handleSubmit(req, res) {
-  const { name, phone, email, contact_method, message, source, photos, password, title } = req.body || {};
+  const { name, contact_method, message, source, photos, password, title } = req.body || {};
   const member = optionalMember(req);
 
   const spam = looksLikeSpam(req.body || {});
@@ -197,18 +198,17 @@ async function handleSubmit(req, res) {
   if (!name || !message || !ALLOWED_CONTACT_METHODS.includes(contact_method)) {
     return res.status(400).json({ error: '필수 항목이 누락되었거나 값이 올바르지 않습니다.' });
   }
-  // 해외 환자는 한국 휴대폰이 없을 수 있어 연락처·이메일 중 하나만 있으면 접수 가능
-  if (!phone && !email) {
-    return res.status(400).json({ error: '연락처 또는 이메일 중 하나는 입력해주세요.' });
-  }
-  if (email && !EMAIL_RE.test(email)) {
-    return res.status(400).json({ error: '이메일 형식이 올바르지 않습니다.' });
-  }
-  if (contact_method === '이메일' && !email) {
-    return res.status(400).json({ error: '이메일로 답변받으시려면 이메일을 입력해주세요.' });
-  }
-  if (contact_method !== '이메일' && !phone) {
-    return res.status(400).json({ error: '전화·카카오톡으로 답변받으시려면 연락처를 입력해주세요.' });
+  // 연락 방법에 맞는 칸만 받음(화면과 같은 규칙): 전화·카카오톡 = 전화번호 필수, 이메일 = 이메일 필수.
+  // 고르지 않은 쪽 값은 저장하지 않음(쓰지 않을 연락처를 남기지 않게)
+  let phone = null, email = null;
+  if (contact_method === '이메일') {
+    email = String(req.body.email || '').trim().slice(0, 200);
+    if (!email) return res.status(400).json({ error: '이메일을 입력해주세요.' });
+    if (!EMAIL_RE.test(email)) return res.status(400).json({ error: '이메일 형식이 올바르지 않습니다.' });
+  } else {
+    if (!String(req.body.phone || '').trim()) return res.status(400).json({ error: '전화번호를 입력해주세요.' });
+    phone = cleanPhone(req.body.phone);
+    if (!phone) return res.status(400).json({ error: '전화번호를 다시 확인해주세요.' });
   }
   // 로그인 회원은 본인 계정으로 글을 열람할 수 있어 비밀번호가 필수가 아님
   if (!member && (!password || String(password).length < 4)) {
@@ -220,7 +220,7 @@ async function handleSubmit(req, res) {
 
   // 유입 경로 칸(first_referrer·landing_path·utm_*·channel)은 DB에 칸이 없으면 빼고 저장됨
   const { error: dbError } = await insertWithSource(supabase, 'inquiries', {
-      name, phone: phone || null, email: email || null, contact_method, message, source,
+      name, phone, email, contact_method, message, source,
       title: (title && String(title).trim()) || '상담 문의',
       photos: photoPaths, post_password_hash,
       member_id: member ? member.sub : null,

@@ -109,11 +109,14 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 .radio-chip { position: relative; }
 .radio-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
 .radio-chip label {
-  display: block; padding: .55rem 1rem; border: 1.5px solid var(--gray-200);
-  border-radius: 8px; font-size: .82rem; font-weight: 700; cursor: pointer;
+  display: block; padding: .75rem 1.1rem; min-height: 44px; border: 2px solid var(--gray-200);
+  border-radius: 10px; font-size: .88rem; font-weight: 700; cursor: pointer;
   color: var(--gray-600); transition: all .15s; user-select: none;
 }
-.radio-chip input:checked + label { border-color: var(--accent); color: var(--accent); background: #fdf8f3; }
+/* 선택되면 색을 채우고 ✓ 표시 — 눈에 잘 띄게(12/9 대표님 지시) */
+.radio-chip input:checked + label { border-color: var(--accent); color: #fff; background: var(--accent); }
+.radio-chip input:checked + label::before { content: '✓ '; }
+.radio-chip input:focus-visible + label { box-shadow: 0 0 0 3px rgba(184,149,106,.35); }
 
 /* 캘린더 */
 .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .9rem; }
@@ -372,6 +375,26 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
           <!-- 선택 요약 -->
           <div class="selection-summary" id="selSummary"></div>
 
+          <!-- 연락 방법을 먼저 고르게(둘 다 전화번호로 연락) — 상담 폼과 같은 카드형 버튼(css/style.css .contact-card) -->
+          <div class="r-group">
+            <label class="r-label" id="cmLabel">연락 방법 <span class="req">*</span></label>
+            <div class="contact-cards contact-cards--2" role="radiogroup" aria-labelledby="cmLabel">
+              <label class="contact-card">
+                <input type="radio" name="contact_method" value="전화">
+                <span class="cc-icon" aria-hidden="true">📞</span>
+                <span class="cc-text"><strong>전화</strong><small>전화로 예약 확인</small></span>
+                <span class="cc-check" aria-hidden="true"></span>
+              </label>
+              <label class="contact-card">
+                <input type="radio" name="contact_method" value="카카오톡">
+                <span class="cc-icon" aria-hidden="true">💬</span>
+                <span class="cc-text"><strong>카카오톡</strong><small>전화번호로 카카오톡 연락</small></span>
+                <span class="cc-check" aria-hidden="true"></span>
+              </label>
+            </div>
+            <p class="r-error" id="err-contact">연락 방법을 선택해주세요.</p>
+          </div>
+
           <div class="r-row2">
             <div class="r-group">
               <label class="r-label" for="r-name">이름 <span class="req">*</span></label>
@@ -379,19 +402,10 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
               <p class="r-error" id="err-name">이름을 입력해주세요.</p>
             </div>
             <div class="r-group">
-              <label class="r-label" for="r-phone">연락처 <span class="req">*</span></label>
-              <input class="r-input" type="tel" id="r-phone" placeholder="010-0000-0000" autocomplete="tel">
-              <p class="r-error" id="err-phone">연락처를 입력해주세요.</p>
+              <label class="r-label" for="r-phone">전화번호 <span class="req">*</span></label>
+              <input class="r-input" type="tel" id="r-phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+              <p class="r-error" id="err-phone">전화번호를 확인해주세요. (예: 010-1234-5678)</p>
             </div>
-          </div>
-
-          <div class="r-group">
-            <label class="r-label">연락 방법 <span class="req">*</span></label>
-            <div class="radio-chips">
-              <div class="radio-chip"><input type="radio" name="contact_method" id="cm1" value="전화"><label for="cm1">📞 전화</label></div>
-              <div class="radio-chip"><input type="radio" name="contact_method" id="cm2" value="카카오톡"><label for="cm2">💬 카카오톡</label></div>
-            </div>
-            <p class="r-error" id="err-contact">연락 방법을 선택해주세요.</p>
           </div>
 
           <label class="r-consent">
@@ -631,7 +645,9 @@ async function submitReserve() {
   let ok = true;
 
   if (!name) { show('err-name'); ok = false; } else hide('err-name');
-  if (!phone) { show('err-phone'); ok = false; } else hide('err-phone');
+  // 띄어쓰기·+82도 받아 정리(서버 api/_phone.js와 같은 규칙)
+  const phoneDigits = (function (d) { d = d.replace(/[^\d+]/g, ''); if (d.startsWith('+82')) d = '0' + d.slice(3).replace(/^0/, ''); return d.replace(/\D/g, ''); })(phone);
+  if (!/^0\d{8,10}$/.test(phoneDigits)) { show('err-phone'); ok = false; } else hide('err-phone');
   if (!contact) { show('err-contact'); ok = false; } else hide('err-contact');
   if (!consent) { show('err-consent'); ok = false; } else hide('err-consent');
   const captcha = window.RococoCaptcha ? RococoCaptcha.token() : '';

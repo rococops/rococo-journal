@@ -2,7 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 import { verifyTurnstile } from './_turnstile.js';
 import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
 import { openSlots } from './_reserve_rules.js';   // 휴무일(일요일·공휴일)·당일 예약 규칙
-import { cleanSource, insertWithSource } from './_source.js';   // 유입 경로(첫 방문 referrer·UTM·채널)
+import { cleanSource, insertWithSource } from './_source.js';
+import { cleanPhone } from './_phone.js';   // 전화번호 정리(+82·띄어쓰기 허용)   // 유입 경로(첫 방문 referrer·UTM·채널)
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
 
@@ -36,10 +37,16 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    const { name, phone, contact_method, visit_type, category, date, time } = req.body || {};
-    if (!name||!phone||!contact_method||!visit_type||!category||!date||!time) {
+    const { name, contact_method, visit_type, category, date, time } = req.body || {};
+    if (!name||!(req.body||{}).phone||!contact_method||!visit_type||!category||!date||!time) {
       return res.status(400).json({ error: '필수 항목이 누락되었습니다.' });
     }
+    // 예약은 전화·카카오톡만(둘 다 전화번호로 연락)
+    if (!['전화', '카카오톡'].includes(contact_method)) {
+      return res.status(400).json({ error: '연락 방법을 다시 골라주세요.' });
+    }
+    const phone = cleanPhone(req.body.phone);
+    if (!phone) return res.status(400).json({ error: '전화번호를 다시 확인해주세요. (예: 010-1234-5678)' });
 
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null;
     const captcha = await verifyTurnstile((req.body || {}).captcha, ip);

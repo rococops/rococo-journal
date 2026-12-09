@@ -213,35 +213,43 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
         <input class="form-input" type="text" id="name" name="name" required>
       </div>
 
+      <!-- 연락 방법을 먼저 고르면 그 방법에 맞는 칸(전화번호 또는 이메일)만 나오고 그 칸만 필수 -->
       <div class="form-group">
-        <label class="form-label" for="phone">전화번호</label>
-        <input class="form-input" type="tel" id="phone" name="phone" placeholder="010-0000-0000">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="email">이메일</label>
-        <input class="form-input" type="email" id="email" name="email" placeholder="example@email.com">
-        <p class="form-hint">전화번호와 이메일 중 <strong>최소 하나</strong>는 입력해주세요.<br>
-          <strong>해외에 거주하시는 분(Overseas patients)</strong>은 국내 전화번호 없이 이메일만 입력하시고, 아래에서 <strong>'이메일 답변'</strong>을 선택해주세요.<br>
-          <span style="color:var(--gray-400)">If you live outside Korea, please leave the phone field blank, enter your email address, and select "이메일 답변 (Email)" below.</span></p>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">희망 연락 방법 <span class="required">*</span></label>
-        <div class="radio-group">
-          <label class="radio-option">
+        <label class="form-label" id="cmLabel">희망 연락 방법 <span class="required">*</span></label>
+        <p class="form-hint" style="margin:0 0 .75rem">먼저 연락받으실 방법을 골라주세요. 고르신 방법에 맞는 칸만 나옵니다.</p>
+        <div class="contact-cards" role="radiogroup" aria-labelledby="cmLabel">
+          <label class="contact-card">
             <input type="radio" name="contact_method" value="전화" required>
-            전화 상담
+            <span class="cc-icon" aria-hidden="true">📞</span>
+            <span class="cc-text"><strong>전화 상담</strong><small>전화번호로 연락드립니다</small></span>
+            <span class="cc-check" aria-hidden="true"></span>
           </label>
-          <label class="radio-option">
+          <label class="contact-card">
             <input type="radio" name="contact_method" value="카카오톡">
-            카카오톡 상담
+            <span class="cc-icon" aria-hidden="true">💬</span>
+            <span class="cc-text"><strong>카카오톡 상담</strong><small>전화번호로 카카오톡 연락</small></span>
+            <span class="cc-check" aria-hidden="true"></span>
           </label>
-          <label class="radio-option">
+          <label class="contact-card">
             <input type="radio" name="contact_method" value="이메일">
-            이메일 답변 (Email)
+            <span class="cc-icon" aria-hidden="true">✉️</span>
+            <span class="cc-text"><strong>이메일 답변</strong><small>해외 거주 · Overseas (Email)</small></span>
+            <span class="cc-check" aria-hidden="true"></span>
           </label>
         </div>
+      </div>
+
+      <div class="form-group" id="phoneGroup" hidden>
+        <label class="form-label" for="phone">전화번호 <span class="required">*</span></label>
+        <input class="form-input" type="tel" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+        <p class="form-hint">숫자만 입력하셔도 됩니다.</p>
+      </div>
+
+      <div class="form-group" id="emailGroup" hidden>
+        <label class="form-label" for="email">이메일 <span class="required">*</span></label>
+        <input class="form-input" type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
+        <p class="form-hint">해외에 계셔서 국내 전화번호가 없으시면 이메일로 답변드립니다.<br>
+          <span style="color:var(--gray-400)">If you live outside Korea, we will reply by email.</span></p>
       </div>
 
       <div class="form-group">
@@ -425,35 +433,53 @@ photoInput.addEventListener('change', function () {
   }
 });
 
+// ── 연락 방법 → 맞는 칸만 표시·필수 ──────────────────
+// 전화번호 정리: 띄어쓰기·점·괄호·하이픈 제거, +82 10… → 010… (API도 같은 규칙)
+function normalizePhone(v) {
+  let d = String(v || '').replace(/[^\d+]/g, '');
+  if (d.startsWith('+82')) d = '0' + d.slice(3).replace(/^0/, '');
+  else if (d.startsWith('82') && d.length >= 11) d = '0' + d.slice(2).replace(/^0/, '');
+  return d.replace(/\D/g, '');
+}
+function updateContactFields() {
+  const m = form.querySelector('input[name="contact_method"]:checked')?.value || '';
+  const usePhone = m === '전화' || m === '카카오톡', useEmail = m === '이메일';
+  document.getElementById('phoneGroup').hidden = !usePhone;
+  document.getElementById('emailGroup').hidden = !useEmail;
+  document.getElementById('phone').required = usePhone;
+  document.getElementById('email').required = useEmail;
+}
+form.querySelectorAll('input[name="contact_method"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    updateContactFields();
+    const target = document.getElementById(r.value === '이메일' ? 'email' : 'phone');
+    if (!target.value) target.focus({ preventScroll: false });
+  });
+});
+updateContactFields();   // 뒤로 가기 등으로 선택이 남아 있을 때
+
 form.addEventListener('submit', async function (e) {
   e.preventDefault();
   messageBox.className = 'form-message';
 
   const params = new URLSearchParams(window.location.search);
-  const phone = document.getElementById('phone').value.trim();
-  const email = document.getElementById('email').value.trim();
   const contactMethod = form.querySelector('input[name="contact_method"]:checked')?.value || '';
+  function fail(msg, el) {
+    messageBox.textContent = msg;
+    messageBox.classList.add('show', 'error');
+    if (el) el.focus();
+  }
+  if (!contactMethod) return fail('희망 연락 방법을 먼저 골라주세요.');
 
-  if (!phone && !email) {
-    messageBox.textContent = '전화번호 또는 이메일 중 하나는 입력해주세요.';
-    messageBox.classList.add('show', 'error');
-    return;
-  }
-  if (contactMethod === '이메일' && !email) {
-    messageBox.textContent = '이메일로 답변받으시려면 이메일을 입력해주세요.';
-    messageBox.classList.add('show', 'error');
-    return;
-  }
-  if (contactMethod !== '이메일' && !phone) {
-    messageBox.textContent = '전화·카카오톡으로 답변받으시려면 전화번호를 입력해주세요. (해외 거주 시 이메일 답변을 선택해주세요)';
-    messageBox.classList.add('show', 'error');
-    return;
-  }
-  // 국내 번호 형식만 받음 — 해외 거주자는 이메일 답변으로 안내
-  if (phone && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(phone)) {
-    messageBox.textContent = '전화번호는 국내 번호 형식으로 입력해주세요. 해외에 계시면 전화번호를 비우고 이메일 답변을 선택해주세요.';
-    messageBox.classList.add('show', 'error');
-    return;
+  // 고른 방법에 맞는 칸만 보냄(전화·카카오톡 = 전화번호, 이메일 = 이메일). 숨은 칸 값은 버림
+  let phone = '', email = '';
+  if (contactMethod === '이메일') {
+    email = document.getElementById('email').value.trim();
+    if (!email) return fail('이메일을 입력해주세요.', document.getElementById('email'));
+  } else {
+    phone = normalizePhone(document.getElementById('phone').value);
+    if (!phone) return fail('전화번호를 입력해주세요.', document.getElementById('phone'));
+    if (!/^0\d{8,10}$/.test(phone)) return fail('전화번호를 다시 확인해주세요. (예: 010-1234-5678)', document.getElementById('phone'));
   }
 
   if (window.RococoCaptcha && RococoCaptcha.enabled && !RococoCaptcha.token()) {
@@ -514,6 +540,7 @@ form.addEventListener('submit', async function (e) {
     messageBox.textContent = '상담 신청이 접수되었습니다. 빠르게 연락드리겠습니다.';
     messageBox.classList.add('show', 'success');
     form.reset();
+    updateContactFields();   // 연락 방법 칸 다시 숨김
   } catch (err) {
     messageBox.textContent = /자동 등록 방지/.test(err.message) ? err.message
       : '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주시거나 전화(02-2135-2702)로 문의해주세요.';

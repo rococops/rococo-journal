@@ -1599,6 +1599,43 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--black);
   background: var(--gray-50);
 }
+/* 연락 방법 카드형 선택 (상담·예약 폼 공용) — 선택되면 색 채움·굵은 테두리·체크 표시, 손가락으로 누르기 쉬운 높이 */
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.contact-cards--2 { grid-template-columns: repeat(2, 1fr); }
+.contact-card {
+  position: relative; display: flex; align-items: center; gap: .75rem;
+  min-height: 72px; padding: 1rem 2.6rem 1rem 1rem;
+  border: 2px solid var(--gray-200); border-radius: 12px; background: #fff;
+  cursor: pointer; user-select: none; transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.contact-card input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.contact-card .cc-icon { font-size: 1.6rem; line-height: 1; flex: none; }
+.contact-card .cc-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.contact-card .cc-text strong { font-size: 15px; font-weight: 800; color: var(--black); }
+.contact-card .cc-text small { font-size: 12px; color: var(--gray-400); line-height: 1.4; }
+.contact-card .cc-check {
+  position: absolute; top: 50%; right: .9rem; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gray-200); background: #fff;
+}
+.contact-card:hover { border-color: var(--accent); }
+.contact-card:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(184,149,106,.35); }
+.contact-card:has(input:checked) {
+  border-color: #8a6a44; border-width: 3px; padding: calc(1rem - 1px) calc(2.6rem - 1px) calc(1rem - 1px) calc(1rem - 1px);
+  background: var(--accent); box-shadow: 0 6px 18px rgba(138,106,68,.35);
+}
+.contact-card:has(input:checked) .cc-text strong,
+.contact-card:has(input:checked) .cc-text small { color: #fff; }
+.contact-card:has(input:checked) .cc-check { border-color: #fff; background: #fff; }
+.contact-card:has(input:checked) .cc-check::after {
+  content: ''; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px;
+  border: solid #8a6a44; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+/* 연락 방법에 따라 숨기는 칸 — .form-group의 display가 hidden 속성을 덮지 않게 */
+.form-group[hidden] { display: none !important; }
+@media (max-width: 768px) {
+  .contact-cards, .contact-cards--2 { grid-template-columns: 1fr; }
+  .contact-card { min-height: 64px; }
+}
 .form-consent {
   display: flex;
   align-items: flex-start;
