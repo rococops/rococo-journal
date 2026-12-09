@@ -128,7 +128,7 @@
 ```
 - `.footer-inner`: `max-width:1080px; margin:0 auto; display:flex; gap:2.5rem`
 - `.footer-col` 글씨색: 밝은 배경 기준 `#555` / 타이틀 `#111`
-- copyright: **창립 연도부터** 표기 (예: `© 2011–2025`)
+- copyright: 연도 하나만 표기 (예: `© 2025`). 창립·개원 연도는 rococops.com 원문에 없으므로 쓰지 않음(12/9 대표 지시)
 - 히어로 클래스: `.lang-hero` 사용 (`.en-hero` 금지 — 언어 중립)
 
 ---
