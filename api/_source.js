@@ -15,6 +15,8 @@ export const CHANNELS = {
   youtube: '유튜브(쇼츠)',
   youtube_jp: '유튜브 쇼츠(일본)',
   gangnamunni: '강남언니',
+  naver_place: '네이버 플레이스',
+  modoodoc: '모두닥',
   naver_search: '네이버 검색',
   google_search: '구글 검색',
   rococops: '본원 홈페이지',
@@ -31,6 +33,7 @@ const UTM_MAP = {
   youtube: 'youtube', shorts: 'youtube', yt: 'youtube',
   youtube_jp: 'youtube_jp', yt_jp: 'youtube_jp',
   gangnamunni: 'gangnamunni', unni: 'gangnamunni',
+  naver_place: 'naver_place', modoodoc: 'modoodoc',
   naver: 'naver_search',
   google: 'google_search',
   rococops: 'rococops'
@@ -81,6 +84,9 @@ function channelFromReferrer(ref) {
   if (is('ameblo.jp') || is('ameba.jp')) return 'ameba';
   if (is('youtube.com') || is('youtu.be')) return 'youtube';
   if (is('gangnamunni.com')) return 'gangnamunni';
+  // 플레이스·지도는 네이버 검색보다 먼저 판정
+  if (is('place.naver.com') || is('map.naver.com')) return 'naver_place';
+  if (is('modoodoc.com')) return 'modoodoc';
   if (is('search.naver.com') || host === 'naver.com' || host === 'm.naver.com') return 'naver_search';
   if (/^(.+\.)?google\.[a-z.]+$/.test(host)) return 'google_search';
   if (is('rococops.com') && !is('journal.rococops.com')) return 'rococops';
