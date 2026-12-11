@@ -13,7 +13,7 @@
     "eyebrow": "REVISION RHINOPLASTY · SECONDARY NOSE SURGERY",
     "question": "How does revision rhinoplasty work?",
     "summary": "The noses I see most often in revision consultations look like this: the implant is visible, the nose is short and looks upturned, and the mouth looks protruding.",
-    "stats": ["Share of revisions among the nose surgeries I perform", "Intensive care after implant removal when infected", "Upturned nose correction with autologous rib cartilage (incl. harvest)"],
+    "stats": ["Share of revisions among the nose surgeries I perform", "Minimum wait after the previous surgery before revision", "Upturned nose correction with autologous rib cartilage (incl. harvest)"],
     "units": ["%", "weeks", "min"],
     "case_caption": "Revision rhinoplasty — front view, before and after",
     "case_alt": "Revision rhinoplasty before and after, front view"
@@ -45,7 +45,7 @@
       {
         "heading": "When is revision done?",
         "paras": [
-          "In general, the rule for revision after cosmetic surgery is to wait 6 months to 1 year until the tissue stabilizes, but in modern society it is extremely hard to go without a normal social life for a long time with a damaged appearance. For people suffering like this, at Rococo we correct the nose immediately regardless of timing when there is only a problem with shape and no infection. When there is infection, we remove the implant, stabilize the tissue with 3 weeks of intensive treatment, and then, depending on the condition, carry out a rapid correction using autologous tissue or an implant, so that you can return to your social life."
+          "In general, the rule for revision after cosmetic surgery is to wait 6 months to 1 year until the tissue stabilizes. Revision rhinoplasty is performed only after 6 months have passed since the previous surgery."
         ]
       },
       {
@@ -84,7 +84,7 @@
   "recovery": {
     "title": "Recovery",
     "items": [
-      {"label": "If there was infection", "lines": ["First, the plan was to remove the implant and do a rapid corrective rhinoplasty 3 weeks later."]},
+      {"label": "If there was infection", "lines": ["Revision rhinoplasty is performed only after 6 months have passed since the previous surgery."]},
       {"label": "7 days (pinched nose correction)", "lines": ["Skin-colored tape is placed only on the nasal tip for 7 days. Stitches are removed on day 7."]},
       {"label": "3 months", "lines": ["These are corrected as what we call a minor touch, which I take responsibility for, after 3 months, once the wound has stabilized to some degree."]},
       {"label": "6 months", "lines": ["The shape has been well maintained up to 6 months, when it enters the stable phase."]}
