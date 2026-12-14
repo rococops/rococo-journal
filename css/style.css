@@ -1523,6 +1523,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   border-radius: var(--radius);
   overflow: hidden;
 }
+.gallery-item a { display: block; width: 100%; height: 100%; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 @media (max-width: 1024px) {
   .location-grid, .transit-grid { grid-template-columns: 1fr; }
