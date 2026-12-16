@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>무턱이면 돌출입처럼 보인다 — 코수술보다 턱끝을 먼저 봐야 하는 경우</title>
+    <link>https://journal.rococops.com/guide/weak-chin-looks-protruding-mouth/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/weak-chin-looks-protruding-mouth/</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>이마·턱</category>
+    <description>무턱은 턱끝이 충분히 앞으로 나오지 못한 상태로, 입이 상대적으로 튀어나와 보이고 코가 길어 보이게 합니다. 이마, 코끝, 턱끝 세 포인트의 균형과 코수술보다 무턱수술이 나은 경우를 설명합니다.</description>
+  </item>
   <item>
     <title>남자 코성형은 코끝 각도가 다르다 — 곧게 뻗은 코끝과 일자 콧대</title>
     <link>https://journal.rococops.com/guide/male-rhinoplasty-natural/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>광대성형</category>
     <description>퀵광대만으로 아쉬움이 남는 얼굴이 있습니다. 관자나 볼이 꺼져 광대가 더 나와 보이는 경우 지방이식을 함께 하는 이유, 생착과 유지에 대해 정리했습니다.</description>
-  </item>
-  <item>
-    <title>코재수술 원인 2위, 휜코 — 얼굴 축이 틀어진 코를 고치는 법</title>
-    <link>https://journal.rococops.com/guide/revision-rhinoplasty-deviated/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/revision-rhinoplasty-deviated/</guid>
-    <pubDate>Fri, 13 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>코재수술</category>
-    <description>코재수술을 원하는 이유 중 두 번째로 많은 것이 코가 휘어 보인다는 것입니다. 휜코의 원인, 한국인에게 흔한 얼굴 축 틀어짐, 비중격을 옮기는 교정법과 그 대가를 정리했습니다.</description>
   </item>
 </channel>
 </rss>
