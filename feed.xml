@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>흉터없는 코성형, 비개방으로 가능한 경우와 알아둘 한계</title>
+    <link>https://journal.rococops.com/guide/scarless-rhinoplasty-closed/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/scarless-rhinoplasty-closed/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>코성형</category>
+    <description>흉터없는 코성형은 코 안쪽 절개로 하는 비개방 수술로 겉으로 흉터가 보이지 않는 것이 장점이지만 모든 코에 가능한 수술은 아닙니다. 가능한 경우, 한계, 코 안 흉터 교정 사례까지 원장 사례로 정리했습니다.</description>
+  </item>
   <item>
     <title>쌍커풀 자연유착법 — 매몰법, 절개법, 부분절개 중 무엇을 고를까</title>
     <link>https://journal.rococops.com/guide/double-eyelid-natural-adhesion/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>콧구멍성형</category>
     <description>절개 없이 필러나 실로 콧구멍을 내리는 비공내리기 시술을 받고 오시는 분들이 늘고 있습니다. 유지 기간, 코끝 필러의 위험, 나중에 정식 수술을 할 때 방해가 되는 이유를 설명합니다.</description>
-  </item>
-  <item>
-    <title>늑연골 코성형 뾰족코·피노키오코, 낮추는 재수술</title>
-    <link>https://journal.rococops.com/guide/rib-cartilage-pinocchio/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/rib-cartilage-pinocchio/</guid>
-    <pubDate>Mon, 16 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>코성형</category>
-    <description>늑연골 코성형으로 코끝을 아주 높게 세운 뾰족코, 피노키오코를 낮추려는 분이 늘고 있습니다. 높은 코끝이 비치게 되는 이유, 기존 늑연골을 재활용해 낮추는 방법, 낮추면 달라지는 점을 정리했습니다.</description>
   </item>
 </channel>
 </rss>
