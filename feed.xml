@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>비중격연골 코성형, 코가 내려앉지 않으려면 — 남겨야 하는 L자 지지대 8~10mm</title>
+    <link>https://journal.rococops.com/guide/septal-cartilage-saddle-nose-lstrut/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/septal-cartilage-saddle-nose-lstrut/</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>코성형</category>
+    <description>비중격연골을 쓰는 코성형 후 코가 내려앉을까 걱정하는 분이 많습니다. 연골을 얼마나 자르는지가 아니라 어느 정도를 남기는지가 기준이고, 안장코가 생기는 이유와 가능성을 원장이 설명합니다.</description>
+  </item>
   <item>
     <title>내시경 이마거상술, 눈썹이 내려와 눈꺼풀이 처졌다면 — 쌍커풀만 하면 안 되는 이유</title>
     <link>https://journal.rococops.com/guide/endoscopic-forehead-lift-eyebrow-droop/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>코재수술</category>
     <description>메쉬나 메드포어로 코끝을 높인 뒤 코재수술을 하면 제거가 매우 어려운 경우가 있습니다. 비주 지지대와 비중격 연장 방식의 차이, 재수술 경험에서 본 문제점을 개인 견해로 정리했습니다.</description>
-  </item>
-  <item>
-    <title>광대축소술 최후방절골, 뒤에서 자를수록 많이 들어갈까</title>
-    <link>https://journal.rococops.com/guide/cheekbone-reduction-arch-osteotomy/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/cheekbone-reduction-arch-osteotomy/</guid>
-    <pubDate>Wed, 18 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>광대성형</category>
-    <description>광대축소술 상담에서 최후방절골을 하면 광대가 더 많이 들어가느냐는 질문을 받습니다. 아치를 너무 뒤에서 자르면 오히려 들어갈 공간이 줄어드는 이유와 뒷광대와의 관계를 설명합니다.</description>
   </item>
 </channel>
 </rss>
