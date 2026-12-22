@@ -61,6 +61,7 @@ const faqLd = {
     name: '로코코성형외과',
     url: 'https://journal.rococops.com',
     telephone: '+82-2-2135-2702',
+    areaServed: [{ '@type': 'AdministrativeArea', name: '서울특별시 강남구' }, { '@type': 'Place', name: '강남구 압구정' }, { '@type': 'Place', name: '강남구 신사동' }],
     address: {
       '@type': 'PostalAddress',
       streetAddress: '논현로 842 압구정빌딩 3층',
