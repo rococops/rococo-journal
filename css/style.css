@@ -2163,6 +2163,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .guide-callout p:last-child { margin-bottom: 0; }
 .guide-callout ul { margin: .25rem 0 0; }
 .guide-callout li { margin-bottom: .3rem; }
+/* 짧은 답 박스(가이드 맨 위, 본문 문장 그대로) */
+.guide-answer { margin: 0 0 2rem; padding: 1.1rem 1.35rem; background: #f4f7fb; border-left: 4px solid #2c4a6e; border-radius: 6px; }
+.guide-answer p { margin: 0 0 .4rem; line-height: 1.75; }
+.guide-answer p:last-child { margin-bottom: 0; }
+.guide-answer-label { font-size: .78rem; font-weight: 800; letter-spacing: .04em; color: #2c4a6e; }
+.guide-answer-q { font-weight: 800; color: var(--black); }
 .guide-table-wrap { margin: 1.75rem 0; overflow-x: auto; }
 .guide-table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.6; min-width: 420px; }
 .guide-table th, .guide-table td { padding: .65rem .8rem; border-bottom: 1px solid var(--gray-200); text-align: left; vertical-align: top; }

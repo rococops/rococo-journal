@@ -262,6 +262,31 @@ function faqFromBody(body) {
   return out;
 }
 
+// 짧은 답 박스(12/22 AI 노출 확대, 대표 "진행하자"): AI 노출 리포트 정보형 질문에 맞는 가이드 맨 위에 둔다.
+// 답 문장은 본문에 있는 문장을 그대로 옮긴 것만 쓴다. 본문에 없는 문장이 섞이면 박스를 아예 그리지 않는다
+const ANSWER_BOX = {
+  'alar-lowering-side-effects': { q: '비공내리기 부작용, 가장 많이 느끼는 것은?', a: ['코끝이 벙벙해 보이는 것 때문에 수술 후 불안해하시는 분이 1년에 2~3명 정도 계십니다.', '대부분은 붓기가 빠진 뒤 만족하시니, 3개월은 기다려 보시길 권합니다.'] },
+  'rib-cartilage-rhinoplasty-guide': { q: '늑연골 코성형 흉터는 얼마나 남나요?', a: ['절개는 대부분 약 2cm, 손가락 끝 한 마디 길이입니다.', '연골을 얻고 상처를 닫기까지 15분 정도 걸립니다.'] },
+  'contracted-nose-causes-and-correction': { q: '구축코 증상은?', a: ['구축코는 코 수술 후 시간이 지나면서 코끝이 위로 들려 올라가고 쪼그라드는 상태를 말합니다.', '흔히 "들창코가 됐다", "콧구멍이 너무 보인다"고 표현하시는 경우가 여기에 해당합니다.'] },
+  'rib-cartilage-recovery': { q: '늑연골 코성형 회복 기간과 붓기는?', a: ['회복 기간은 1주일 정도로 보고, 세안과 화장은 1주일부터 하시면 됩니다.', '수술 후 3개월이면 큰 붓기가 대부분 빠지고, 이후 잔붓기는 1년 6개월까지 계속 빠집니다.'] },
+  'alar-lowering-recovery': { q: '비공내리기 회복 기간은?', a: ['보통 2주 정도면 일상생활에 큰 지장이 없습니다.', '3개월이 지나면 큰 붓기가 빠지고 이식된 귀연골이 부드러워지면서 코끝 라인이 살아납니다.'] },
+  'revision-rhinoplasty-timing': { q: '코재수술은 언제 해도 되나요?', a: ['정해진 시기는 없다. 케이스마다 다르다.', '실제로는 코를 만져봐서 조직이 얼마나 부드러워졌는지로 판단하며, 이 기간은 6개월일 수도, 1년 이상 걸릴 수도 있습니다.'] },
+  'rib-cartilage-upturned-nose': { q: '코끝이 들렸는데 다시 내릴 수 있나요?', a: ['들린 코끝을 내리면 상처가 아무는 동안 원래대로 돌아가려는 힘이 매우 강하게 걸립니다.', '그래서 저는 자가늑연골로 코끝을 내리는 것을 권합니다.'] },
+  'alar-lowering-nostril-causes': { q: '콧구멍이 많이 보이면 어떤 수술을 하나요?', a: ['콧구멍을 가리고 싶어 비공내리기를 생각하고 오시는 분이 많지만, 콧구멍이 보이는 원인에 따라 맞는 수술이 다릅니다.', '두 가지 이상 원인이 함께 있는 경우도 많습니다.'] },
+  'revision-rhinoplasty-deviated': { q: '코수술 후 코가 휘었어요, 왜 그런가요?', a: ['가장 큰 원인은 잘못된 진단이라고 생각합니다.', '휜 바닥을 바로잡지 않고 코를 높이면, 높아진 만큼 더 휘어 보이게 됩니다.'] },
+  'revision-rhinoplasty-inflammation': { q: '코수술 후 염증이 생기면 어떻게 하나요?', a: ['코가 부으면 최대한 당일 수술받은 병원에 연락하고 방문하세요.', '초기에 대처하면 대부분 정상으로 돌아갑니다.'] },
+  'cheekbone-reduction-cheek-sagging': { q: '광대축소술 후 볼처짐은 왜 생기나요?', a: ['광대축소술 후 볼처짐은 45도 광대를 덮고 있던 살(연부조직)이 받쳐 주던 45도 광대뼈가 줄어들면서 중력에 의해 재배치되는 것입니다.', '옆광대만 넣는 15분 광대축소술에서는 볼처짐이 생기지 않습니다.'] },
+  'quick-cheekbone-recovery': { q: '광대축소술 회복 기간은?', a: ['옆광대만 넣는 15분 광대축소술은 대부분 2~3일이면 화장으로 가릴 수 있는 정도가 되고, 45도 광대까지 줄이는 변형15분 광대축소술은 1~2주가 걸립니다.', '기본 붓기는 3개월까지 빠지고, 미세한 잔붓기는 1년에서 1년 6개월까지 빠지면서 광대가 더 작아 보입니다.'] },
+};
+
+function answerBoxHtml(post) {
+  const box = ANSWER_BOX[post.slug];
+  if (!box) return '';
+  const plain = String(post.body || '').replace(/\*\*/g, '').replace(/\s+/g, ' ');
+  if (!box.a.every(s => plain.includes(s))) return '';
+  return `<div class="guide-answer"><p class="guide-answer-label">짧은 답</p><p class="guide-answer-q">${esc(box.q)}</p>${box.a.map(s => `<p>${esc(s)}</p>`).join('')}</div>`;
+}
+
 export function generateGuidePage(post, others = [], opts = {}) {
   const root = '../../';
   const nav = navHtml(root, 'guide');
@@ -343,6 +368,7 @@ ${HEADER(root, nav)}
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
+        ${answerBoxHtml(post)}
         ${renderBody(post.body, post.title)}
         ${sourcesHtml}
         ${lpBox}
