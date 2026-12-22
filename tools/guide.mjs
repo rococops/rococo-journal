@@ -242,6 +242,26 @@ const HEADER = (root, nav) => `<div class="gnb-overlay" id="gnbOverlay"></div>
 // ── 글 페이지 ──
 // post: { slug, title, metaTitle?, summary, keyword, tag, date, body, sources:[{title,url}] }
 // others: 사이드바에 보여줄 다른 가이드 글 목록 / opts.preview: 미리보기용(<base> 삽입)
+// FAQPage 스키마 시험(12/22 총괄 지시): 이 주소의 글에만 붙인다. 2주 비교 뒤 차이가 없으면 목록을 비운다
+const FAQ_SCHEMA_SLUGS = new Set(['contracted-nose-tip-lifted-after-revision', 'tip-cartilage-showing-keep-height']);
+
+// 본문의 '## 자주 묻는 질문' 칸에서 '### 질문' + 바로 아래 문단들을 뽑는다(다음 ##·### 전까지)
+function faqFromBody(body) {
+  const text = String(body || '').replace(/\r/g, '');
+  const start = text.search(/^## 자주 묻는 질문\s*$/m);
+  if (start < 0) return [];
+  const rest = text.slice(start).split('\n').slice(1).join('\n');
+  const end = rest.search(/^## /m);
+  const sec = end < 0 ? rest : rest.slice(0, end);
+  const out = [];
+  for (const part of sec.split(/^### /m).slice(1)) {
+    const [q, ...a] = part.split('\n');
+    const ans = a.join('\n').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).join(' ').replace(/\*\*/g, '');
+    if (q.trim() && ans) out.push({ q: q.trim(), a: ans });
+  }
+  return out;
+}
+
 export function generateGuidePage(post, others = [], opts = {}) {
   const root = '../../';
   const nav = navHtml(root, 'guide');
@@ -257,7 +277,9 @@ export function generateGuidePage(post, others = [], opts = {}) {
   const tag = post.tag || GUIDE.name;
   const titleJ = jsonStr(post.title), descJ = jsonStr(metaDesc);
 
-  const schema = `[{"@context":"https://schema.org","@type":"MedicalWebPage","headline":"${titleJ}","description":"${descJ}","url":"${canonical}","image":"${esc(ogImage)}","datePublished":"${date}","dateModified":"${date}","inLanguage":"ko-KR","author":{"@type":"Physician","name":"김상호","honorificPrefix":"원장","worksFor":{"@type":"MedicalBusiness","name":"로코코성형외과","url":"${SITE_BASE}"}},"publisher":{"@type":"MedicalBusiness","name":"로코코성형외과","url":"${SITE_BASE}"},"medicalAudience":{"@type":"MedicalAudience","audienceType":"Patient"},"specialty":"Plastic Surgery"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"${SITE_BASE}/"},{"@type":"ListItem","position":2,"name":"${GUIDE.name}","item":"${SITE_BASE}/${GUIDE.path}/"},{"@type":"ListItem","position":3,"name":"${titleJ}","item":"${canonical}"}]}]`;
+  const faq = FAQ_SCHEMA_SLUGS.has(post.slug) ? faqFromBody(post.body) : [];
+  const faqJ = faq.length ? `,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[${faq.map(f => `{"@type":"Question","name":"${jsonStr(f.q)}","acceptedAnswer":{"@type":"Answer","text":"${jsonStr(f.a)}"}}`).join(',')}]}` : '';
+  const schema = `[{"@context":"https://schema.org","@type":"MedicalWebPage","headline":"${titleJ}","description":"${descJ}","url":"${canonical}","image":"${esc(ogImage)}","datePublished":"${date}","dateModified":"${date}","inLanguage":"ko-KR","author":{"@type":"Physician","name":"김상호","honorificPrefix":"원장","worksFor":{"@type":"MedicalBusiness","name":"로코코성형외과","url":"${SITE_BASE}"}},"publisher":{"@type":"MedicalBusiness","name":"로코코성형외과","url":"${SITE_BASE}"},"medicalAudience":{"@type":"MedicalAudience","audienceType":"Patient"},"specialty":"Plastic Surgery"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"${SITE_BASE}/"},{"@type":"ListItem","position":2,"name":"${GUIDE.name}","item":"${SITE_BASE}/${GUIDE.path}/"},{"@type":"ListItem","position":3,"name":"${titleJ}","item":"${canonical}"}]}${faqJ}]`;
 
   const sources = (post.sources || []).filter(s => s && s.url);
   const sourcesHtml = sources.length
