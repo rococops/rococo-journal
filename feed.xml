@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>콧볼축소술은 콧볼 유형 네 가지에 따라 달라진다 — 비절개 방식을 단독으로 권하지 않는 이유</title>
+    <link>https://journal.rococops.com/guide/alar-base-reduction-types/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/alar-base-reduction-types/</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>콧구멍</category>
+    <description>콧볼축소술은 콧볼 바닥 폭과 콧구멍 크기에 따라 네 유형으로 나눠 수술법을 정합니다. 절제법과 비절개법의 차이, 비절개 콧볼축소를 지금은 단독으로 권하지 않는 이유를 정리했습니다.</description>
+  </item>
   <item>
     <title>트임 수술 중 앞트임·윗트임 — 과하게 열지 않고 몽고주름 밴드만 푸는 이유</title>
     <link>https://journal.rococops.com/guide/eye-incision-front-upper-canthoplasty/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>콧구멍성형</category>
     <description>메가덤이나 알로덤 같은 기증진피로 콧구멍을 내리는 비공내리기는 간단하지만 1년쯤 지나 원래대로 돌아오는 경우가 많습니다. 효과가 오래가지 않는 이유와 재수술이 어려워지는 문제를 설명합니다.</description>
-  </item>
-  <item>
-    <title>늑연골 코성형으로 갈라진 코끝 교정</title>
-    <link>https://journal.rococops.com/guide/rib-cartilage-bifid-tip/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/rib-cartilage-bifid-tip/</guid>
-    <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>코성형</category>
-    <description>코끝 날개연골이 너무 벌어져 있고 피부가 얇으면 코끝이 두 갈래로 갈라져 보입니다. 비중격을 쓸 수 없는 상태에서 늑연골 코성형으로 갈라진 코끝을 교정한 사례를 설명합니다.</description>
   </item>
 </channel>
 </rss>
