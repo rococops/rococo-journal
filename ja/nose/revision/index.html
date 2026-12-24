@@ -46,15 +46,62 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "inLanguage": "ja",
       "about": {
         "@type": "MedicalProcedure",
-        "name": "鼻の再手術"
+        "name": "鼻の再手術",
+        "description": "鼻整形のやり直しを考えている方へ。鼻の再手術は、以前の手術と今の鼻の状態によって方法が変わります。材料選びの基準、プロテーゼ除去との違い、拘縮鼻・上向きの鼻の修正例をキム・サンホ院長のコラムからまとめました。",
+        "url": "https://journal.rococops.com/ja/nose/revision/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "鼻"
       },
       "author": {
         "@type": "Physician",
-        "name": "Kim Sang-ho",
+        "name": "キム・サンホ",
+        "alternateName": [
+          "Kim Sang-ho",
+          "김상호"
+        ],
+        "jobTitle": "院長",
+        "medicalSpecialty": "PlasticSurgery",
+        "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
         "worksFor": {
-          "@type": "MedicalBusiness",
-          "name": "Rococo Plastic Surgery"
+          "@type": "MedicalClinic",
+          "name": "ロココ美容外科（韓国）",
+          "url": "https://journal.rococops.com/ja/",
+          "telephone": "+82-2-2135-2702",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "論峴路842 狎鴎亭ビル3F",
+            "addressLocality": "江南区",
+            "addressRegion": "ソウル",
+            "postalCode": "06025",
+            "addressCountry": "KR"
+          }
         }
+      },
+      "mainEntity": {
+        "@type": "MedicalProcedure",
+        "name": "鼻の再手術",
+        "description": "鼻整形のやり直しを考えている方へ。鼻の再手術は、以前の手術と今の鼻の状態によって方法が変わります。材料選びの基準、プロテーゼ除去との違い、拘縮鼻・上向きの鼻の修正例をキム・サンホ院長のコラムからまとめました。",
+        "url": "https://journal.rococops.com/ja/nose/revision/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "鼻"
+      },
+      "publisher": {
+        "@type": "MedicalClinic",
+        "name": "ロココ美容外科（韓国）",
+        "url": "https://journal.rococops.com/ja/",
+        "telephone": "+82-2-2135-2702",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "論峴路842 狎鴎亭ビル3F",
+          "addressLocality": "江南区",
+          "addressRegion": "ソウル",
+          "postalCode": "06025",
+          "addressCountry": "KR"
+        }
+      },
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "Patient"
       }
     },
     {

@@ -46,15 +46,62 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "inLanguage": "en",
       "about": {
         "@type": "MedicalProcedure",
-        "name": "Male Rhinoplasty"
+        "name": "Male Rhinoplasty",
+        "description": "Male rhinoplasty needs a different design: tip angle, glabella, a straight bridge, and tougher skin. Hump and crooked nose correction for men, by Dr. Kim Sang-ho.",
+        "url": "https://journal.rococops.com/en/nose/male/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "Nose"
       },
       "author": {
         "@type": "Physician",
         "name": "Kim Sang-ho",
+        "alternateName": [
+          "김상호"
+        ],
+        "jobTitle": "Director",
+        "medicalSpecialty": "PlasticSurgery",
+        "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
+        "honorificPrefix": "Dr.",
         "worksFor": {
-          "@type": "MedicalBusiness",
-          "name": "Rococo Plastic Surgery"
+          "@type": "MedicalClinic",
+          "name": "Rococo Plastic Surgery",
+          "url": "https://journal.rococops.com/en/",
+          "telephone": "+82-2-2135-2702",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "842 Nonhyeon-ro, 3F Apgujeong Building",
+            "addressLocality": "Gangnam-gu",
+            "addressRegion": "Seoul",
+            "postalCode": "06025",
+            "addressCountry": "KR"
+          }
         }
+      },
+      "mainEntity": {
+        "@type": "MedicalProcedure",
+        "name": "Male Rhinoplasty",
+        "description": "Male rhinoplasty needs a different design: tip angle, glabella, a straight bridge, and tougher skin. Hump and crooked nose correction for men, by Dr. Kim Sang-ho.",
+        "url": "https://journal.rococops.com/en/nose/male/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "Nose"
+      },
+      "publisher": {
+        "@type": "MedicalClinic",
+        "name": "Rococo Plastic Surgery",
+        "url": "https://journal.rococops.com/en/",
+        "telephone": "+82-2-2135-2702",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "842 Nonhyeon-ro, 3F Apgujeong Building",
+          "addressLocality": "Gangnam-gu",
+          "addressRegion": "Seoul",
+          "postalCode": "06025",
+          "addressCountry": "KR"
+        }
+      },
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "Patient"
       }
     },
     {

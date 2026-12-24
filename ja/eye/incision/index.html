@@ -46,15 +46,62 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "inLanguage": "ja",
       "about": {
         "@type": "MedicalProcedure",
-        "name": "目頭切開・目尻切開・たれ目形成"
+        "name": "目頭切開・目尻切開・たれ目形成",
+        "description": "目の切開手術は、目を大きくする方向によって目頭切開・目尻切開・たれ目形成に分かれます。目尻切開ができる目の基準（目尻の後ろの空間4mm）、再びくっつかないようにする手術方法、傷跡と回復をまとめました。",
+        "url": "https://journal.rococops.com/ja/eye/incision/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "まぶた"
       },
       "author": {
         "@type": "Physician",
-        "name": "Kim Sang-ho",
+        "name": "キム・サンホ",
+        "alternateName": [
+          "Kim Sang-ho",
+          "김상호"
+        ],
+        "jobTitle": "院長",
+        "medicalSpecialty": "PlasticSurgery",
+        "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
         "worksFor": {
-          "@type": "MedicalBusiness",
-          "name": "Rococo Plastic Surgery"
+          "@type": "MedicalClinic",
+          "name": "ロココ美容外科（韓国）",
+          "url": "https://journal.rococops.com/ja/",
+          "telephone": "+82-2-2135-2702",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "論峴路842 狎鴎亭ビル3F",
+            "addressLocality": "江南区",
+            "addressRegion": "ソウル",
+            "postalCode": "06025",
+            "addressCountry": "KR"
+          }
         }
+      },
+      "mainEntity": {
+        "@type": "MedicalProcedure",
+        "name": "目頭切開・目尻切開・たれ目形成",
+        "description": "目の切開手術は、目を大きくする方向によって目頭切開・目尻切開・たれ目形成に分かれます。目尻切開ができる目の基準（目尻の後ろの空間4mm）、再びくっつかないようにする手術方法、傷跡と回復をまとめました。",
+        "url": "https://journal.rococops.com/ja/eye/incision/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "まぶた"
+      },
+      "publisher": {
+        "@type": "MedicalClinic",
+        "name": "ロココ美容外科（韓国）",
+        "url": "https://journal.rococops.com/ja/",
+        "telephone": "+82-2-2135-2702",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "論峴路842 狎鴎亭ビル3F",
+          "addressLocality": "江南区",
+          "addressRegion": "ソウル",
+          "postalCode": "06025",
+          "addressCountry": "KR"
+        }
+      },
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "Patient"
       }
     },
     {

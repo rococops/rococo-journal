@@ -46,15 +46,62 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "inLanguage": "ja",
       "about": {
         "@type": "MedicalProcedure",
-        "name": "鷲鼻の手術"
+        "name": "鷲鼻の手術",
+        "description": "鷲鼻（ワシ鼻）はなぜできるのか、プロテーゼを使わない修正方法、鼻の状態によってプロテーゼが必要になる場合、よくある質問を、韓国・ソウルのキム・サンホ院長のコラムからまとめました。",
+        "url": "https://journal.rococops.com/ja/nose/hump/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "鼻"
       },
       "author": {
         "@type": "Physician",
-        "name": "Kim Sang-ho",
+        "name": "キム・サンホ",
+        "alternateName": [
+          "Kim Sang-ho",
+          "김상호"
+        ],
+        "jobTitle": "院長",
+        "medicalSpecialty": "PlasticSurgery",
+        "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
         "worksFor": {
-          "@type": "MedicalBusiness",
-          "name": "Rococo Plastic Surgery"
+          "@type": "MedicalClinic",
+          "name": "ロココ美容外科（韓国）",
+          "url": "https://journal.rococops.com/ja/",
+          "telephone": "+82-2-2135-2702",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "論峴路842 狎鴎亭ビル3F",
+            "addressLocality": "江南区",
+            "addressRegion": "ソウル",
+            "postalCode": "06025",
+            "addressCountry": "KR"
+          }
         }
+      },
+      "mainEntity": {
+        "@type": "MedicalProcedure",
+        "name": "鷲鼻の手術",
+        "description": "鷲鼻（ワシ鼻）はなぜできるのか、プロテーゼを使わない修正方法、鼻の状態によってプロテーゼが必要になる場合、よくある質問を、韓国・ソウルのキム・サンホ院長のコラムからまとめました。",
+        "url": "https://journal.rococops.com/ja/nose/hump/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "鼻"
+      },
+      "publisher": {
+        "@type": "MedicalClinic",
+        "name": "ロココ美容外科（韓国）",
+        "url": "https://journal.rococops.com/ja/",
+        "telephone": "+82-2-2135-2702",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "論峴路842 狎鴎亭ビル3F",
+          "addressLocality": "江南区",
+          "addressRegion": "ソウル",
+          "postalCode": "06025",
+          "addressCountry": "KR"
+        }
+      },
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "Patient"
       }
     },
     {

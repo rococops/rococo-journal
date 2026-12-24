@@ -46,15 +46,62 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "inLanguage": "ja",
       "about": {
         "@type": "MedicalProcedure",
-        "name": "顎プロテーゼ（顎なし・あご先の後退の手術）"
+        "name": "顎プロテーゼ（顎なし・あご先の後退の手術）",
+        "description": "顎なしは、あご先が十分に前に出ず後ろにある状態で、口が出て見え、顔のバランスが崩れて見えます。静脈麻酔・口の中の切開で行う手術の方法、プロテーゼの固定、回復と術前術後をまとめました。",
+        "url": "https://journal.rococops.com/ja/anti-aging/chin/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "顔"
       },
       "author": {
         "@type": "Physician",
-        "name": "Kim Sang-ho",
+        "name": "キム・サンホ",
+        "alternateName": [
+          "Kim Sang-ho",
+          "김상호"
+        ],
+        "jobTitle": "院長",
+        "medicalSpecialty": "PlasticSurgery",
+        "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
         "worksFor": {
-          "@type": "MedicalBusiness",
-          "name": "Rococo Plastic Surgery"
+          "@type": "MedicalClinic",
+          "name": "ロココ美容外科（韓国）",
+          "url": "https://journal.rococops.com/ja/",
+          "telephone": "+82-2-2135-2702",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "論峴路842 狎鴎亭ビル3F",
+            "addressLocality": "江南区",
+            "addressRegion": "ソウル",
+            "postalCode": "06025",
+            "addressCountry": "KR"
+          }
         }
+      },
+      "mainEntity": {
+        "@type": "MedicalProcedure",
+        "name": "顎プロテーゼ（顎なし・あご先の後退の手術）",
+        "description": "顎なしは、あご先が十分に前に出ず後ろにある状態で、口が出て見え、顔のバランスが崩れて見えます。静脈麻酔・口の中の切開で行う手術の方法、プロテーゼの固定、回復と術前術後をまとめました。",
+        "url": "https://journal.rococops.com/ja/anti-aging/chin/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "顔"
+      },
+      "publisher": {
+        "@type": "MedicalClinic",
+        "name": "ロココ美容外科（韓国）",
+        "url": "https://journal.rococops.com/ja/",
+        "telephone": "+82-2-2135-2702",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "論峴路842 狎鴎亭ビル3F",
+          "addressLocality": "江南区",
+          "addressRegion": "ソウル",
+          "postalCode": "06025",
+          "addressCountry": "KR"
+        }
+      },
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "Patient"
       }
     },
     {

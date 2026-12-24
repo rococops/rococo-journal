@@ -12,6 +12,7 @@
 import sys, os, re, json, glob, html
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n_schema
 from build_landing import ICONS, COUNTUP_JS, _svg  # 수술 단계 아이콘·숫자 카운트업은 한국어 페이지와 공용
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -215,11 +216,7 @@ def render(lang, key):
     alts = [('ko', f'{SITE}/{page}/')] + [(l, f'{SITE}/{l}/{page}/') for l in available_langs(key)]
     hreflang = ''.join(f'<link rel="alternate" hreflang="{l}" href="{u}">\n' for l, u in alts)
     hreflang += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{page}/">\n'
-    ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "MedicalWebPage", "name": t['seo']['title'], "description": t['seo']['description'], "url": url, "inLanguage": lang,
-         "about": {"@type": "MedicalProcedure", "name": t['seo']['h1']},
-         "author": {"@type": "Physician", "name": "Kim Sang-ho", "worksFor": {"@type": "MedicalBusiness", "name": "Rococo Plastic Surgery"}}},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}} for q in t['faq']]}]}
+    ld = i18n_schema.page_ld(lang, page, t, url)  # 시술 설명·의사·병원까지 (tools/i18n_schema.py)
     ko_raw = open(os.path.join(BASE, page, 'index.html'), encoding='utf-8-sig').read()
     analytics = ko_raw[ko_raw.index('<head>') + len('<head>'):ko_raw.index('<meta charset')]
     switch_links = ''.join(

@@ -38,12 +38,31 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
+  "@type": "MedicalClinic",
   "name": "ロココ美容外科（韓国）",
-  "alternateName": ["ロココ美容外科", "韓国・ロココ美容外科", "ロココ整形外科", "로코코성형외과", "Rococo Plastic Surgery"],
+  "alternateName": [
+    "ロココ美容外科",
+    "韓国・ロココ美容外科",
+    "ロココ整形外科",
+    "로코코성형외과",
+    "Rococo Plastic Surgery"
+  ],
   "url": "https://journal.rococops.com/ja/",
   "telephone": "+82-2-2135-2702",
-  "areaServed": [{"@type": "AdministrativeArea", "name": "ソウル江南区"}, {"@type": "Place", "name": "江南区 狎鴎亭"}, {"@type": "Place", "name": "江南区 新沙洞"}],
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "ソウル江南区"
+    },
+    {
+      "@type": "Place",
+      "name": "江南区 狎鴎亭"
+    },
+    {
+      "@type": "Place",
+      "name": "江南区 新沙洞"
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "論峴路842 狎鴎亭ビル3F",
@@ -52,8 +71,163 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
     "postalCode": "06025",
     "addressCountry": "KR"
   },
-  "medicalSpecialty": "Plastic Surgery",
-  "inLanguage": "ja"
+  "medicalSpecialty": "PlasticSurgery",
+  "inLanguage": "ja",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.5241,
+    "longitude": 127.0287
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "16:00"
+    }
+  ],
+  "physician": {
+    "@type": "Physician",
+    "name": "キム・サンホ",
+    "alternateName": [
+      "Kim Sang-ho",
+      "김상호"
+    ],
+    "jobTitle": "院長",
+    "medicalSpecialty": "PlasticSurgery",
+    "image": "https://journal.rococops.com/images/about/doctor-1.jpg"
+  },
+  "founder": {
+    "@type": "Physician",
+    "name": "キム・サンホ",
+    "alternateName": [
+      "Kim Sang-ho",
+      "김상호"
+    ],
+    "jobTitle": "院長",
+    "medicalSpecialty": "PlasticSurgery",
+    "image": "https://journal.rococops.com/images/about/doctor-1.jpg"
+  },
+  "availableService": [
+    {
+      "@type": "MedicalProcedure",
+      "name": "顎プロテーゼ（顎なし・あご先の後退の手術）",
+      "url": "https://journal.rococops.com/ja/anti-aging/chin/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "15分頬骨縮小術（クイック頬骨）",
+      "url": "https://journal.rococops.com/ja/cheekbone/quick/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "後ろ頬骨（頬骨弓後方）縮小術",
+      "url": "https://journal.rococops.com/ja/cheekbone/rear/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "頬骨の再手術",
+      "url": "https://journal.rococops.com/ja/cheekbone/revision/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "眼瞼下垂矯正（目つき矯正）",
+      "url": "https://journal.rococops.com/ja/eye/correction/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "埋没法二重（自然癒着法）",
+      "url": "https://journal.rococops.com/ja/eye/double/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "目頭切開・目尻切開・たれ目形成",
+      "url": "https://journal.rococops.com/ja/eye/incision/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "内視鏡下額リフト",
+      "url": "https://journal.rococops.com/ja/forehead/endoscopic/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "団子鼻の手術",
+      "url": "https://journal.rococops.com/ja/nose/bulbous/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鼻柱下降術・鼻柱挙上術",
+      "url": "https://journal.rococops.com/ja/nose/columella/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鷲鼻の手術",
+      "url": "https://journal.rococops.com/ja/nose/hump/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "男性の鼻整形",
+      "url": "https://journal.rococops.com/ja/nose/male/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鼻の骨切り術",
+      "url": "https://journal.rococops.com/ja/nose/osteotomy/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鼻の再手術",
+      "url": "https://journal.rococops.com/ja/nose/revision/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鼻炎手術（鼻づまりの手術）",
+      "url": "https://journal.rococops.com/ja/nose/rhinitis/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "自家肋軟骨の鼻整形",
+      "url": "https://journal.rococops.com/ja/nose/rib-cartilage/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "クローズ法鼻整形（傷跡の残らない鼻整形）",
+      "url": "https://journal.rococops.com/ja/nose/scarless/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鼻中隔軟骨による鼻整形",
+      "url": "https://journal.rococops.com/ja/nose/septal/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "小鼻縮小術",
+      "url": "https://journal.rococops.com/ja/nostril/alar-base/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "鼻孔縁下降術（小鼻下げ）",
+      "url": "https://journal.rococops.com/ja/nostril/alar-lowering/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "小鼻挙上術",
+      "url": "https://journal.rococops.com/ja/nostril/alar-raising/"
+    }
+  ],
+  "image": "https://journal.rococops.com/images/about/interior/01-lobby.webp"
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

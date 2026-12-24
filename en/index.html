@@ -38,12 +38,25 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
+  "@type": "MedicalClinic",
   "name": "Rococo Plastic Surgery",
   "alternateName": "로코코성형외과",
   "url": "https://journal.rococops.com/en/",
   "telephone": "+82-2-2135-2702",
-  "areaServed": [{"@type": "AdministrativeArea", "name": "Gangnam-gu, Seoul"}, {"@type": "Place", "name": "Apgujeong, Gangnam"}, {"@type": "Place", "name": "Sinsa-dong, Gangnam"}],
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Gangnam-gu, Seoul"
+    },
+    {
+      "@type": "Place",
+      "name": "Apgujeong, Gangnam"
+    },
+    {
+      "@type": "Place",
+      "name": "Sinsa-dong, Gangnam"
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "842 Nonhyeon-ro, 3F Apgujeong Building",
@@ -58,18 +71,158 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
     "longitude": 127.0287
   },
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "16:00"
+    }
   ],
-  "medicalSpecialty": "Plastic Surgery",
+  "medicalSpecialty": "PlasticSurgery",
   "physician": {
     "@type": "Physician",
     "name": "Kim Sang-ho",
-    "honorificPrefix": "Dr.",
-    "medicalSpecialty": "Plastic Surgery"
+    "alternateName": [
+      "김상호"
+    ],
+    "jobTitle": "Director",
+    "medicalSpecialty": "PlasticSurgery",
+    "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
+    "honorificPrefix": "Dr."
   },
   "priceRange": "$$$$",
-  "inLanguage": "en"
+  "inLanguage": "en",
+  "founder": {
+    "@type": "Physician",
+    "name": "Kim Sang-ho",
+    "alternateName": [
+      "김상호"
+    ],
+    "jobTitle": "Director",
+    "medicalSpecialty": "PlasticSurgery",
+    "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
+    "honorificPrefix": "Dr."
+  },
+  "availableService": [
+    {
+      "@type": "MedicalProcedure",
+      "name": "Chin Augmentation (Weak Chin Surgery)",
+      "url": "https://journal.rococops.com/en/anti-aging/chin/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Quick Cheekbone Reduction (15-Minute Cheekbone Reduction)",
+      "url": "https://journal.rococops.com/en/cheekbone/quick/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Rear Cheekbone Reduction",
+      "url": "https://journal.rococops.com/en/cheekbone/rear/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Revision Cheekbone Surgery",
+      "url": "https://journal.rococops.com/en/cheekbone/revision/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Ptosis Correction (Eye-Opening Correction)",
+      "url": "https://journal.rococops.com/en/eye/correction/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Double Eyelid Surgery: Natural Adhesion (Buried Suture) Method",
+      "url": "https://journal.rococops.com/en/eye/double/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Canthoplasty (Eye-Widening Surgery)",
+      "url": "https://journal.rococops.com/en/eye/incision/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Endoscopic Forehead Lift (Brow Lift)",
+      "url": "https://journal.rococops.com/en/forehead/endoscopic/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Bulbous Nose Surgery",
+      "url": "https://journal.rococops.com/en/nose/bulbous/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Columella Lowering & Lifting",
+      "url": "https://journal.rococops.com/en/nose/columella/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Hump Nose Surgery",
+      "url": "https://journal.rococops.com/en/nose/hump/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Male Rhinoplasty",
+      "url": "https://journal.rococops.com/en/nose/male/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Nasal Osteotomy",
+      "url": "https://journal.rococops.com/en/nose/osteotomy/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Revision Rhinoplasty",
+      "url": "https://journal.rococops.com/en/nose/revision/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Rhinitis Surgery (Nasal Airway Surgery)",
+      "url": "https://journal.rococops.com/en/nose/rhinitis/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Autologous Rib Cartilage Rhinoplasty",
+      "url": "https://journal.rococops.com/en/nose/rib-cartilage/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Closed Rhinoplasty (Scarless Rhinoplasty)",
+      "url": "https://journal.rococops.com/en/nose/scarless/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Septal Cartilage Rhinoplasty",
+      "url": "https://journal.rococops.com/en/nose/septal/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Alar Base Reduction",
+      "url": "https://journal.rococops.com/en/nostril/alar-base/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Alar Rim Lowering",
+      "url": "https://journal.rococops.com/en/nostril/alar-lowering/"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Alar Rim Lifting",
+      "url": "https://journal.rococops.com/en/nostril/alar-raising/"
+    }
+  ],
+  "image": "https://journal.rococops.com/images/about/interior/01-lobby.webp"
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

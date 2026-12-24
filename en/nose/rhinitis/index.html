@@ -46,15 +46,62 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "inLanguage": "en",
       "about": {
         "@type": "MedicalProcedure",
-        "name": "Rhinitis Surgery (Nasal Airway Surgery)"
+        "name": "Rhinitis Surgery (Nasal Airway Surgery)",
+        "description": "\"Rhinitis surgery\" widens an airway narrowed by the septum or inferior turbinates. Turbinate reduction, combining it with rhinoplasty, and recovery, with endoscopic photos.",
+        "url": "https://journal.rococops.com/en/nose/rhinitis/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "Nose"
       },
       "author": {
         "@type": "Physician",
         "name": "Kim Sang-ho",
+        "alternateName": [
+          "김상호"
+        ],
+        "jobTitle": "Director",
+        "medicalSpecialty": "PlasticSurgery",
+        "image": "https://journal.rococops.com/images/about/doctor-1.jpg",
+        "honorificPrefix": "Dr.",
         "worksFor": {
-          "@type": "MedicalBusiness",
-          "name": "Rococo Plastic Surgery"
+          "@type": "MedicalClinic",
+          "name": "Rococo Plastic Surgery",
+          "url": "https://journal.rococops.com/en/",
+          "telephone": "+82-2-2135-2702",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "842 Nonhyeon-ro, 3F Apgujeong Building",
+            "addressLocality": "Gangnam-gu",
+            "addressRegion": "Seoul",
+            "postalCode": "06025",
+            "addressCountry": "KR"
+          }
         }
+      },
+      "mainEntity": {
+        "@type": "MedicalProcedure",
+        "name": "Rhinitis Surgery (Nasal Airway Surgery)",
+        "description": "\"Rhinitis surgery\" widens an airway narrowed by the septum or inferior turbinates. Turbinate reduction, combining it with rhinoplasty, and recovery, with endoscopic photos.",
+        "url": "https://journal.rococops.com/en/nose/rhinitis/",
+        "procedureType": "https://schema.org/SurgicalProcedure",
+        "bodyLocation": "Nose"
+      },
+      "publisher": {
+        "@type": "MedicalClinic",
+        "name": "Rococo Plastic Surgery",
+        "url": "https://journal.rococops.com/en/",
+        "telephone": "+82-2-2135-2702",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "842 Nonhyeon-ro, 3F Apgujeong Building",
+          "addressLocality": "Gangnam-gu",
+          "addressRegion": "Seoul",
+          "postalCode": "06025",
+          "addressCountry": "KR"
+        }
+      },
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "Patient"
       }
     },
     {
