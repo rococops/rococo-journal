@@ -85,7 +85,7 @@ def check_page(path, lang, kind):
     if kind in ('시술', 'FAQ') or (kind == '홈' and 'id="faq"' in s):  # 화면에 질문·답이 있는 곳만
         r['구조화: FAQPage'] = bool(acc.get('FAQPage'))
     if kind in ('시술', '가이드', '홈', '의사', 'FAQ'):
-        r['본문 분량'] = n >= (400 if lang == 'en' else 1200)
+        r['본문 분량'] = n >= {'en': 400, 'zh': 1000}.get(lang, 1200)  # 중국어는 같은 내용도 한국어보다 짧다
     if kind == 'FAQ':
         r['질문형 소제목 2개+'] = len(qs) >= 2
     if kind == '시술':
@@ -102,7 +102,7 @@ def check_page(path, lang, kind):
 def pages():
     out = []  # (lang, kind, path)
     proc_keys = sorted({os.path.relpath(dp, os.path.join(ROOT, 'en')).replace('\\', '/')
-                        for dp, ds, fs in os.walk(os.path.join(ROOT, 'en')) if 'index.html' in fs and dp != os.path.join(ROOT, 'en')})
+                        for dp, ds, fs in os.walk(os.path.join(ROOT, 'en')) if 'index.html' in fs and dp != os.path.join(ROOT, 'en') and not os.path.relpath(dp, os.path.join(ROOT, 'en')).startswith('about')})
     for lang in LANGS:
         pre = '' if lang == 'ko' else f'{lang}/'
         out.append((lang, '홈', f'{pre}index.html'))

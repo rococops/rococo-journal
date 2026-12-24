@@ -14,16 +14,31 @@
     <loc>https://journal.rococops.com/about/</loc>
     <lastmod>2026-06-15</lastmod>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/about/faq/</loc>
     <lastmod>2026-06-15</lastmod>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/faq/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/about/location/</loc>
     <lastmod>2026-06-15</lastmod>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/location/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/about/philosophy/</loc>
@@ -1609,5 +1624,100 @@
     <loc>https://journal.rococops.com/guide/cheekbone-reoperation-two-months-regret/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/guide/rib-cartilage-reuse-dermis/</loc>
+    <lastmod>2026-11-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/en/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/en/about/faq/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/faq/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/en/about/location/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/location/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/ja/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/ja/about/faq/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/faq/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/ja/about/location/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/location/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/zh/about/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/zh/about/faq/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/faq/"/>
+  </url>
+  <url>
+    <loc>https://journal.rococops.com/zh/about/location/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/about/location/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/about/location/"/>
   </url>
 </urlset>
