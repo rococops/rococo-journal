@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://journal.rococops.com/</loc>
     <lastmod>2026-06-15</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/about/</loc>
@@ -44,6 +49,11 @@
     <loc>https://journal.rococops.com/anti-aging/chin/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/anti-aging/chin/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/anti-aging/chin/reviews/</loc>
@@ -114,6 +124,11 @@
     <loc>https://journal.rococops.com/cheekbone/quick/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/quick/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/cheekbone/quick/reviews/</loc>
@@ -124,11 +139,21 @@
     <loc>https://journal.rococops.com/cheekbone/rear/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/rear/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/cheekbone/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/cheekbone/revision/reviews/</loc>
@@ -159,6 +184,11 @@
     <loc>https://journal.rococops.com/eye/correction/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/correction/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/eye/correction/reviews/</loc>
@@ -169,6 +199,11 @@
     <loc>https://journal.rococops.com/eye/double/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/double/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/eye/double/reviews/</loc>
@@ -184,6 +219,11 @@
     <loc>https://journal.rococops.com/eye/incision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/incision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/eye/incision/reviews/</loc>
@@ -209,6 +249,11 @@
     <loc>https://journal.rococops.com/forehead/endoscopic/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/forehead/endoscopic/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/forehead/endoscopic/reviews/</loc>
@@ -229,6 +274,11 @@
     <loc>https://journal.rococops.com/nose/bulbous/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/bulbous/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/bulbous/reviews/</loc>
@@ -249,6 +299,11 @@
     <loc>https://journal.rococops.com/nose/columella/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/columella/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/columella/reviews/</loc>
@@ -264,6 +319,11 @@
     <loc>https://journal.rococops.com/nose/hump/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/hump/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/hump/reviews/</loc>
@@ -279,6 +339,11 @@
     <loc>https://journal.rococops.com/nose/male/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/male/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/male/reviews/</loc>
@@ -289,6 +354,11 @@
     <loc>https://journal.rococops.com/nose/osteotomy/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/osteotomy/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/osteotomy/reviews/</loc>
@@ -299,6 +369,11 @@
     <loc>https://journal.rococops.com/nose/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/revision/reviews/</loc>
@@ -309,6 +384,11 @@
     <loc>https://journal.rococops.com/nose/rhinitis/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rhinitis/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/rhinitis/reviews/</loc>
@@ -319,6 +399,11 @@
     <loc>https://journal.rococops.com/nose/rib-cartilage/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rib-cartilage/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/rib-cartilage/reviews/</loc>
@@ -329,6 +414,11 @@
     <loc>https://journal.rococops.com/nose/scarless/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/scarless/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/scarless/reviews/</loc>
@@ -339,6 +429,11 @@
     <loc>https://journal.rococops.com/nose/septal/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/septal/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nose/septal/reviews/</loc>
@@ -354,6 +449,11 @@
     <loc>https://journal.rococops.com/nostril/alar-base/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-base/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nostril/alar-base/reviews/</loc>
@@ -364,6 +464,11 @@
     <loc>https://journal.rococops.com/nostril/alar-lowering/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-lowering/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nostril/alar-lowering/reviews/</loc>
@@ -374,6 +479,11 @@
     <loc>https://journal.rococops.com/nostril/alar-raising/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-raising/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/nostril/alar-raising/reviews/</loc>
@@ -504,331 +614,661 @@
     <loc>https://journal.rococops.com/en/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/hump/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/hump/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/anti-aging/chin/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/anti-aging/chin/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/cheekbone/quick/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/quick/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/cheekbone/rear/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/rear/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/cheekbone/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/eye/correction/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/correction/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/eye/double/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/double/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/eye/incision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/incision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/forehead/endoscopic/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/forehead/endoscopic/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/bulbous/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/bulbous/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/columella/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/columella/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/male/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/male/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/osteotomy/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/osteotomy/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/rhinitis/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rhinitis/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/rib-cartilage/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rib-cartilage/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/scarless/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/scarless/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nose/septal/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/septal/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nostril/alar-base/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-base/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nostril/alar-lowering/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-lowering/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/en/nostril/alar-raising/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-raising/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/anti-aging/chin/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/anti-aging/chin/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/cheekbone/quick/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/quick/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/cheekbone/rear/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/rear/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/cheekbone/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/eye/correction/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/correction/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/eye/double/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/double/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/eye/incision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/incision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/forehead/endoscopic/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/forehead/endoscopic/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/bulbous/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/bulbous/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/columella/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/columella/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/hump/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/hump/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/male/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/male/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/osteotomy/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/osteotomy/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/rhinitis/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rhinitis/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/rib-cartilage/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rib-cartilage/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/scarless/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/scarless/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nose/septal/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/septal/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nostril/alar-base/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-base/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nostril/alar-lowering/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-lowering/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/ja/nostril/alar-raising/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-raising/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/anti-aging/chin/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/anti-aging/chin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/anti-aging/chin/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/cheekbone/quick/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/quick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/quick/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/cheekbone/rear/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/rear/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/rear/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/cheekbone/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/cheekbone/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/cheekbone/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/eye/correction/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/correction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/correction/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/eye/double/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/double/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/double/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/eye/incision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/eye/incision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/eye/incision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/forehead/endoscopic/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/forehead/endoscopic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/forehead/endoscopic/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/bulbous/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/bulbous/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/bulbous/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/columella/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/columella/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/columella/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/hump/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/hump/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/hump/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/male/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/male/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/male/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/osteotomy/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/osteotomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/osteotomy/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/revision/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/revision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/revision/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/rhinitis/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rhinitis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rhinitis/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/rib-cartilage/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/rib-cartilage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/rib-cartilage/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/scarless/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/scarless/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/scarless/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nose/septal/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nose/septal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nose/septal/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nostril/alar-base/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-base/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-base/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nostril/alar-lowering/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-lowering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-lowering/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/zh/nostril/alar-raising/</loc>
     <lastmod>2026-10-20</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://journal.rococops.com/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://journal.rococops.com/en/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://journal.rococops.com/ja/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://journal.rococops.com/zh/nostril/alar-raising/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://journal.rococops.com/nostril/alar-raising/"/>
   </url>
   <url>
     <loc>https://journal.rococops.com/guide/alar-lowering-bigger-tip/</loc>

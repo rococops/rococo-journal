@@ -234,6 +234,7 @@ def render(lang, key):
 <meta property="og:title" content="{e(t["seo"]["h1"])} | Rococo Plastic Surgery">
 <meta property="og:description" content="{e(t["seo"]["description"])}">
 <meta property="og:image" content="{e(og_img)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="로코코성형외과 저널">

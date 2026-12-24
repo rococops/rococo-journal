@@ -222,9 +222,12 @@ function generatePage({title, metaTitle, description, metaDescription, ogImage, 
 <meta property="og:title" content="${esc(metaTitle)}">
 <meta property="og:description" content="${esc(metaDesc)}">
 <meta property="og:image" content="${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="${ogUrl}">
 <meta property="og:type" content="article">
 <link rel="canonical" href="${ogUrl}">
+<link rel="alternate" hreflang="ko" href="${ogUrl}">
+<link rel="alternate" hreflang="x-default" href="${ogUrl}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script type="application/ld+json">

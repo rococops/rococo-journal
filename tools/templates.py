@@ -205,10 +205,13 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {{
 <meta property="og:title" content="{meta_title}">
 <meta property="og:description" content="{description}">
 <meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{og_url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="로코코성형외과 저널">
 <link rel="canonical" href="{canonical_url}">
+<link rel="alternate" hreflang="ko" href="{canonical_url}">
+<link rel="alternate" hreflang="x-default" href="{canonical_url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script type="application/ld+json">
@@ -386,10 +389,13 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {{
 <meta property="og:title" content="{sub_name} | 로코코성형외과 저널">
 <meta property="og:description" content="{description}">
 <meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{og_url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="로코코성형외과 저널">
 <link rel="canonical" href="{og_url}">
+<link rel="alternate" hreflang="ko" href="{og_url}">
+<link rel="alternate" hreflang="x-default" href="{og_url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" rel="stylesheet">
@@ -556,10 +562,13 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {{
 <meta property="og:title" content="전체 케이스 | 로코코성형외과 저널">
 <meta property="og:description" content="{description}">
 <meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{og_url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="로코코성형외과 저널">
 <link rel="canonical" href="{og_url}">
+<link rel="alternate" hreflang="ko" href="{og_url}">
+<link rel="alternate" hreflang="x-default" href="{og_url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" rel="stylesheet">

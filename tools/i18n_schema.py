@@ -19,6 +19,9 @@ BODY = {  # 페이지 경로 첫 부분 → 부위
 }
 
 
+HOME_NAME = {'en': 'Home', 'ja': 'ホーム', 'zh': '首页'}
+
+
 def credential(lang):
     c = CRED.get(lang, CRED['en'])
     return {"@type": "EducationalOccupationalCredential", "name": c, "credentialCategory": c}
@@ -68,6 +71,9 @@ def page_ld(lang, page, t, url):
          "mainEntity": procedure(lang, page, t['seo']['h1'], t['seo']['description'], url),
          "author": physician(lang), "publisher": clinic(lang),
          "medicalAudience": {"@type": "MedicalAudience", "audienceType": "Patient"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": HOME_NAME.get(lang, "Home"), "item": f"{SITE}/{lang}/"},
+            {"@type": "ListItem", "position": 2, "name": t['seo']['h1'], "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}} for q in t['faq']]}]}
 
 

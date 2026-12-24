@@ -199,10 +199,13 @@ ${preview ? `<base href="${canonical}">\n` : ''}<meta charset="UTF-8">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(ogImage)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="로코코성형외과 저널">
 <link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="ko" href="${canonical}">
+<link rel="alternate" hreflang="x-default" href="${canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script type="application/ld+json">

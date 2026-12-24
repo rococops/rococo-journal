@@ -26,7 +26,7 @@ HEAD = """# 로코코 저널 (ROCOCO Journal)
 > 로코코성형외과 김상호 원장(성형외과 전문의)이 직접 집필하는 성형외과 저널. 코성형, 코재수술, 자가늑연골 코성형, 비공내리기(콧구멍성형)를 중심으로 시술별 대표 페이지와 성형 가이드, 실제 수술 케이스를 수록합니다. 그 밖에 광대성형, 눈성형, 이마성형, 동안성형 페이지도 있습니다.
 
 - 사이트: https://journal.rococops.com (한국어, 일부 영어·일본어·중국어)
-- 저자: 김상호 (Kim Sang-ho), 로코코성형외과 원장, 성형외과 전문의 — 서울 압구정
+- 저자: 김상호 (Kim Sang-ho), 로코코성형외과 원장, 성형외과 전문의 — 서울 강남구 압구정(신사동), 압구정역 3번 출구
 - AI 크롤러: 허용. 인용 시 "로코코 저널 (journal.rococops.com)"으로 출처 표기
 - 개별 수술 케이스 원문은 병원 홈페이지(rococops.com)가 원본입니다
 """
@@ -84,6 +84,94 @@ def main():
     if text != old:
         open(path, 'w', encoding='utf-8', newline='').write(text)
     print('llms.txt: %d줄, %.1fKB%s' % (text.count('\n'), len(text.encode('utf-8')) / 1024, '' if text != old else ' (변경 없음)'))
+    build_full(paths, posts)
+    for code, _ in LANGS:
+        build_lang(code)
+
+
+# ── 12/24 추가: llms-full.txt(본문 전체)·언어별 llms.txt ──
+LANG_HEAD = {
+    'en': """# ROCOCO Journal (English)
+
+> Articles by Dr. Kim Sang-ho, a board-certified plastic surgery specialist and director of Rococo Plastic Surgery in Gangnam-gu (Apgujeong), Seoul. Rhinoplasty, revision rhinoplasty, autologous rib cartilage rhinoplasty, alar rim lowering (nostril surgery), cheekbone, eye, forehead and anti-aging surgery.
+
+- Clinic: Rococo Plastic Surgery, 3F Apgujeong Building, 842 Nonhyeon-ro (Sinsa-dong 599), Gangnam-gu, Seoul. Apgujeong Station exit 3. +82-2-2135-2702
+- Hours: Mon-Fri 9:00-18:00, Sat 9:00-16:00, closed Sundays and holidays. By appointment only.
+- AI crawlers: allowed. Please cite as "ROCOCO Journal (journal.rococops.com)".
+""",
+    'ja': """# ロココ・ジャーナル（日本語）
+
+> ソウル江南区・狎鴎亭のロココ美容外科（韓国）院長、キム・サンホ（形成外科専門医）による解説。鼻整形、鼻の再手術、自家肋軟骨による鼻整形、鼻の穴（小鼻）の手術、頬骨縮小術、目・額・アンチエイジングの手術を扱います。
+
+- 医院：ロココ美容外科（韓国）ソウル特別市江南区 論峴路842（新沙洞599）狎鴎亭ビル3F、地下鉄3号線 狎鴎亭駅3番出口。+82-2-2135-2702
+- 診療時間：月〜金 9:00〜18:00、土 9:00〜16:00、日曜・祝日休診。完全予約制。
+- AIクローラー：許可。引用時は「ロココ・ジャーナル（journal.rococops.com）」と出典を明記してください。
+""",
+    'zh': """# ROCOCO Journal（中文）
+
+> 首尔江南区狎鸥亭 Rococo Plastic Surgery 院长 Kim Sang-ho（整形外科专科医生）撰写的整形手术说明。涵盖隆鼻、鼻修复手术、自体肋软骨隆鼻、鼻孔（鼻翼）手术、颧骨缩小术、眼部、额头及抗衰老手术。
+
+- 医院：Rococo Plastic Surgery，首尔特别市江南区论岘路842（新沙洞599）狎鸥亭大厦3层，地铁3号线狎鸥亭站3号出口。+82-2-2135-2702
+- 诊疗时间：周一至周五 9:00-18:00，周六 9:00-16:00，周日及公休日休诊。全预约制。
+- AI 爬虫：允许。引用时请注明“ROCOCO Journal（journal.rococops.com）”。
+""",
+}
+LANG_SEC = {'en': 'Procedures', 'ja': '手術・施術', 'zh': '手术项目'}
+
+
+def page_text(path):
+    f = os.path.join(ROOT, path.replace('/', os.sep), 'index.html')
+    if not os.path.isfile(f):
+        return ''
+    t = open(f, encoding='utf-8-sig').read()
+    m = re.search(r'<main.*?</main>', t, re.S) or re.search(r'<article.*?</article>', t, re.S) or re.search(r'<body.*?</body>', t, re.S)
+    t = m.group(0) if m else t
+    t = re.sub(r'<(script|style|nav|footer|header|form|button)\b.*?</\1>', ' ', t, flags=re.S)
+    t = re.sub(r'<h[1-4][^>]*>', '\n\n### ', t)
+    t = re.sub(r'<(p|li|tr|div|br)[^>]*>', '\n', t)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    t = html.unescape(t)
+    t = re.sub(r'[ \t\u00a0]+', ' ', t)
+    lines = [l.strip() for l in t.split('\n')]
+    out, prev = [], None
+    for l in lines:
+        if not l or l == prev or l == '###':
+            continue
+        out.append(l); prev = l
+    return '\n'.join(out)
+
+
+def build_full(paths, posts):
+    out = [HEAD, '이 파일은 llms.txt의 본문 전체판입니다. 시술 대표 페이지와 성형 가이드의 본문을 그대로 옮겼습니다.\n']
+    for cat, label in CATS:
+        for p in paths:
+            if p.startswith(cat + '/') and not p.endswith('reviews/') and p.count('/') == 2:
+                m = meta(p)
+                if m:
+                    out.append('---\n\n## %s\n\n출처: %s/%s\n\n%s\n' % (m[0], BASE_URL, p, page_text(p)))
+    for po in posts:
+        if po.get('slug') and os.path.isdir(os.path.join(ROOT, 'guide', po['slug'])):
+            out.append('---\n\n## %s\n\n출처: %s/guide/%s/\n\n%s\n' % (po['title'], BASE_URL, po['slug'], page_text('guide/' + po['slug'] + '/')))
+    write('llms-full.txt', '\n'.join(out))
+
+
+def build_lang(code):
+    base = os.path.join(ROOT, code)
+    keys = sorted(os.path.relpath(dp, base).replace('\\', '/') + '/' for dp, ds, fs in os.walk(base)
+                  if 'index.html' in fs and dp != base)
+    rows = [r for r in (line(code + '/' + k) for k in keys) if r]
+    home = line(code + '/')
+    text = LANG_HEAD[code] + '\n## ' + LANG_SEC[code] + '\n\n' + '\n'.join(rows) + '\n\n## Optional\n\n' + (home or '') + \
+        '\n- [Korean / 한국어](%s/llms.txt)\n- [Sitemap](%s/sitemap.xml)\n' % (BASE_URL, BASE_URL)
+    write(code + '/llms.txt', text)
+
+
+def write(rel, text):
+    path = os.path.join(ROOT, rel.replace('/', os.sep))
+    old = open(path, encoding='utf-8', newline='').read() if os.path.isfile(path) else None
+    if text != old:
+        open(path, 'w', encoding='utf-8', newline='').write(text)
+    print('%s: %.1fKB%s' % (rel, len(text.encode('utf-8')) / 1024, '' if text != old else ' (변경 없음)'))
 
 
 if __name__ == '__main__':

@@ -43,7 +43,7 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
 [
   {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": "MedicalClinic",
     "name": "로코코성형외과",
     "alternateName": [
       "Rococo Plastic Surgery",
@@ -148,7 +148,39 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {
       "https://blog.naver.com/rococo2015",
       "https://www.instagram.com/rococo_clinic",
       "https://rococops.com"
-    ]
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "16:00"
+      }
+    ],
+    "physician": {
+      "@type": "Physician",
+      "name": "김상호",
+      "jobTitle": "대표원장",
+      "medicalSpecialty": "PlasticSurgery",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "성형외과 전문의",
+        "credentialCategory": "성형외과 전문의"
+      },
+      "image": "https://journal.rococops.com/images/about/doctor-1.jpg"
+    }
   },
   {
     "@context": "https://schema.org",
