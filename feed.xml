@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>광대 재수술 요청을 먼저 말리는 이유 — 2개월 뒤 광대를 다시 빼달라던 사례</title>
+    <link>https://journal.rococops.com/guide/cheekbone-reoperation-two-months-regret/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/cheekbone-reoperation-two-months-regret/</guid>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>광대성형</category>
+    <description>광대 재수술로 2개월 뒤 광대를 다시 빼 달라는 요청은 비고정으로는 한 달 만에 원위치로 돌아갔고, 고정 재수술이 필요했습니다. 원장이 만족스러운 결과에도 재수술을 먼저 말리는 이유를 정리했습니다.</description>
+  </item>
   <item>
     <title>콧날개올리기 3세대와 4세대 차이 — 흉터를 감수하고 모서리까지 올리는 방법</title>
     <link>https://journal.rococops.com/guide/alar-raising-3rd-4th-generation/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>코성형</category>
     <description>매부리코 수술 후 코끝이 들리거나 비주가 처지고 콧대 굴곡이 남아 재수술을 고민하는 분들이 있습니다. 늑연골 코성형으로 매부리코를 재수술한 사례와 미리 알아야 할 점을 정리했습니다.</description>
-  </item>
-  <item>
-    <title>퀵광대는 광대뼈가 크면 효과가 없다? 오히려 반대입니다</title>
-    <link>https://journal.rococops.com/guide/quick-cheekbone-big-bone/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/quick-cheekbone-big-bone/</guid>
-    <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>광대성형</category>
-    <description>광대뼈가 크면 퀵광대로는 효과가 없고 입안절개를 해야 한다는 말이 있습니다. 옆광대와 45도 광대를 나눠 보면 결론이 달라집니다. 뼈 크기와 효과의 관계를 정리했습니다.</description>
   </item>
 </channel>
 </rss>
