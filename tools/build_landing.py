@@ -344,7 +344,7 @@ class Renderer:
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "MedicalWebPage", "name": s['title'], "description": s['description'], "url": url,
              "inLanguage": "ko", "about": {"@type": "MedicalProcedure", "name": s['procedure_name']},
-             "author": {"@type": "Physician", "name": "김상호", "worksFor": {"@type": "MedicalBusiness", "name": "로코코성형외과"}}},
+             "author": {"@type": "Physician", "name": "김상호", "medicalSpecialty": "PlasticSurgery", "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "성형외과 전문의", "credentialCategory": "성형외과 전문의"}, "worksFor": {"@type": "MedicalBusiness", "name": "로코코성형외과"}}},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}}
                 for q in self.d['faq']]}]}

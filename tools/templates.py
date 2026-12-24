@@ -227,6 +227,8 @@ fetch('https://rococo-journal-api.vercel.app/api/track', {{
     "@type": "Physician",
     "name": "김상호",
     "honorificPrefix": "원장",
+    "medicalSpecialty": "PlasticSurgery",
+    "hasCredential": {{"@type": "EducationalOccupationalCredential", "name": "성형외과 전문의", "credentialCategory": "성형외과 전문의"}},
     "worksFor": {{
       "@type": "MedicalBusiness",
       "name": "로코코성형외과",

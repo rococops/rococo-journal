@@ -8,6 +8,7 @@ ADDRESS = {
     'ja': ('論峴路842 狎鴎亭ビル3F', '江南区', 'ソウル'),
     'zh': ('论铉路842 狎鸥亭大厦3层', '江南区', '首尔'),
 }
+CRED = {'ko': '성형외과 전문의', 'en': 'Board-certified plastic surgery specialist', 'ja': '形成外科専門医', 'zh': '整形外科专科医生'}  # 각 언어 화면에 이미 쓰는 표현
 BODY = {  # 페이지 경로 첫 부분 → 부위
     'nose': {'en': 'Nose', 'ja': '鼻', 'zh': '鼻'},
     'nostril': {'en': 'Nostrils', 'ja': '小鼻・鼻の穴', 'zh': '鼻孔'},
@@ -16,6 +17,11 @@ BODY = {  # 페이지 경로 첫 부분 → 부위
     'forehead': {'en': 'Forehead', 'ja': '額', 'zh': '额头'},
     'anti-aging': {'en': 'Face', 'ja': '顔', 'zh': '面部'},
 }
+
+
+def credential(lang):
+    c = CRED.get(lang, CRED['en'])
+    return {"@type": "EducationalOccupationalCredential", "name": c, "credentialCategory": c}
 
 
 def address(lang):
@@ -36,7 +42,8 @@ def clinic(lang, full=False):
 def physician(lang, with_clinic=True):
     name, prefix, title = DOCTOR.get(lang, DOCTOR['en'])
     p = {"@type": "Physician", "name": name, "alternateName": ["Kim Sang-ho", "김상호"] if lang != 'en' else ["김상호"],
-         "jobTitle": title, "medicalSpecialty": "PlasticSurgery", "image": f"{SITE}/images/about/doctor-1.jpg"}
+         "jobTitle": title, "medicalSpecialty": "PlasticSurgery",
+         "hasCredential": credential(lang), "image": f"{SITE}/images/about/doctor-1.jpg"}
     if prefix:
         p["honorificPrefix"] = prefix
     if with_clinic:
