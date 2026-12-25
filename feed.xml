@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>눈매교정 후 삼겹쌍커풀이 생겼다면 — 비절개눈매교정 재수술과 남자 눈</title>
+    <link>https://journal.rococops.com/guide/ptosis-correction-triple-fold-revision/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/ptosis-correction-triple-fold-revision/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>눈성형</category>
+    <description>삼겹쌍커풀의 원인은 눈 뜨는 힘이 약하거나 눈 위가 꺼졌거나 안구가 돌출된 경우 등으로 나뉩니다. 절개눈매교정 후 힘이 빠진 눈을 비절개눈매교정으로 재수술한 사례와 남자 눈에 유리한 점을 정리했습니다.</description>
+  </item>
   <item>
     <title>절골술과 염증의 관계 — 보형물을 넣는 코수술에서 절골을 아끼게 된 이유</title>
     <link>https://journal.rococops.com/guide/nasal-osteotomy-infection-implant/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>광대성형</category>
     <description>광대축소술 후 뒷광대 축소를 함께 해야 하는지 묻는 분이 많지만 실제로 필요한 경우는 많지 않습니다. 뒷광대 축소가 도움이 되는 얼굴, 줄일 때의 한계, 흉터가 남는 정도를 정리했습니다.</description>
-  </item>
-  <item>
-    <title>비공내리기 대신 콧날개올리기가 맞는 콧구멍</title>
-    <link>https://journal.rococops.com/guide/alar-lowering-vs-raising/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/alar-lowering-vs-raising/</guid>
-    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>콧구멍성형</category>
-    <description>콧구멍을 가리는 대표 수술은 비공내리기와 콧날개올리기입니다. 콧구멍 위쪽이 올라갔는지, 콧날개 아래쪽이 처졌는지에 따라 무엇이 맞는지, 콧날개올리기의 효과와 한계를 정리했습니다.</description>
   </item>
 </channel>
 </rss>
