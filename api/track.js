@@ -2,6 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 import { cleanSource } from './_source.js';   // 첫 방문 값 → 채널
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+// 로봇 판정(12/26): rococops 새 서버 app/traffic.php TRAFFIC_BOT 과 같은 기준. UA는 판정에만 쓰고 저장하지 않음(IP도 저장 안 함)
+const BOT_RE = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|java\/|go-http|facebookexternalhit|yeti|daum/i;
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -26,6 +28,7 @@ export default async function handler(req, res) {
     .insert({
       path: path.slice(0, 500),
       referrer: (referrer || '').slice(0, 500),
+      is_bot: (() => { const ua = String(req.headers['user-agent'] || ''); return ua === '' || BOT_RE.test(ua); })(),
     });
 
   if (error) console.error('Supabase insert error:', error);
