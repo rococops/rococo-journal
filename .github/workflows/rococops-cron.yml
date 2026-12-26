@@ -1,0 +1,23 @@
+# rococops.com 매일 0시 5분(한국) 진료시간 재반영 — 저널 저장소 .github/workflows/ 에 넣는다.
+# 열쇠는 저장소 Secrets 의 ROCOCOPS_CRON_KEY (값은 Desktop\개인\cafe24.local.ini [rococops] cron_key 와 같음)
+name: rococops-cron
+on:
+  schedule:
+    - cron: "5 15 * * *"   # UTC 15:05 = KST 00:05
+  workflow_dispatch: {}
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: call cron.php
+        env:
+          KEY: ${{ secrets.ROCOCOPS_CRON_KEY }}
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o out.txt -w "%{http_code}" -H "X-Cron-Key: $KEY" https://rococops.com/api/cron.php)
+            echo "try $i: $code"; head -c 300 out.txt; echo
+            [ "$code" = "200" ] && exit 0
+            sleep 60
+          done
+          exit 1
