@@ -226,7 +226,7 @@ def build(lang):
     hours = ''.join(f'<tr><th style="text-align:left;padding:.3rem 1rem .3rem 0">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in zip(loc[3:9:2], loc[4:10:2]))
     body = (f'<p>{e(loc[1])}</p>' +
             f'<h2 class="lp-h3">{e(t["hours_h"])}</h2><table>{hours}</table>' +
-            f'<h2 class="lp-h3">{e(t["addr_h"])}</h2><p>{e(t["addr_full"])}</p><p>{e(t["tel_h"])}: <a href="tel:+82221352702">+82-2-2135-2702</a></p>' +
+            f'<h2 class="lp-h3">{e(t["addr_h"])}</h2><p>{e(t["addr_full"])}</p><p>{e(t["tel_h"])}: +82-2-2135-2702</p>' +
             (f'<p><a href="{e(maps.group(1))}" target="_blank" rel="noopener">{e(t["map"])} →</a></p>' if maps else '') +
             f'<h2 class="lp-h3">{e(t["sub_h"])}</h2>' + ''.join(f'<p>{e(l)}</p>' for l in sub_lines) + f'<p>{e(t["stations"])}</p>' +
             f'<h2 class="lp-h3">{e(t["bus_h"])}</h2><p>{e(t["bus"])}</p>' +

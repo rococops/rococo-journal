@@ -165,7 +165,6 @@ def make_consult_section(lang):
       <span class="lang-note">{c['kakao_lang']}</span>
     </a>
   </div>
-  <p class="consult-phone">{c['phone_label']}: <a href="tel:+82221352702">+82-2-2135-2702</a></p>
 </section>
 
 <hr class="divider">"""
