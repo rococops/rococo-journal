@@ -2579,3 +2579,8 @@ html, body { overflow-x: clip; }
 .lp-info td{overflow-wrap:anywhere;word-break:keep-all}
 .guide-answer + .lp-info-sec,.lp-info-sec{max-width:100%;overflow:hidden}
 .article-content{min-width:0}
+/* 대표페이지 히어로 짧은 답 (12/28 늑연골 시안 A) */
+.lp-hero-answer{font-size:1.02rem;line-height:1.8;color:#f3eee6;margin:0 0 1rem;max-width:30rem;padding-left:.9rem;border-left:3px solid var(--accent)}
+.lp-hero-answer .lp-info-src{font-size:.76rem;color:#b9ad9c;margin-left:.25rem;white-space:nowrap}
+.lp-hero-answer .lp-info-src:hover{color:#fff}
+.lp-info th{white-space:normal;word-break:keep-all}

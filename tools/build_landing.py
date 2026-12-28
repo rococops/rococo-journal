@@ -25,6 +25,8 @@ MORE_START, MORE_END = '<!-- 대표페이지 더보기 시작 -->', '<!-- 대표
 JS_START, JS_END = '<!-- 대표페이지 스크립트 시작 -->', '<!-- 대표페이지 스크립트 끝 -->'
 LD_START, LD_END = '<!-- 대표페이지 구조화데이터 시작 -->', '<!-- 대표페이지 구조화데이터 끝 -->'
 INFO_START, INFO_END = '<!-- 대표페이지 병원수술정보 시작 -->', '<!-- 대표페이지 병원수술정보 끝 -->'
+ANSWER_START, ANSWER_END = '<!-- 대표페이지 짧은답 시작 -->', '<!-- 대표페이지 짧은답 끝 -->'
+SUMMARY_ANCHOR = '      <p class="lp-hero-summary">'
 HREFLANG_START, HREFLANG_END = '<!-- 대표페이지 외국어판 시작 -->', '<!-- 대표페이지 외국어판 끝 -->'
 CLINIC_LD = {"@type": "MedicalClinic", "name": "로코코성형외과", "telephone": "+82-2-2135-2702",
              "url": "https://journal.rococops.com/about/location/",
@@ -154,7 +156,7 @@ class Renderer:
       <div class="lp-hero-crumb">{crumbs}</div>
       <span class="lp-hero-eyebrow">{e(h["eyebrow"])}</span>
       <h1 class="article-title lp-hero-title">{e(h1)}</h1>
-      <p class="lp-hero-q">{e(h["question"])}</p>
+      <p class="lp-hero-q">{e(h["question"])}</p>{self.hero_answer()}
       <p class="lp-hero-summary">{e(h["summary"]["text"])}</p>
       <ul class="lp-hero-stats">{"".join(stats)}</ul>
       <div class="lp-hero-cta">
@@ -170,6 +172,18 @@ class Renderer:
   </div>
 </section>
 {HERO_END}'''
+
+    def hero_answer(self):
+        """히어로 질문 바로 아래 짧은 답 (12/28 늑연골 AI 비교 시안 A). data["answer"] = [{"text", "src", "quote"}].
+        text는 원장 원문 문장(번호 목록을 이은 것 포함), quote는 원문에 그대로 있는 부분(확인용)."""
+        items = self.d.get('answer') or []
+        if not items:
+            return ''
+        body = ' '.join(f'{e(it["text"])}<a class="lp-info-src" href="{self.href(it["src"])}">원문</a>' for it in items)
+        return f'''
+{ANSWER_START}
+      <p class="lp-hero-answer">{body}</p>
+{ANSWER_END}'''
 
     def info_box(self):
         """'병원·수술 정보' 칸 (12/28 AI 인용 병원 학습). 집도·위치는 공통, 나머지 줄은 data["surgery_info"]의
@@ -484,7 +498,27 @@ def apply_info_only(page_dir, data):
     raw = open(path, encoding='utf-8-sig').read()
     bom = open(path, 'rb').read(3) == b'\xef\xbb\xbf'
     root = '../' * data['page'].strip('/').count('/') + '../'
-    out = _upsert(raw, INFO_START, INFO_END, Renderer(data, root).info_box(), HERO_END, before=False)
+    r = Renderer(data, root)
+    out = _upsert(raw, INFO_START, INFO_END, r.info_box(), HERO_END, before=False)
+    if data.get('answer'):  # 히어로의 다른 부분은 그대로 두고 질문 아래 짧은 답만 넣는다
+        out = _upsert(out, ANSWER_START, ANSWER_END, r.hero_answer().strip('\n'), SUMMARY_ANCHOR)
+    if out != raw:
+        with open(path, 'w', encoding='utf-8-sig' if bom else 'utf-8') as fp:
+            fp.write(out)
+    return out != raw
+
+
+def apply_guides_only(page_dir, data):
+    """'이 시술, 더 깊이 알아보기' 가이드 카드 칸만 guide/posts.json 기준으로 다시 만든다 (새 가이드 발행 뒤).
+    다른 칸은 한 글자도 건드리지 않는다."""
+    path = os.path.join(page_dir, 'index.html')
+    raw = open(path, encoding='utf-8-sig').read()
+    bom = open(path, 'rb').read(3) == b'\xef\xbb\xbf'
+    root = '../' * data['page'].strip('/').count('/') + '../'
+    m = re.search(r'<section class="section lp lp-guides-sec" id="lp-guides">.*?</section>', raw, re.S)
+    if not m:
+        return False
+    out = raw[:m.start()] + Renderer(data, root).guides().strip('\n') + raw[m.end():]
     if out != raw:
         with open(path, 'w', encoding='utf-8-sig' if bom else 'utf-8') as fp:
             fp.write(out)
@@ -518,12 +552,14 @@ def landing_data_for(cat_path, sub_dir):
 def main():
     info_only = '--info-only' in sys.argv
     seo_too = '--seo' in sys.argv  # --info-only 와 함께: 칸 + 제목·설명·구조화데이터만
-    names = [a for a in sys.argv[1:] if a not in ('--info-only', '--seo')]
+    guides_only = '--guides-only' in sys.argv  # 새 가이드 발행 뒤 '더 깊이 알아보기' 카드만
+    names = [a for a in sys.argv[1:] if a not in ('--info-only', '--seo', '--guides-only')]
     paths = ([os.path.join(LANDING_DIR, f'{n}.json') for n in names] if names
              else sorted(glob.glob(os.path.join(LANDING_DIR, '*.json'))))
     for p in paths:
         data = json.load(open(p, encoding='utf-8'))
-        fn = apply_info_only if (info_only or data.get('info_only')) else apply_landing
+        fn = (apply_guides_only if guides_only
+              else apply_info_only if (info_only or data.get('info_only')) else apply_landing)
         changed = fn(os.path.join(BASE, data['page']), data)
         if seo_too and data.get('seo', {}).get('apply') and not data.get('info_only'):
             changed = apply_seo_only(os.path.join(BASE, data['page']), data) or changed
