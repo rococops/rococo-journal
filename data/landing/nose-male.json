@@ -307,5 +307,15 @@
     }
   ],
   "review_banner_subject": "남자 코성형",
-  "cases_visible": 9
+  "cases_visible": 9,
+  "surgery_info": [
+    {
+      "label": "마취",
+      "value": "수면마취 (매부리코 교정·비염 수술 사례)",
+      "src": "nose/male/338",
+      "quote": "수면마취하에 매부리코교정수술"
+    }
+  ],
+  "info_only": true,
+  "_comment_info_only": "12/28: 12/11 제목 교체 쪽(1/8 판정 전)이라 생성기가 제목·설명·구조화데이터를 다시 쓰지 않고 병원·수술 정보 칸만 넣는다. 판정 뒤 지운다."
 }

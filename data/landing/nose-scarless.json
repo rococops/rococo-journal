@@ -325,5 +325,39 @@
     }
   ],
   "review_banner_subject": "비개방 코성형(흉터없는 코성형)",
-  "cases_visible": 9
+  "cases_visible": 9,
+  "surgery_info": [
+    {
+      "label": "마취",
+      "value": "수면마취",
+      "src": "nose/scarless/8",
+      "quote": "마취 : 수면마취"
+    },
+    {
+      "label": "수술시간",
+      "value": "1시간 전후",
+      "src": "nose/scarless/8",
+      "quote": "수술시간 : 1시간 전후"
+    },
+    {
+      "label": "세안·화장",
+      "value": "5일부터",
+      "src": "nose/scarless/8",
+      "quote": "세안 및 화장 : 5일부터"
+    },
+    {
+      "label": "회복",
+      "value": "회복기간 1주일, 코성형만 할 경우 5일이면 출근할 정도로 붓기가 빠짐",
+      "src": "nose/scarless/8",
+      "quote": "수술 후 5일이면 출근이 가능할 정도로"
+    },
+    {
+      "label": "붓기",
+      "value": "코끝 붓기는 1년 6개월까지 줄어듦",
+      "src": "nose/scarless/622",
+      "quote": "코 끝 붓기는 이후 1년 6개월까지"
+    }
+  ],
+  "info_only": true,
+  "_comment_info_only": "12/28: 12/11 제목 교체 쪽(1/8 판정 전)이라 생성기가 제목·설명·구조화데이터를 다시 쓰지 않고 병원·수술 정보 칸만 넣는다. 판정 뒤 지운다."
 }

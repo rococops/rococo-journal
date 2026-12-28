@@ -61,12 +61,23 @@ def is_detail_page(path):
     return False
 
 
+def is_noindex(html_path):
+    """<meta name="robots" content="noindex…"> 쪽은 사이트맵에 넣지 않는다 (12/28: guide/rib-cartilage-reuse-dermis 재등록 막기)."""
+    try:
+        head = open(html_path, encoding='utf-8-sig', errors='ignore').read(20000)
+    except OSError:
+        return False
+    return bool(re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', head, re.I))
+
+
 def collect_urls():
     urls = [('', '1.0', DEFAULT_LASTMOD)]
 
     # 성형 가이드: 목록(guide/) + 글(guide/슬러그/)
     for dirpath, _, files in os.walk(GUIDE_DIR):
         if 'index.html' not in files:
+            continue
+        if is_noindex(os.path.join(dirpath, 'index.html')):
             continue
         path = dirpath.replace('\\', '/') + '/'
         urls.append((path, '0.8', read_lastmod(os.path.join(dirpath, 'index.html'))))
@@ -78,6 +89,8 @@ def collect_urls():
             path = dirpath.replace('\\', '/') + '/'
             depth = path.count('/')
             if EXCLUDE_DETAIL_PAGES and is_detail_page(path):
+                continue
+            if is_noindex(os.path.join(dirpath, 'index.html')):
                 continue
             # 카테고리 목록(depth=2): 0.7 / 글 상세(depth=3): 0.8
             if depth == 2:

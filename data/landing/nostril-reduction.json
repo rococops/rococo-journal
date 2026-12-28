@@ -294,5 +294,21 @@
     }
   ],
   "review_banner_subject": "콧구멍축소술",
-  "cases_visible": 9
+  "cases_visible": 9,
+  "surgery_info": [
+    {
+      "label": "수술시간",
+      "value": "약 30~40분 (콧날개·콧구멍 줄이기, V콧구멍 교정 병행)",
+      "src": "nostril/reduction/170",
+      "quote": "수술 시간은 대략 30~40분"
+    },
+    {
+      "label": "실밥",
+      "value": "수술 후 일주일째 제거",
+      "src": "nostril/reduction/170",
+      "quote": "수술 후 일주일째 실밥제거"
+    }
+  ],
+  "info_only": true,
+  "_comment_info_only": "12/28: 12/11 제목 교체 쪽(1/8 판정 전)이라 생성기가 제목·설명·구조화데이터를 다시 쓰지 않고 병원·수술 정보 칸만 넣는다. 판정 뒤 지운다."
 }

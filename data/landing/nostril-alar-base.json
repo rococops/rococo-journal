@@ -338,5 +338,33 @@
     }
   ],
   "review_banner_subject": "콧볼축소술(콧날개축소술)",
-  "cases_visible": 9
+  "cases_visible": 9,
+  "surgery_info": [
+    {
+      "label": "마취",
+      "value": "수면마취",
+      "src": "nostril/alar-base/c139",
+      "quote": "마취 : 수면마취"
+    },
+    {
+      "label": "수술시간",
+      "value": "15~20분",
+      "src": "nostril/alar-base/12",
+      "quote": "수술시간 : 15분-20분"
+    },
+    {
+      "label": "회복·세안",
+      "value": "회복기간 5일, 세안·화장은 5일부터",
+      "src": "nostril/alar-base/12",
+      "quote": "회복기간 : 5일"
+    },
+    {
+      "label": "흉터",
+      "value": "실밥 제거 후 6~12개월이면 아주 연한 선만 남음",
+      "src": "nostril/alar-base/268",
+      "quote": "6~12개월이 지나면 아주 연한 선만"
+    }
+  ],
+  "info_only": true,
+  "_comment_info_only": "12/28: 12/11 제목 교체 쪽(1/8 판정 전)이라 생성기가 제목·설명·구조화데이터를 다시 쓰지 않고 병원·수술 정보 칸만 넣는다. 판정 뒤 지운다."
 }

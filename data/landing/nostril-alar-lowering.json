@@ -4,7 +4,7 @@
   "seo": {
     "_comment": "apply=false 이면 <title>·description·H1·구조화데이터는 지금 그대로 둔다.",
     "apply": true,
-    "title": "비공내리기 수술 | 콧구멍 가리는 수술, M자 콧구멍 유형별 효과와 회복 | 로코코성형외과 김상호 원장",
+    "title": "비공내리기 수술 | 콧구멍 가리는 수술, M자 콧구멍 유형별 효과와 회복 | 강남 로코코성형외과 성형외과 전문의 김상호",
     "description": "비공내리기는 정면에서 콧구멍이 보이는 것을 가려주는 수술입니다. M자 콧구멍 Type 1·2·3별 효과 차이, 수술 방법, 회복과 흉터를 김상호 원장의 글로 정리했습니다.",
     "h1": "비공내리기 수술",
     "procedure_name": "비공내리기 수술"
@@ -333,5 +333,43 @@
     }
   ],
   "review_banner_subject": "비공내리기 수술",
-  "cases_visible": 9
+  "cases_visible": 9,
+  "surgery_info": [
+    {
+      "label": "마취",
+      "value": "수면마취",
+      "src": "nostril/alar-lowering/155",
+      "quote": "수술은 수면마취로 진행하며"
+    },
+    {
+      "label": "수술시간",
+      "value": "한쪽 약 20분, 양측 귀 연골+피부 이식 방식 약 40분",
+      "src": "nostril/alar-lowering/303",
+      "quote": "한쪽만 하시는 경우 대략 20분정도"
+    },
+    {
+      "label": "절개",
+      "value": "콧구멍 안쪽만 절개, 코 겉으로 드러나는 흉터 없음",
+      "src": "nostril/alar-lowering/155",
+      "quote": "콧구멍 안쪽에만 절개하기 때문에"
+    },
+    {
+      "label": "반창고·세안",
+      "value": "코끝 살색 반창고 일주일, 제거 후 세수·화장",
+      "src": "nostril/alar-lowering/303",
+      "quote": "코끝에 살색 반창고를 일주일정도"
+    },
+    {
+      "label": "회복",
+      "value": "보통 2주면 일상생활에 큰 지장 없음",
+      "src": "nostril/alar-lowering/428",
+      "quote": "보통 2주 정도면 일상생활에 큰 지장없이"
+    },
+    {
+      "label": "붓기",
+      "value": "코끝 붓기는 6~12개월까지 빠짐",
+      "src": "nostril/alar-lowering/303",
+      "quote": "코끝붓기는 6~12개월까지"
+    }
+  ]
 }

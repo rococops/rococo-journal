@@ -367,5 +367,33 @@
         }
       }
     ]
-  }
+  },
+  "surgery_info": [
+    {
+      "label": "마취",
+      "value": "수면마취",
+      "src": "nostril/alar-raising/265",
+      "quote": "수술은 수면마취로 진행되어"
+    },
+    {
+      "label": "수술시간",
+      "value": "한쪽 약 15~20분 (수술법·범위에 따라 20~30분)",
+      "src": "nostril/alar-raising/610",
+      "quote": "한 쪽 콧날개를 올리는 데 대략 15~20분"
+    },
+    {
+      "label": "실밥",
+      "value": "코 안 실밥은 1주일째 제거",
+      "src": "nostril/alar-raising/265",
+      "quote": "코 안의 실밥은 수술 후 1주일째"
+    },
+    {
+      "label": "회복",
+      "value": "반창고 없음, 대부분 다음날부터 일상생활",
+      "src": "nostril/alar-raising/265",
+      "quote": "다음날부터 큰 불편 없이"
+    }
+  ],
+  "info_only": true,
+  "_comment_info_only": "12/28: 12/11 제목 교체 쪽(1/8 판정 전)이라 생성기가 제목·설명·구조화데이터를 다시 쓰지 않고 병원·수술 정보 칸만 넣는다. 판정 뒤 지운다."
 }

@@ -24,7 +24,13 @@ BODY_START, BODY_END = '<!-- 대표페이지 본문 시작 -->', '<!-- 대표페
 MORE_START, MORE_END = '<!-- 대표페이지 더보기 시작 -->', '<!-- 대표페이지 더보기 끝 -->'
 JS_START, JS_END = '<!-- 대표페이지 스크립트 시작 -->', '<!-- 대표페이지 스크립트 끝 -->'
 LD_START, LD_END = '<!-- 대표페이지 구조화데이터 시작 -->', '<!-- 대표페이지 구조화데이터 끝 -->'
+INFO_START, INFO_END = '<!-- 대표페이지 병원수술정보 시작 -->', '<!-- 대표페이지 병원수술정보 끝 -->'
 HREFLANG_START, HREFLANG_END = '<!-- 대표페이지 외국어판 시작 -->', '<!-- 대표페이지 외국어판 끝 -->'
+CLINIC_LD = {"@type": "MedicalClinic", "name": "로코코성형외과", "telephone": "+82-2-2135-2702",
+             "url": "https://journal.rococops.com/about/location/",
+             "address": {"@type": "PostalAddress", "streetAddress": "논현로 842 압구정빌딩 3층", "addressLocality": "강남구",
+                         "addressRegion": "서울특별시", "postalCode": "06025", "addressCountry": "KR"},
+             "areaServed": ["강남", "강남구 압구정", "강남 압구정", "신사동"]}
 LANG_LABELS = {'en': 'English', 'ja': '日本語', 'zh': '中文'}
 
 
@@ -164,6 +170,24 @@ class Renderer:
   </div>
 </section>
 {HERO_END}'''
+
+    def info_box(self):
+        """'병원·수술 정보' 칸 (12/28 AI 인용 병원 학습). 집도·위치는 공통, 나머지 줄은 data["surgery_info"]의
+        원문 근거(src)가 있는 값만. 값이 없는 줄은 데이터에 넣지 않는다(숫자를 새로 만들지 않음)."""
+        rows = [('집도', f'<a href="{self.root}about/">성형외과 전문의 김상호 원장</a> · 로코코성형외과'),
+                ('위치', f'서울 강남구 압구정 · 논현로 842 압구정빌딩 3층<br>압구정역 3번 출구 (신사역·논현역·신논현역·강남역에서도 지하철로) '
+                       f'<a class="lp-info-src" href="{self.root}about/location/">오시는 길</a>')]
+        for it in self.d.get('surgery_info', []):
+            rows.append((e(it['label']), e(it['value']) + f' <a class="lp-info-src" href="{self.href(it["src"])}">원문</a>'))
+        trs = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in rows)
+        return f'''{INFO_START}
+<section class="section lp lp-info-sec" id="lp-info">
+  <div class="container lp-narrow">
+    <h2 class="lp-h3 lp-info-title">병원·수술 정보</h2>
+    <table class="lp-info">{trs}</table>
+  </div>
+</section>
+{INFO_END}'''
 
     def body(self):
         d = self.d
@@ -344,7 +368,7 @@ class Renderer:
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "MedicalWebPage", "name": s['title'], "description": s['description'], "url": url,
              "inLanguage": "ko", "about": {"@type": "MedicalProcedure", "name": s['procedure_name']},
-             "author": {"@type": "Physician", "name": "김상호", "medicalSpecialty": "PlasticSurgery", "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "성형외과 전문의", "credentialCategory": "성형외과 전문의"}, "worksFor": {"@type": "MedicalBusiness", "name": "로코코성형외과"}}},
+             "author": {"@type": "Physician", "name": "김상호", "medicalSpecialty": "PlasticSurgery", "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "성형외과 전문의", "credentialCategory": "성형외과 전문의"}, "jobTitle": "대표원장", "url": "https://journal.rococops.com/about/", "worksFor": CLINIC_LD}},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}}
                 for q in self.d['faq']]}]}
@@ -398,6 +422,10 @@ def apply_landing(page_dir, data):
         s_j = out.index('</section>', s_i) + len('</section>')
         out = out[:s_i] + '\n' + new_hero + out[s_j:]
 
+    # ── 병원·수술 정보 칸: 히어로 바로 아래 ──
+    if data.get('surgery_info') is not None:
+        out = _upsert(out, INFO_START, INFO_END, r.info_box(), HERO_END, before=False)
+
     # ── 본문: 후기 배너 앞 (배너가 없으면 글 목록 앞) ──
     anchor = '<!-- 수술후기 진입 배너 -->' if '<!-- 수술후기 진입 배너 -->' in out else '<!-- 글 목록 -->'
     out = _upsert(out, BODY_START, BODY_END, r.body(), anchor)
@@ -450,6 +478,37 @@ def apply_landing(page_dir, data):
     return out != raw
 
 
+def apply_info_only(page_dir, data):
+    """제목·설명·구조화데이터·히어로는 그대로 두고 '병원·수술 정보' 칸만 넣는다 (12/11 제목 교체 쪽, 1/8 판정 전)."""
+    path = os.path.join(page_dir, 'index.html')
+    raw = open(path, encoding='utf-8-sig').read()
+    bom = open(path, 'rb').read(3) == b'\xef\xbb\xbf'
+    root = '../' * data['page'].strip('/').count('/') + '../'
+    out = _upsert(raw, INFO_START, INFO_END, Renderer(data, root).info_box(), HERO_END, before=False)
+    if out != raw:
+        with open(path, 'w', encoding='utf-8-sig' if bom else 'utf-8') as fp:
+            fp.write(out)
+    return out != raw
+
+
+def apply_seo_only(page_dir, data):
+    """제목·설명·og·구조화데이터만 seo 값으로 바꾼다 (본문·히어로는 그대로)."""
+    path = os.path.join(page_dir, 'index.html')
+    raw = open(path, encoding='utf-8-sig').read()
+    bom = open(path, 'rb').read(3) == b'\xef\xbb\xbf'
+    seo = data['seo']
+    r = Renderer(data, '../' * data['page'].strip('/').count('/') + '../')
+    out = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(seo["title"])}</title>', raw, count=1, flags=re.S)
+    out = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(seo['description']), out, count=1)
+    out = _upsert(out, LD_START, LD_END, r.json_ld(data['page'].strip('/')), '</head>')
+    out = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(seo['title'].split(' | ')[0] + ' | 로코코 저널'), out, count=1)
+    out = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(seo['description']), out, count=1)
+    if out != raw:
+        with open(path, 'w', encoding='utf-8-sig' if bom else 'utf-8') as fp:
+            fp.write(out)
+    return out != raw
+
+
 def landing_data_for(cat_path, sub_dir):
     """data/landing/{cat}-{sub}.json 이 있으면 로드, 없으면 None."""
     p = os.path.join(LANDING_DIR, f'{cat_path}-{sub_dir}.json')
@@ -457,12 +516,17 @@ def landing_data_for(cat_path, sub_dir):
 
 
 def main():
-    names = sys.argv[1:]
+    info_only = '--info-only' in sys.argv
+    seo_too = '--seo' in sys.argv  # --info-only 와 함께: 칸 + 제목·설명·구조화데이터만
+    names = [a for a in sys.argv[1:] if a not in ('--info-only', '--seo')]
     paths = ([os.path.join(LANDING_DIR, f'{n}.json') for n in names] if names
              else sorted(glob.glob(os.path.join(LANDING_DIR, '*.json'))))
     for p in paths:
         data = json.load(open(p, encoding='utf-8'))
-        changed = apply_landing(os.path.join(BASE, data['page']), data)
+        fn = apply_info_only if (info_only or data.get('info_only')) else apply_landing
+        changed = fn(os.path.join(BASE, data['page']), data)
+        if seo_too and data.get('seo', {}).get('apply') and not data.get('info_only'):
+            changed = apply_seo_only(os.path.join(BASE, data['page']), data) or changed
         print(f'{"적용" if changed else "변화 없음"}: {data["page"]}/index.html  ({os.path.basename(p)})')
 
 

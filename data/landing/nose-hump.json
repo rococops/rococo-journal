@@ -1,7 +1,6 @@
 {
   "_comment": "시술별 대표페이지 데이터. tools/build_landing.py 가 이 파일을 읽어 page 의 목록 페이지에 대표페이지 섹션을 넣는다. 원장님 글은 원문 그대로만 사용(문장 단위 대조: tools/verify_landing_quotes.py). src 는 원문 칼럼 경로(사이트 루트 기준), 칼럼 제목은 빌드 시 해당 페이지 <title> 에서 읽는다.",
   "page": "nose/hump",
-
   "seo": {
     "_comment": "apply=false 이면 <title>·description·H1·구조화데이터는 지금 그대로 둔다. 사용자 승인 후 true 로 바꾸고 재실행.",
     "apply": true,
@@ -10,20 +9,45 @@
     "h1": "매부리코 수술",
     "procedure_name": "매부리코 수술"
   },
-
   "hero": {
     "eyebrow": "HUMP NOSE · 매부리코",
     "question": "매부리코는 어떻게 수술하나요?",
-    "summary": {"text": "매부리코 수술은 가능하면 무보형물 수술을 지향하고 있으며, 코상태에 따라 보형물이 필요한 경우도 있습니다.", "src": "nose/hump/550"},
+    "summary": {
+      "text": "매부리코 수술은 가능하면 무보형물 수술을 지향하고 있으며, 코상태에 따라 보형물이 필요한 경우도 있습니다.",
+      "src": "nose/hump/550"
+    },
     "stats": [
-      {"from": 80, "to": 90, "unit": "%", "label": "무보형물 방식", "quote": "80-90%에서 무보형물 방식으로", "src": "nose/hump/555"},
-      {"to": 1, "unit": "시간", "label": "수술 시간 (정도)", "quote": "1시간 정도 걸리는 수술로", "src": "nose/hump/593"},
-      {"to": 2, "unit": "주", "label": "기본 회복기간", "quote": "기본 회복기간은 2주 생각하시면 됩니다.", "src": "nose/hump/593"}
+      {
+        "from": 80,
+        "to": 90,
+        "unit": "%",
+        "label": "무보형물 방식",
+        "quote": "80-90%에서 무보형물 방식으로",
+        "src": "nose/hump/555"
+      },
+      {
+        "to": 1,
+        "unit": "시간",
+        "label": "수술 시간 (정도)",
+        "quote": "1시간 정도 걸리는 수술로",
+        "src": "nose/hump/593"
+      },
+      {
+        "to": 2,
+        "unit": "주",
+        "label": "기본 회복기간",
+        "quote": "기본 회복기간은 2주 생각하시면 됩니다.",
+        "src": "nose/hump/593"
+      }
     ],
     "bg_image": "images/landing/nose-hump-hero.jpg",
-    "case": {"src": "nose/hump/593", "image": "https://rococops.com/files/editor/202411081454252110334588.jpg", "alt": "매부리코 수술 전후 측면 사진", "label": "CASE · 측면 전후"}
+    "case": {
+      "src": "nose/hump/593",
+      "image": "https://rococops.com/files/editor/202411081454252110334588.jpg",
+      "alt": "매부리코 수술 전후 측면 사진",
+      "label": "CASE · 측면 전후"
+    }
   },
-
   "features": {
     "type": "TYPE · HUMP NOSE",
     "toc": "매부리코의 특징",
@@ -35,7 +59,6 @@
     "note": "매부리코의 경우 코가 휘어진 경우가 많으며, 특히 매부리에 가려져 휜 것을 인지하지 못한 상태에서 수술하여 재수술로 이어지는 경우가 많습니다. 그래서 수술 전에 세심한 진단과 수술계획이 필요하답니다.",
     "src": "nose/hump/9"
   },
-
   "story": {
     "title": "김상호 원장 이야기",
     "blocks": [
@@ -58,18 +81,35 @@
       }
     ]
   },
-
   "method": {
     "title": "수술 방법",
     "steps": [
-      {"text": "수면마취 하에", "icon": "sleep"},
-      {"text": "비중격 연골 이용해서 휜코교정하면서", "icon": "deviation"},
-      {"text": "코끝을 높여주고", "icon": "tip"},
-      {"text": "매부리 다듬고", "icon": "hump"},
-      {"text": "콧대 - 코끝 사이 꺼진 부위를 역시 비중격연골로 채워주게 됩니다.", "icon": "fill"}
+      {
+        "text": "수면마취 하에",
+        "icon": "sleep"
+      },
+      {
+        "text": "비중격 연골 이용해서 휜코교정하면서",
+        "icon": "deviation"
+      },
+      {
+        "text": "코끝을 높여주고",
+        "icon": "tip"
+      },
+      {
+        "text": "매부리 다듬고",
+        "icon": "hump"
+      },
+      {
+        "text": "콧대 - 코끝 사이 꺼진 부위를 역시 비중격연골로 채워주게 됩니다.",
+        "icon": "fill"
+      }
     ],
     "steps_src": "nose/hump/550",
-    "note": {"text": "코상태에 따라서 위의 기본 수술에서 절골술이 포함되기도 하고, 귀연골이나 메가덤이 추가되는 경우도 있습니다.", "src": "nose/hump/550"},
+    "note": {
+      "text": "코상태에 따라서 위의 기본 수술에서 절골술이 포함되기도 하고, 귀연골이나 메가덤이 추가되는 경우도 있습니다.",
+      "src": "nose/hump/550"
+    },
     "pros_cons": {
       "paras": [
         "무보형물 방식 매부리코성형의 가장 큰 장점은 말 그대로 보형물을 쓰지 않는다는 점입니다. 보형물 없이 코를 높일 수 있다는 것은 엄청난 장점이 됩니다. 내 몸에 이물질이 남지 않는다는 점 자체가 가장 큰 장점이고, 염증 확률도 보형물 수술에 비해 매우 낮아집니다.",
@@ -78,63 +118,200 @@
       "src": "nose/hump/555"
     }
   },
-
   "recovery": {
     "_comment": "단계 라벨(당일/1주 …)만 편집으로 붙인 것이고 lines 는 원문 그대로",
     "title": "회복",
     "items": [
-      {"label": "수술 당일", "lines": ["수면마취하에", "1시간 정도 걸리는 수술로"], "src": "nose/hump/593"},
-      {"label": "1주", "lines": ["수술 후 일주일간 코에 살색 반창고만 붙이고", "일주일이 되면 반창고 제거하고 세안, 화장이 가능합니다."], "src": "nose/hump/593"},
-      {"label": "2주", "lines": ["수술 후 멍과 붓기는 대략 2주 정도 유지될 수 있습니다.", "그래서, 기본 회복기간은 2주 생각하시면 됩니다."], "src": "nose/hump/593"},
-      {"label": "잔붓기", "lines": ["(미세한 잔붓기는 1년6개월까지 빠집니다)"], "src": "nose/hump/593"}
+      {
+        "label": "수술 당일",
+        "lines": [
+          "수면마취하에",
+          "1시간 정도 걸리는 수술로"
+        ],
+        "src": "nose/hump/593"
+      },
+      {
+        "label": "1주",
+        "lines": [
+          "수술 후 일주일간 코에 살색 반창고만 붙이고",
+          "일주일이 되면 반창고 제거하고 세안, 화장이 가능합니다."
+        ],
+        "src": "nose/hump/593"
+      },
+      {
+        "label": "2주",
+        "lines": [
+          "수술 후 멍과 붓기는 대략 2주 정도 유지될 수 있습니다.",
+          "그래서, 기본 회복기간은 2주 생각하시면 됩니다."
+        ],
+        "src": "nose/hump/593"
+      },
+      {
+        "label": "잔붓기",
+        "lines": [
+          "(미세한 잔붓기는 1년6개월까지 빠집니다)"
+        ],
+        "src": "nose/hump/593"
+      }
     ],
-    "note": {"text": "일반적인 코수술에서 회복기간은 99% 에서 2주, 1%에서 4주 이상으로 안내해드립니다.", "src": "nose/column/556"}
+    "note": {
+      "text": "일반적인 코수술에서 회복기간은 99% 에서 2주, 1%에서 4주 이상으로 안내해드립니다.",
+      "src": "nose/column/556"
+    }
   },
-
   "before_after": {
     "_comment": "매부리코는 옆모습이 핵심이라 측면 사진 위주. image·caption 은 각 칼럼 원문 그대로, label 이 있으면 화면에는 label 을 표시",
     "title": "매부리코 수술 전후 옆모습",
     "alt": "매부리코 수술 전후 측면 사진",
     "items": [
-      {"src": "nose/hump/593", "image": "https://rococops.com/files/editor/202411081454252110334588.jpg", "caption": "수술 전후 양 측면 사진을 자세히 보시면", "label": "양 측면"},
-      {"src": "nose/hump/588", "image": "https://rococops.com/files/editor/20240925113230748819417.jpg", "caption": "수술 전후 양측면 사진입니다."},
-      {"src": "nose/hump/570", "image": "https://rococops.com/files/editor/202406241209521564310462.jpg", "caption": "양 측면 전후사진입니다."},
-      {"src": "nose/hump/555", "image": "https://rococops.com/files/editor/202404301332232058816714.jpg", "caption": "수술 전후 4주 옆라인입니다."},
-      {"src": "nose/hump/493", "image": "https://rococops.com/files/editor/202312061331241889153750.jpg", "caption": "우 측면 수술 전후 5주째 사진입니다."},
-      {"src": "nose/hump/462", "image": "https://rococops.com/files/editor/20230109142008292178392.jpg", "caption": "우측면 전후사진입니다."},
-      {"src": "nose/hump/446", "image": "https://rococops.com/files/editor/202211161042011957479537.jpg", "caption": "수술 후 10주 우측면 전후사진입니다."},
-      {"src": "nose/hump/339", "image": "https://rococops.com/files/editor/202007011145081520496504.jpg", "caption": "우측면 수술전후 사진입니다."}
+      {
+        "src": "nose/hump/593",
+        "image": "https://rococops.com/files/editor/202411081454252110334588.jpg",
+        "caption": "수술 전후 양 측면 사진을 자세히 보시면",
+        "label": "양 측면"
+      },
+      {
+        "src": "nose/hump/588",
+        "image": "https://rococops.com/files/editor/20240925113230748819417.jpg",
+        "caption": "수술 전후 양측면 사진입니다."
+      },
+      {
+        "src": "nose/hump/570",
+        "image": "https://rococops.com/files/editor/202406241209521564310462.jpg",
+        "caption": "양 측면 전후사진입니다."
+      },
+      {
+        "src": "nose/hump/555",
+        "image": "https://rococops.com/files/editor/202404301332232058816714.jpg",
+        "caption": "수술 전후 4주 옆라인입니다."
+      },
+      {
+        "src": "nose/hump/493",
+        "image": "https://rococops.com/files/editor/202312061331241889153750.jpg",
+        "caption": "우 측면 수술 전후 5주째 사진입니다."
+      },
+      {
+        "src": "nose/hump/462",
+        "image": "https://rococops.com/files/editor/20230109142008292178392.jpg",
+        "caption": "우측면 전후사진입니다."
+      },
+      {
+        "src": "nose/hump/446",
+        "image": "https://rococops.com/files/editor/202211161042011957479537.jpg",
+        "caption": "수술 후 10주 우측면 전후사진입니다."
+      },
+      {
+        "src": "nose/hump/339",
+        "image": "https://rococops.com/files/editor/202007011145081520496504.jpg",
+        "caption": "우측면 수술전후 사진입니다."
+      }
     ]
   },
-
   "logs": {
     "title": "대표 사례 — 원장 기록",
     "items": [
-      {"src": "nose/hump/550", "tag": "무보형물 · 굴곡"},
-      {"src": "nose/hump/555", "tag": "굴곡 최소화"},
-      {"src": "nose/hump/416", "tag": "원인"},
-      {"src": "nose/hump/593", "tag": "심한 매부리"},
-      {"src": "nose/hump/329", "tag": "여자 매부리코"},
-      {"src": "nose/hump/339", "tag": "남자 매부리코"}
+      {
+        "src": "nose/hump/550",
+        "tag": "무보형물 · 굴곡"
+      },
+      {
+        "src": "nose/hump/555",
+        "tag": "굴곡 최소화"
+      },
+      {
+        "src": "nose/hump/416",
+        "tag": "원인"
+      },
+      {
+        "src": "nose/hump/593",
+        "tag": "심한 매부리"
+      },
+      {
+        "src": "nose/hump/329",
+        "tag": "여자 매부리코"
+      },
+      {
+        "src": "nose/hump/339",
+        "tag": "남자 매부리코"
+      }
     ]
   },
-
   "faq": [
-    {"q": "매부리코 수술에 보형물을 꼭 써야 하나요?", "a": "미간높이가 어느정도 확보되면 보형물 없이 매부리코를 교정할 수 있답니다. 미간이 낮아서 라인이 안나오는 경우는 어쩔 수 없이 보형물을 사용해야 한답니다.", "src": "nose/hump/81"},
-    {"q": "실리콘을 넣지 않으면 매부리가 다시 자란다던데요?", "a": "매부리는 자라는 것이 아니랍니다. 전혀 근거없는 말이며, 그냥 수술경험이나 술기의 차이라고 생각하시면 되겠습니다.", "src": "nose/hump/81"},
-    {"q": "보형물 없이 수술하면 콧대에 굴곡이 남나요?", "a": "무보형물 방식의 가장 큰 단점은 콧대쪽에 굴곡이 남는다는 것인데요, 적당한 굴곡이 남는 것은 개인적으로는 오히려 코가 자연스럽게 보이는 장점이라고 생각하지만, 콧대에 이식한 연골이 많이 흡수되어 예상보다 많은 굴곡이 생기는 경우는 6개월 이후 볼룸을 보충해주는 추가교정이 필요할 수 있습니다.", "src": "nose/hump/555"},
-    {"q": "매부리코인데 휜코 교정도 같이 해야 하나요?", "a": "매부리코는 99% 휘어있다고 생각하셔도 됩니다.", "src": "nose/hump/550"}
+    {
+      "q": "매부리코 수술에 보형물을 꼭 써야 하나요?",
+      "a": "미간높이가 어느정도 확보되면 보형물 없이 매부리코를 교정할 수 있답니다. 미간이 낮아서 라인이 안나오는 경우는 어쩔 수 없이 보형물을 사용해야 한답니다.",
+      "src": "nose/hump/81"
+    },
+    {
+      "q": "실리콘을 넣지 않으면 매부리가 다시 자란다던데요?",
+      "a": "매부리는 자라는 것이 아니랍니다. 전혀 근거없는 말이며, 그냥 수술경험이나 술기의 차이라고 생각하시면 되겠습니다.",
+      "src": "nose/hump/81"
+    },
+    {
+      "q": "보형물 없이 수술하면 콧대에 굴곡이 남나요?",
+      "a": "무보형물 방식의 가장 큰 단점은 콧대쪽에 굴곡이 남는다는 것인데요, 적당한 굴곡이 남는 것은 개인적으로는 오히려 코가 자연스럽게 보이는 장점이라고 생각하지만, 콧대에 이식한 연골이 많이 흡수되어 예상보다 많은 굴곡이 생기는 경우는 6개월 이후 볼룸을 보충해주는 추가교정이 필요할 수 있습니다.",
+      "src": "nose/hump/555"
+    },
+    {
+      "q": "매부리코인데 휜코 교정도 같이 해야 하나요?",
+      "a": "매부리코는 99% 휘어있다고 생각하셔도 됩니다.",
+      "src": "nose/hump/550"
+    }
   ],
-
   "related": [
-    {"href": "nose/osteotomy", "name": "절골술"},
-    {"href": "nose/bulbous", "name": "복코"},
-    {"href": "nose/long", "name": "긴코"},
-    {"href": "nose/male", "name": "남자의 코성형"},
-    {"href": "nose/septal", "name": "비중격연골 코성형"},
-    {"href": "nostril/alar-lowering", "name": "비공내리기"}
+    {
+      "href": "nose/osteotomy",
+      "name": "절골술"
+    },
+    {
+      "href": "nose/bulbous",
+      "name": "복코"
+    },
+    {
+      "href": "nose/long",
+      "name": "긴코"
+    },
+    {
+      "href": "nose/male",
+      "name": "남자의 코성형"
+    },
+    {
+      "href": "nose/septal",
+      "name": "비중격연골 코성형"
+    },
+    {
+      "href": "nostril/alar-lowering",
+      "name": "비공내리기"
+    }
   ],
-
   "review_banner_subject": "매부리코 수술",
-  "cases_visible": 9
+  "cases_visible": 9,
+  "surgery_info": [
+    {
+      "label": "마취",
+      "value": "수면마취",
+      "src": "nose/hump/593",
+      "quote": "수면마취하에"
+    },
+    {
+      "label": "수술시간",
+      "value": "1시간 정도",
+      "src": "nose/hump/593",
+      "quote": "1시간 정도 걸리는 수술로"
+    },
+    {
+      "label": "회복",
+      "value": "멍과 붓기 약 2주, 기본 회복기간 2주",
+      "src": "nose/hump/593",
+      "quote": "기본 회복기간은 2주 생각하시면 됩니다"
+    },
+    {
+      "label": "붓기",
+      "value": "미세한 잔붓기는 1년 6개월까지",
+      "src": "nose/hump/593",
+      "quote": "잔붓기는 1년6개월까지"
+    }
+  ],
+  "info_only": true,
+  "_comment_info_only": "12/28: 12/11 제목 교체 쪽(1/8 판정 전)이라 생성기가 제목·설명·구조화데이터를 다시 쓰지 않고 병원·수술 정보 칸만 넣는다. 판정 뒤 지운다."
 }
