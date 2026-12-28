@@ -1,6 +1,7 @@
 // 휴대폰(ntfy) 접수 알림 공용 함수 — consult.js·reserve.js에서 함께 씀
 // 파일 이름이 밑줄(_)로 시작해 Vercel 함수로 세지 않음(Hobby 12개 한도)
-// ntfy.sh는 공개·비암호화라 본문에 이름·연락처·내용을 넣지 않는다. 건수·종류만.
+// ntfy.sh는 공개·비암호화라 본문에 이름·연락처·이메일·환자가 쓴 글·사진을 넣지 않는다.
+// 12/28 대표 "중요내용은 같이": 직원(업무폰) 알림에는 종류·부위·희망 날짜/시간만 넣고, 누르면 rococops 관리자의 그 접수 화면(로그인 필요, 주소엔 번호만)이 열린다.
 
 const KST = 9 * 3600 * 1000;
 
@@ -43,10 +44,22 @@ export function staffDelay(now = Date.now()) {
   return null;
 }
 
-async function send(topic, body, delay) {
+// 관리자 화면 주소(번호만). key 예: jc:123(저널 상담), jr:45(저널 예약)
+export function adminUrl(key) {
+  return key ? `https://rococops.com/admin/?p=item&k=${encodeURIComponent(key)}` : '';
+}
+// 요일 붙인 날짜: '2026-12-30' → '12/30(수)'
+export function dateKo(ymd) {
+  const d = new Date(`${ymd}T00:00:00Z`);
+  if (isNaN(d)) return String(ymd || '');
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${'일월화수목금토'[d.getUTCDay()]})`;
+}
+
+async function send(topic, body, delay, title = 'Rococo', click = '') {
   await fetch(`https://ntfy.sh/${topic}`, {
     method: 'POST',
-    headers: { Title: 'Rococo', Priority: 'high', ...(delay ? { Delay: delay } : {}) },
+    // 한글 제목은 머리글에 그대로 못 넣어서 RFC 2047 로 감쌈(ntfy 지원)
+    headers: { Title: `=?UTF-8?B?${Buffer.from(title, 'utf8').toString('base64')}?=`, Priority: 'high', ...(click ? { Click: click } : {}), ...(delay ? { Delay: delay } : {}) },
     body,
     signal: AbortSignal.timeout(5000)
   });
@@ -54,14 +67,14 @@ async function send(topic, body, delay) {
 
 // 대표님 알림과 직원 알림을 따로 보냄. 어느 쪽이 실패해도 다른 쪽·접수에는 영향 없음
 // ownerBody: 대표님 주제 본문(기존 문구 그대로), staffBody: 직원 주제 본문("새 상담 1건"처럼 종류·건수만, 2026-12-04 대표)
-export async function notifyNew(ownerBody, staffBody) {
+export async function notifyNew(ownerBody, staffBody, staffTitle = 'Rococo', click = '') {
   try {
     if (process.env.NTFY_TOPIC) await send(process.env.NTFY_TOPIC, ownerBody, ownerDelay());
   } catch (e) {
     console.error('ntfy send error:', e.message);
   }
   try {
-    if (process.env.NTFY_STAFF_TOPIC) await send(process.env.NTFY_STAFF_TOPIC, staffBody, staffDelay());
+    if (process.env.NTFY_STAFF_TOPIC) await send(process.env.NTFY_STAFF_TOPIC, staffBody, staffDelay(), staffTitle, click);
   } catch (e) {
     console.error('ntfy staff send error:', e.message);
   }

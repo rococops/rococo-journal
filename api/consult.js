@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { verifyTurnstile, makeTicket } from './_turnstile.js';
-import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
+import { notifyNew, adminUrl } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
 import { cleanSource, insertWithSource } from './_source.js';
 import { cleanPhone } from './_phone.js';   // 전화번호 정리(+82·띄어쓰기 허용)   // 유입 경로(첫 방문 referrer·UTM·채널)
 
@@ -219,7 +219,7 @@ async function handleSubmit(req, res) {
   const post_password_hash = password ? await bcrypt.hash(String(password), 10) : null;
 
   // 유입 경로 칸(first_referrer·landing_path·utm_*·channel)은 DB에 칸이 없으면 빼고 저장됨
-  const { error: dbError } = await insertWithSource(supabase, 'inquiries', {
+  const { data: insRows, error: dbError } = await insertWithSource(supabase, 'inquiries', {
       name, phone, email, contact_method, message, source,
       title: (title && String(title).trim()) || '상담 문의',
       photos: photoPaths, post_password_hash,
@@ -255,7 +255,7 @@ async function handleSubmit(req, res) {
   }
 
   // 휴대폰(ntfy) 알림 — 건수·종류만(이름·연락처·내용 금지). 대표님(NTFY_TOPIC)·직원(NTFY_STAFF_TOPIC, 있을 때만) 따로 보내고 실패해도 접수에 영향 없음
-  await notifyNew('[저널] 새 상담 도착', '새 상담 1건');
+  await notifyNew('[저널] 새 상담 도착', `연락 ${contact_method || '-'} · 눌러서 관리자에서 확인`, '저널 온라인상담 1건', adminUrl(insRows?.[0]?.id ? `jc:${insRows[0].id}` : ''));
 
   return res.status(200).json({ ok: true });
 }

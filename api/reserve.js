@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { verifyTurnstile } from './_turnstile.js';
-import { notifyNew } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
+import { notifyNew, adminUrl, dateKo } from './_ntfy.js';   // 대표님·직원 휴대폰 알림(지연 규칙 포함)
 import { openSlots } from './_reserve_rules.js';   // 휴무일(일요일·공휴일)·당일 예약 규칙
 import { cleanSource, insertWithSource } from './_source.js';
 import { cleanPhone } from './_phone.js';   // 전화번호 정리(+82·띄어쓰기 허용)   // 유입 경로(첫 방문 referrer·UTM·채널)
@@ -65,11 +65,11 @@ export default async function handler(req, res) {
       .from('reservations').select('id').eq('date',date).eq('time',time).neq('status','cancelled');
     if (dup?.length) return res.status(409).json({ error: '이미 예약된 시간입니다. 다른 시간을 선택해주세요.' });
 
-    const { error } = await insertWithSource(supabase, 'reservations',
+    const { data: insRows, error } = await insertWithSource(supabase, 'reservations',
       { name, phone, contact_method, visit_type, category, date, time }, cleanSource((req.body || {}).src));
     if (error) return res.status(500).json({ error: error.message });
     // 휴대폰(ntfy) 알림 — 건수·종류만(이름·연락처·내용 금지). 대표님(NTFY_TOPIC)·직원(NTFY_STAFF_TOPIC, 있을 때만) 따로 보내고 실패해도 접수에 영향 없음
-    await notifyNew('[저널] 새 진료 예약 도착', '새 예약 1건');
+    await notifyNew('[저널] 새 진료 예약 도착', `${category} · ${dateKo(date)} ${time} 희망 · ${visit_type}`, '저널 예약 1건', adminUrl(insRows?.[0]?.id ? `jr:${insRows[0].id}` : ''));
     return res.status(200).json({ ok:true });
   }
 

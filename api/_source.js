@@ -113,12 +113,12 @@ export function cleanSource(src) {
 
 // 유입 칸을 붙여 insert. DB에 칸이 아직 없으면(SQL 실행 전) 칸을 빼고 다시 넣어 접수는 늘 성공
 export async function insertWithSource(supabase, table, row, srcRow) {
-  const first = await supabase.from(table).insert({ ...row, ...srcRow });
+  const first = await supabase.from(table).insert({ ...row, ...srcRow }).select('id');   // 12/28: 알림에서 관리자 화면을 열려고 번호를 받음
   if (!first.error) return first;
   const msg = `${first.error.code || ''} ${first.error.message || ''}`;
   if (/PGRST204|42703|column/i.test(msg)) {
     console.warn(`${table}: 유입 칸 없음 — 칸 빼고 저장(api/_inquiry_source.sql 실행 필요)`);
-    return supabase.from(table).insert(row);
+    return supabase.from(table).insert(row).select('id');
   }
   return first;
 }
