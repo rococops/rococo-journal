@@ -1565,7 +1565,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .form-textarea {
   width: 100%;
   padding: 0.85rem 1rem;
-  font-size: 14px;
+  font-size: 16px;   /* 12/28: 16px 보다 작으면 아이폰이 칸을 누를 때 화면을 확대함 */
+  scroll-margin-top: 72px;   /* 빠진 칸으로 갈 때 위쪽 고정 머리줄(52px)에 가리지 않게 */
   font-family: inherit;
   color: var(--black);
   border: 1px solid var(--gray-200);

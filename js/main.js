@@ -288,6 +288,33 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.appendChild(bar);
     document.body.classList.add('has-cta-bar');
 
+    // 12/28 대표 "칸 옮길 때마다 따라와서 거슬림": 입력 칸에 커서가 있는 동안(=키보드가 떠 있는 동안) 아래 버튼 줄·카톡 동그라미를 숨김.
+    //  칸 사이를 옮길 때는 focusout→focusin 사이가 잠깐이라 250ms 기다려 깜빡이지 않게 함.
+    //  갤럭시 뒤로 가기처럼 키보드만 내려가고 커서가 칸에 남으면 visualViewport 높이로 키보드가 내려간 걸 보고 다시 보임.
+    //  입력하는 동안은 smooth 스크롤도 끔(칸 옮길 때 화면이 미끄러지듯 따라오지 않게).
+    (function () {
+      var css2 = document.createElement('style');
+      css2.textContent = '@media (max-width:768px){body.typing .cta-bar,body.typing .kakao-float{display:none!important}' +
+        'body.typing.has-cta-bar{padding-bottom:0}html.typing{scroll-behavior:auto}}';
+      document.head.appendChild(css2);
+      var FIELD = 'input:not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit]):not([type=hidden]),textarea,select';
+      var vv = window.visualViewport, fullH = vv ? vv.height : window.innerHeight, t = null;
+      function isField(el) { return el && el.matches && el.matches(FIELD); }
+      function keyboardUp() { return vv ? vv.height < fullH * 0.8 : true; }
+      function set(on) { document.body.classList.toggle('typing', on); document.documentElement.classList.toggle('typing', on); }
+      document.addEventListener('focusin', function (e) { if (isField(e.target)) { clearTimeout(t); set(true); } });
+      document.addEventListener('focusout', function () {
+        clearTimeout(t);
+        t = setTimeout(function () { if (!isField(document.activeElement)) set(false); }, 250);
+      });
+      if (vv) vv.addEventListener('resize', function () {
+        if (!isField(document.activeElement)) fullH = Math.max(fullH, vv.height);   // 주소창 접힘 등으로 커진 높이 반영
+        if (document.body.classList.contains('typing') && !keyboardUp()) set(false);   // 키보드만 내려감
+        else if (isField(document.activeElement) && keyboardUp()) set(true);          // 다시 칸을 눌러 키보드가 올라옴
+      });
+      window.addEventListener('orientationchange', function () { setTimeout(function () { fullH = vv ? vv.height : window.innerHeight; }, 500); });
+    })();
+
     // 기존 동그란 카톡 버튼도 클릭 수 측정
     [].forEach.call(document.querySelectorAll('.kakao-float'), function (a) {
       a.addEventListener('click', function () { track('click_kakao'); });
