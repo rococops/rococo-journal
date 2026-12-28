@@ -458,7 +458,7 @@ form.querySelectorAll('input[name="contact_method"]').forEach(function (r) {
     updateContactFields();
     const target = document.getElementById(r.value === '이메일' ? 'email' : 'phone');
     // 12/28: 터치 기기에서는 자동으로 칸을 옮기지 않음(키보드가 갑자기 올라와 불편). PC만 바로 입력할 수 있게 커서 이동
-    if (!target.value && !window.matchMedia('(hover: none)').matches) target.focus({ preventScroll: false });
+    if (!target.value && !window.matchMedia('(hover: none), (pointer: coarse)').matches) target.focus({ preventScroll: false });
   });
 });
 updateContactFields();   // 뒤로 가기 등으로 선택이 남아 있을 때

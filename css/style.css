@@ -1565,7 +1565,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .form-textarea {
   width: 100%;
   padding: 0.85rem 1rem;
-  font-size: 16px;   /* 12/28: 16px 보다 작으면 아이폰이 칸을 누를 때 화면을 확대함 */
+  font-size: 14px;
   scroll-margin-top: 72px;   /* 빠진 칸으로 갈 때 위쪽 고정 머리줄(52px)에 가리지 않게 */
   font-family: inherit;
   color: var(--black);
@@ -1688,6 +1688,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 @media (max-width: 768px) {
   .radio-group { flex-direction: column; }
+  .form-input, .form-textarea { font-size: 16px; }   /* 12/28: 16px 보다 작으면 아이폰이 칸을 누를 때 화면을 확대함 */
 }
 
 /* 카카오채널 플로팅 버튼 */

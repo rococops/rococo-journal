@@ -297,22 +297,37 @@ document.addEventListener('DOMContentLoaded', function () {
       css2.textContent = '@media (max-width:768px){body.typing .cta-bar,body.typing .kakao-float{display:none!important}' +
         'body.typing.has-cta-bar{padding-bottom:0}html.typing{scroll-behavior:auto}}';
       document.head.appendChild(css2);
-      var FIELD = 'input:not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit]):not([type=hidden]),textarea,select';
-      var vv = window.visualViewport, fullH = vv ? vv.height : window.innerHeight, t = null;
-      function isField(el) { return el && el.matches && el.matches(FIELD); }
-      function keyboardUp() { return vv ? vv.height < fullH * 0.8 : true; }
+      var FIELD = 'input:not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit]):not([type=hidden]):not([type=file]),textarea,select';
+      var vv = window.visualViewport, t = null;
+      var kbSeen = false;   // 이번 입력에서 키보드가 다 올라온 적이 있는지(올라오는 도중 높이 변화에 깜빡이지 않게)
+      function height() { return vv ? vv.height * vv.scale : window.innerHeight; }   // 두 손가락 확대는 키보드로 보지 않음
+      var fullH = height();
+      function isField(el) { return !!(el && el.matches && el.matches(FIELD)); }
+      function keyboardUp() { return height() < fullH * 0.8; }
       function set(on) { document.body.classList.toggle('typing', on); document.documentElement.classList.toggle('typing', on); }
-      document.addEventListener('focusin', function (e) { if (isField(e.target)) { clearTimeout(t); set(true); } });
-      document.addEventListener('focusout', function () {
+      function later() {   // 잠깐 기다렸다가, 정말 입력이 끝났을 때만 다시 보임
         clearTimeout(t);
-        t = setTimeout(function () { if (!isField(document.activeElement)) set(false); }, 250);
+        t = setTimeout(function () {
+          if (isField(document.activeElement) && !(kbSeen && !keyboardUp())) return;
+          kbSeen = false;
+          set(false);
+        }, 250);
+      }
+      document.addEventListener('focusin', function (e) {
+        if (!isField(e.target)) return;
+        clearTimeout(t);
+        kbSeen = keyboardUp();
+        set(true);
       });
+      document.addEventListener('focusout', later);
       if (vv) vv.addEventListener('resize', function () {
-        if (!isField(document.activeElement)) fullH = Math.max(fullH, vv.height);   // 주소창 접힘 등으로 커진 높이 반영
-        if (document.body.classList.contains('typing') && !keyboardUp()) set(false);   // 키보드만 내려감
-        else if (isField(document.activeElement) && keyboardUp()) set(true);          // 다시 칸을 눌러 키보드가 올라옴
+        if (!isField(document.activeElement)) { fullH = Math.max(fullH, height()); return; }   // 주소창 접힘 등으로 커진 높이 반영
+        if (keyboardUp()) { clearTimeout(t); kbSeen = true; set(true); }   // 키보드가 올라옴(커서가 남은 칸을 다시 누른 경우 포함)
+        else if (kbSeen) later();   // 키보드만 내려감
       });
-      window.addEventListener('orientationchange', function () { setTimeout(function () { fullH = vv ? vv.height : window.innerHeight; }, 500); });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(function () { if (!isField(document.activeElement)) fullH = height(); }, 500);
+      });
     })();
 
     // 기존 동그란 카톡 버튼도 클릭 수 측정
