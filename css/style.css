@@ -2575,3 +2575,7 @@ html, body { overflow-x: clip; }
 .lp-info a{text-decoration:underline;text-underline-offset:2px}
 .lp-info .lp-info-src{font-size:.78rem;color:#8d8478;margin-left:.3rem;white-space:nowrap}
 @media (max-width:640px){.lp-info{font-size:.9rem}.lp-info th{width:4.6rem;padding-right:.5rem}}
+.lp-info{table-layout:fixed;max-width:100%}
+.lp-info td{overflow-wrap:anywhere;word-break:keep-all}
+.guide-answer + .lp-info-sec,.lp-info-sec{max-width:100%;overflow:hidden}
+.article-content{min-width:0}

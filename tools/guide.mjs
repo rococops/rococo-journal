@@ -290,7 +290,40 @@ const ANSWER_BOX = {
   'gangnam-revision-rhinoplasty-removal-or-revision': { q: '강남 코재수술, 보형물 제거만 해도 되나요?', a: ['제거만 원하신다면 그렇게 해 드릴 수 있지만, 제거수술은 제거로 끝나는 수술이지 모양을 만드는 수술이 아닙니다.', '모양까지 챙기고 싶다면 그건 코재수술입니다.'] },
   'gangnam-rhinoplasty-natural-plan': { q: '강남 자연스러운 코성형, 어떻게 계획하나요?', a: ['코성형은 보통 코끝은 자기 몸에서 얻은 연골(자가연골)로 높이고, 콧대는 실리콘 같은 보형물로 높이는 구조로 이루어집니다.', '각각의 코 상태와 환자분의 요구에 맞는 재료가 있을 뿐이고, 같은 재료라도 어떻게 수술하느냐에 따라 결과가 달라집니다.'] },
   'quick-cheekbone-recovery': { q: '광대축소술 회복 기간은?', a: ['옆광대만 넣는 15분 광대축소술은 대부분 2~3일이면 화장으로 가릴 수 있는 정도가 되고, 45도 광대까지 줄이는 변형15분 광대축소술은 1~2주가 걸립니다.', '기본 붓기는 3개월까지 빠지고, 미세한 잔붓기는 1년에서 1년 6개월까지 빠지면서 광대가 더 작아 보입니다.'] },
+  // 12/28 2차: 질문 그대로 가이드(초안) + 매부리코 첫 문단 보강
+  'hump-nose-implant-or-not': { q: '매부리코 수술은 어떻게 하나요?', a: ['매부리코 수술방법은 크게 두 가지입니다.', '보형물 없이 자가연골만으로 교정하는 방법과, 보형물을 사용하는 방법입니다.', '수술은 수면마취로 1시간 전후, 회복은 1주일 정도입니다.'] },
+  'deviated-nose-correction-how': { q: '휜코 교정은 어떻게 하나요?', a: ['대부분의 휜코는 안면중심축이 틀어진 것이 주된 원인입니다.', '정면에서 콧대가 1자에 가까워지는 대신 비주가 휘어지거나 콧구멍 비대칭이 생기는 단점이 함께 따라옵니다.'] },
+  'first-rhinoplasty-how-to-choose': { q: '첫 코성형 병원, 무엇을 보고 고르나요?', a: ['첫째, 의사의 수술 실력과 경험입니다.', '셋째, 수술 후 오랜 시간이 흘러도 가족처럼 돌봐주는 의사입니다.'] },
+  'gangnam-nose-focused-clinic-check': { q: '강남 코 중심 성형외과, 무엇을 확인하나요?', a: ['제가 집도하는 코수술은 코재수술이 대략 80%, 코 첫수술이 대략 20% 정도 됩니다.'] },
 };
+
+// 12/28 2차: 대표페이지(1차)와 같은 '병원·수술 정보' 칸 (lp-info 스타일 공유). 원문 근거가 있는 줄만.
+const INFO_COMMON = [
+  ['집도', '<a href="../../about/">성형외과 전문의 김상호 원장</a> · 로코코성형외과'],
+  ['위치', '서울 강남구 압구정 · 논현로 842 압구정빌딩 3층<br>압구정역 3번 출구 (신사역·논현역·신논현역·강남역에서도 지하철로) <a class="lp-info-src" href="../../about/location/">오시는 길</a>'],
+];
+const INFO_BOX = {
+  'deviated-nose-correction-how': [
+    ['수술 방법', '비중격 바닥을 옮겨 코끝을 얼굴 중심축에 맞춘 뒤 비중격연장이식', '/nose/column/532/'],
+    ['마취', '수면마취 (매부리코·휜코 교정 사례)', '/nose/male/338/'],
+  ],
+  'first-rhinoplasty-how-to-choose': [
+    ['진료', '100% 예약제', '/about/location/'],
+    ['수술 정보', '비개방 코성형 기준: 수면마취, 1시간 전후, 회복기간 1주일', '/nose/scarless/8/'],
+  ],
+  'gangnam-nose-focused-clinic-check': [
+    ['진료', '100% 예약제', '/about/location/'],
+    ['원장 직접', '늑연골 채취부터 마취·봉합·드레싱까지', '/nose/revision/129/'],
+  ],
+};
+
+function infoBoxHtml(post) {
+  const rows = INFO_BOX[post.slug];
+  if (!rows) return '';
+  const tr = (a, b) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`;
+  const extra = rows.map(([l, v, src]) => tr(esc(l), `${esc(v)} <a class="lp-info-src" href="../..${src}">원문</a>`));
+  return `<section class="lp-info-sec" id="lp-info"><h2 class="lp-h3 lp-info-title">병원·수술 정보</h2><table class="lp-info">${INFO_COMMON.map(([a, b]) => tr(a, b)).join('')}${extra.join('')}</table></section>`;
+}
 
 function answerBoxHtml(post) {
   const box = ANSWER_BOX[post.slug];
@@ -381,7 +414,7 @@ ${HEADER(root, nav)}
   <div class="container">
     <div class="article-layout">
       <div class="article-content">
-        ${answerBoxHtml(post)}
+        ${answerBoxHtml(post)}${infoBoxHtml(post)}
         ${renderBody(post.body, post.title)}
         ${sourcesHtml}
         ${lpBox}
