@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>늑연골 코성형 부작용은 뭐가 있나요? 늑연골을 얻는 자리와 코로 나눠 봅니다</title>
+    <link>https://journal.rococops.com/guide/rib-cartilage-side-effects/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/rib-cartilage-side-effects/</guid>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>코성형</category>
+    <description>늑연골 코성형의 부작용은 늑연골을 얻는 자리와 코, 두 곳으로 나눠 보시면 됩니다. 늑연골을 얻는 자리의 기흉과 흉터, 코의 휘어짐과 흡수, 코끝이 뾰족하게 비치는 문제를 제 수술 기준으로 정리했습니다.</description>
+  </item>
   <item>
     <title>무턱 보형물 수술은 어떻게 할까 — 입안 절개, 고정 방법, 턱이 길어지지 않게 하는 법</title>
     <link>https://journal.rococops.com/guide/weak-chin-implant-surgery/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>코재수술</category>
     <description>코재수술 상담에서는 무엇을 묻느냐에 따라 얻는 정보가 달라집니다. 이전 수술 기록을 솔직하게 적어야 하는 이유, 객관적인 질문을 해야 하는 이유, 수술 목표를 정하는 법을 정리했습니다.</description>
-  </item>
-  <item>
-    <title>광대축소술만으로 부족한 이유 — 광대가 나와 보이는 세 가지 원인</title>
-    <link>https://journal.rococops.com/guide/cheekbone-reduction-liposuction/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/cheekbone-reduction-liposuction/</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>광대성형</category>
-    <description>광대축소술로 뼈를 줄여도 광대가 여전히 커 보이는 경우가 있습니다. 광대가 나와 보이는 세 가지 원인과, 광대라인 지방흡입과 지방이식을 함께 고려하는 이유를 정리했습니다.</description>
   </item>
 </channel>
 </rss>
