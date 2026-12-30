@@ -43,6 +43,7 @@
 .post-meta { font-size: .78rem; color: var(--gray-400); }
 .post-body { font-size: .9rem; line-height: 1.9; color: var(--black); white-space: pre-wrap; }
 .post-photos { font-size: .8rem; color: var(--gray-400); margin-top: 1rem; }
+.post-photos img { display: block; max-width: 100%; height: auto; margin-top: .75rem; border-radius: 8px; }
 .post-reply { margin-top: 1.75rem; padding: 1.25rem 1.4rem; background: var(--gray-50); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
 .post-reply-label { font-size: .74rem; font-weight: 800; color: var(--accent); letter-spacing: .06em; margin-bottom: .55rem; }
 .post-reply-body { font-size: .88rem; line-height: 1.9; color: var(--gray-600); white-space: pre-wrap; }
@@ -233,7 +234,12 @@ function renderPost(q) {
 
   var photos = document.getElementById('post-photos');
   if (q.photo_count) {
-    photos.textContent = '첨부하신 사진 ' + q.photo_count + '장 — 원장님과 담당자만 열람합니다.';
+    photos.textContent = '첨부하신 사진 ' + q.photo_count + '장 — 본인과 원장님, 담당자만 열람합니다.';
+    (q.photo_urls || []).forEach(function (u, i) {
+      var im = document.createElement('img');
+      im.src = u; im.alt = '첨부 사진 ' + (i + 1);
+      photos.appendChild(im);
+    });
     photos.hidden = false;
   } else photos.hidden = true;
 

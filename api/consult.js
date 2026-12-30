@@ -145,7 +145,14 @@ async function handleView(req, res) {
   delete row.post_password_hash;
   delete row.member_id;
   row.name = maskName(row.name);
-  row.photo_count = Array.isArray(row.photos) ? row.photos.length : 0;
+  // 첨부 사진 — 위에서 본인 확인을 마친 사람에게만 1시간짜리 임시 주소로 보여줌(보관함은 비공개 그대로)
+  const paths = Array.isArray(row.photos) ? row.photos : [];
+  row.photo_count = paths.length;
+  row.photo_urls = [];
+  if (paths.length) {
+    const { data: signed } = await supabase.storage.from(BUCKET).createSignedUrls(paths, 3600);
+    row.photo_urls = (signed || []).map(s => s.signedUrl).filter(Boolean);
+  }
   delete row.photos;
 
   return res.status(200).json({ ok: true, inquiry: row });
