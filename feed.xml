@@ -6,7 +6,16 @@
   <atom:link href="https://journal.rococops.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>로코코성형외과 김상호 원장이 직접 쓰는 성형 가이드</description>
   <language>ko-KR</language>
-  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>뒷광대축소술, 턱관절을 지키려면 어디까지 줄일까 — 수술 방식과 안전</title>
+    <link>https://journal.rococops.com/guide/rear-cheekbone-tmj-safety/</link>
+    <guid isPermaLink="true">https://journal.rococops.com/guide/rear-cheekbone-tmj-safety/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <author>김상호 원장</author>
+    <category>광대성형</category>
+    <description>뒷광대는 턱관절 일부를 이루는 부위라서 다 깎아낼 수 없습니다. 뒷광대축소술이 도움이 되는 얼굴, 줄이는 범위, 안면신경 위험을 피하려고 쓰는 기구, 고정 플레이트가 남는 경우의 차이를 정리했습니다.</description>
+  </item>
   <item>
     <title>신사동·신사역 근처에서 코성형 상담을 앞두고 있어요, 무엇을 준비하면 되나요?</title>
     <link>https://journal.rococops.com/guide/sinsa-rhinoplasty-consultation-prep/</link>
@@ -267,15 +276,6 @@
     <author>김상호 원장</author>
     <category>광대성형</category>
     <description>광대 재수술 중에는 드물게 넣은 광대를 원래대로 빼 달라는 요청이 있습니다. 첫 수술 후 2주 시점에서 고정 없이 되돌린 사례와 고정이 필요한 조건을 원장이 정리했습니다.</description>
-  </item>
-  <item>
-    <title>콧날개올리기, 한쪽만 처진 콧날개를 올리는 수술 — 변화량은 1~1.5mm</title>
-    <link>https://journal.rococops.com/guide/alar-raising-asymmetry/</link>
-    <guid isPermaLink="true">https://journal.rococops.com/guide/alar-raising-asymmetry/</guid>
-    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
-    <author>김상호 원장</author>
-    <category>콧구멍</category>
-    <description>콧날개올리기는 처진 콧날개를 위로 올려 코끝 모양과 비대칭을 다듬는 수술입니다. 필요한 경우, 콧구멍 안쪽으로만 수술해 흉터가 없다는 장점, 변화량이 적다는 한계를 설명합니다.</description>
   </item>
 </channel>
 </rss>
