@@ -516,9 +516,14 @@ def apply_guides_only(page_dir, data):
     bom = open(path, 'rb').read(3) == b'\xef\xbb\xbf'
     root = '../' * data['page'].strip('/').count('/') + '../'
     m = re.search(r'<section class="section lp lp-guides-sec" id="lp-guides">.*?</section>', raw, re.S)
-    if not m:
-        return False
-    out = raw[:m.start()] + Renderer(data, root).guides().strip('\n') + raw[m.end():]
+    block = Renderer(data, root).guides().strip('\n')
+    if m:
+        out = raw[:m.start()] + block + raw[m.end():]
+    else:  # 가이드가 나중에 생긴 시술: 자주 묻는 질문 앞에 새로 넣는다
+        at = raw.find('<section class="section lp" id="lp-faq">')
+        if not block or at < 0:
+            return False
+        out = raw[:at] + block + '\n' + raw[at:]
     if out != raw:
         with open(path, 'w', encoding='utf-8-sig' if bom else 'utf-8') as fp:
             fp.write(out)

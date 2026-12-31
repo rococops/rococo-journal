@@ -341,6 +341,35 @@ function answerBoxHtml(post) {
   return `<div class="guide-answer"><p class="guide-answer-label">짧은 답</p><p class="guide-answer-q">${esc(box.q)}</p>${box.a.map(s => `<p>${esc(s)}</p>`).join('')}</div>`;
 }
 
+// '이어서 읽을 글': 같은 시술 글을 날짜순으로 둥글게 이어 다음 3편, 나머지는 같은 태그의 다른 시술 글로 채운다.
+// 모든 글이 비슷한 수의 링크를 받게 하려는 것 (tools/guide_next_reads.mjs 가 기존 페이지에도 같은 함수를 씀)
+export function nextReads(post, posts, count = 4) {
+  const pathOf = (p) => (landingFor(p) || {}).path || '';
+  const all = [post, ...posts.filter(o => o.slug !== post.slug)]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(a.slug).localeCompare(String(b.slug)));
+  const ring = (test) => {
+    const list = all.filter(p => p.slug === post.slug || test(p));
+    const i = list.findIndex(p => p.slug === post.slug);
+    return [...list.slice(i + 1), ...list.slice(0, i)];
+  };
+  const same = ring(p => pathOf(p) === pathOf(post));
+  const near = ring(p => p.tag === post.tag && pathOf(p) !== pathOf(post));
+  const picked = [];
+  for (const p of [...same.slice(0, count - 1), ...near, ...same, ...ring(() => true)]) {
+    if (picked.length >= count) break;
+    if (!picked.some(x => x.slug === p.slug)) picked.push(p);
+  }
+  return picked;
+}
+
+export function nextReadsHtml(items, root) {
+  if (!items.length) return '';
+  return `<div class="guide-sources guide-next">
+          <p class="guide-sources-title">이어서 읽을 글</p>
+          <ul>${items.map(p => `<li><a href="${root}${GUIDE.path}/${esc(p.slug)}/">${esc(p.title)}</a></li>`).join('')}</ul>
+        </div>`;
+}
+
 export function generateGuidePage(post, others = [], opts = {}) {
   const root = '../../';
   const nav = navHtml(root, 'guide');
@@ -370,7 +399,9 @@ export function generateGuidePage(post, others = [], opts = {}) {
 
   const lp = landingFor(post);
   const sameLp = (o) => lp && landingFor(o) && landingFor(o).path === lp.path;
-  const related = others.filter(o => o.slug !== post.slug)
+  // 본문 끝 '이어서 읽을 글' 4편. 최신 글만 고르면 옛 글로 가는 길이 끊겨서 돌아가며 고른다 (2026-12-31)
+  const next = nextReads(post, others);
+  const related = others.filter(o => o.slug !== post.slug && !next.some(n => n.slug === o.slug))
     .sort((a, b) => (sameLp(b) ? 1 : 0) - (sameLp(a) ? 1 : 0)).slice(0, 5);
   // 이 시술의 대표페이지로 가는 박스 (글 끝 + 사이드바)
   const lpBox = lp
@@ -425,6 +456,7 @@ ${HEADER(root, nav)}
         ${answerBoxHtml(post)}${infoBoxHtml(post)}
         ${renderBody(post.body, post.title)}
         ${sourcesHtml}
+        ${nextReadsHtml(next, root)}
         ${lpBox}
         <div class="inline-cta">
           <p class="inline-cta-text">내 경우에도 해당되는지 궁금하신가요?</p>

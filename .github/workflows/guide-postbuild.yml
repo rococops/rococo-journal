@@ -23,12 +23,14 @@ jobs:
         run: |
           python tools/build_feed.py
           python tools/build_llms.py
+          node tools/guide_next_reads.mjs   # 가이드끼리 '이어서 읽을 글' 연결
+          python tools/build_landing.py --guides-only   # 대표페이지 '더 깊이 알아보기' 카드
           python tools/build_home_links.py   # 메인 '최신 성형 가이드'·칼럼 수 자동 갱신
           python tools/localize_remote_images.py --guides
           python tools/seo_postprocess.py --guides
       - name: 바뀐 것이 있으면 커밋
         run: |
-          git add feed.xml llms.txt llms-full.txt en/llms.txt ja/llms.txt zh/llms.txt index.html guide data/img_dims.json images/rococo
+          git add feed.xml llms.txt llms-full.txt en/llms.txt ja/llms.txt zh/llms.txt index.html guide nose nostril cheekbone eye forehead anti-aging data/img_dims.json images/rococo
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
