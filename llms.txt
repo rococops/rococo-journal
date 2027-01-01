@@ -102,7 +102,7 @@
 - [코재수술을 여러 번 해도 오똑해지지 않는 이유, 일자얼굴](https://journal.rococops.com/guide/revision-rhinoplasty-flat-face/): 코재수술을 여러 번 받아도 원하는 입체적인 코가 나오지 않는 분들이 있습니다. 원인이 코가 아니라 코가 놓인 얼굴의 기울기, 일자얼굴에 있는 경우를 설명합니다.
 - [비공내리기 대신 콧날개올리기가 맞는 콧구멍](https://journal.rococops.com/guide/alar-lowering-vs-raising/): 콧구멍을 가리는 대표 수술은 비공내리기와 콧날개올리기입니다. 콧구멍 위쪽이 올라갔는지, 콧날개 아래쪽이 처졌는지에 따라 무엇이 맞는지, 콧날개올리기의 효과와 한계를 정리했습니다.
 - [늑연골 코성형으로 매부리코 재수술하기](https://journal.rococops.com/guide/rib-cartilage-hump-revision/): 매부리코 수술 후 코끝이 들리거나 비주가 처지고 콧대 굴곡이 남아 재수술을 고민하는 분들이 있습니다. 늑연골 코성형으로 매부리코를 재수술한 사례와 미리 알아야 할 점을 정리했습니다.
-- [코재수술 상담에서 자주 듣는 요청 — 분필코와 콧대 시작점](https://journal.rococops.com/guide/revision-rhinoplasty-dorsum/): 콧대가 너무 도드라지는 분필코, 코가 길어 보여 콧대 시작점을 내리고 싶다는 요청은 코재수술 상담에서 자주 듣습니다. 각각의 원인과 실제로 할 수 있는 방법, 한계를 설명합니다.
+- [코재수술 상담에서 자주 듣는 요청 — 분필코와 콧대 시작점](https://journal.rococops.com/guide/revision-rhinoplasty-dorsum/): 콧대 시작점은 보형물 두께에 따라 높아지고 낮아집니다. 시작점을 어디에 잡는지, 이미 수술한 코에서 낮추는 방법과 미간 지방이식, 콧대가 분필처럼 도드라지는 분필코의 원인과 재수술 방향을 설명합니다.
 - [비공내리기 기증진피 단독 수술을 권하지 않는 이유](https://journal.rococops.com/guide/alar-lowering-dermis/): 메가덤이나 알로덤 같은 기증진피로 콧구멍을 내리는 비공내리기는 간단하지만 1년쯤 지나 원래대로 돌아오는 경우가 많습니다. 효과가 오래가지 않는 이유와 재수술이 어려워지는 문제를 설명합니다.
 - [늑연골 코성형으로 갈라진 코끝 교정](https://journal.rococops.com/guide/rib-cartilage-bifid-tip/): 코끝 날개연골이 너무 벌어져 있고 피부가 얇으면 코끝이 두 갈래로 갈라져 보입니다. 비중격을 쓸 수 없는 상태에서 늑연골 코성형으로 갈라진 코끝을 교정한 사례를 설명합니다.
 - [코재수술이 어려워지는 경우 — 메쉬·메드포어 비중격 연장](https://journal.rococops.com/guide/revision-rhinoplasty-mesh/): 메쉬나 메드포어로 코끝을 높인 뒤 코재수술을 하면 제거가 매우 어려운 경우가 있습니다. 비주 지지대와 비중격 연장 방식의 차이, 재수술 경험에서 본 문제점을 개인 견해로 정리했습니다.
@@ -119,7 +119,7 @@
 - [코재수술 후 염증, 코가 붓는 것이 첫 신호입니다](https://journal.rococops.com/guide/revision-rhinoplasty-inflammation/): 코성형·코재수술 후 염증은 통증보다 붓기로 먼저 옵니다. 보형물 거부반응과 염증의 차이, 놓치기 쉬운 초기 증상, 바로 병원에 와야 하는 경우와 대처법을 정리했습니다.
 - [비공내리기 제거 가능할까? 시기와 방법](https://journal.rococops.com/guide/alar-lowering-removal/): 비공내리기는 시간이 지나면 제거할 수 없다는 이야기가 있지만 시기에 관계없이 제거할 수 있습니다. 다만 무엇을 얼마나 제거하느냐에 따라 콧구멍이 다시 올라갈 수 있어 미리 알아야 할 점을 정리했습니다.
 - [늑연골 코성형으로 들린코·들창코 교정하기](https://journal.rococops.com/guide/rib-cartilage-upturned-nose/): 들린코와 들창코는 코끝을 내린 뒤에도 다시 들리려는 힘이 강하게 작용합니다. 늑연골 코성형으로 교정하는 이유, 기증늑연골과의 차이, 비공내리기를 함께 하는 경우가 많은 이유를 정리했습니다.
-- [코재수술 후 담배와 아이코스를 끊어야 하는 이유](https://journal.rococops.com/guide/revision-rhinoplasty-smoking/): 보형물을 쓰는 코재수술은 제가 하는 수술 중 염증 가능성이 가장 높은 수술입니다. 담배와 궐련형 전자담배가 상처 치유와 염증에 어떤 영향을 주는지 설명합니다.
+- [코재수술 후 담배와 아이코스를 끊어야 하는 이유](https://journal.rococops.com/guide/revision-rhinoplasty-smoking/): 코수술 후 담배를 피우면 상처가 늦게 아물고 염증이 생기기 쉬워집니다. 아이코스·릴·글로 같은 궐련형 전자담배와 간접흡연, 술은 어떤지, 보형물을 쓰는 코재수술에서 금연이 가장 필요한 이유를 설명합니다.
 - [비공내리기 부작용과 한계, 귀와 코로 나눠 정리](https://journal.rococops.com/guide/alar-lowering-side-effects/): 귀연골과 피부를 함께 옮기는 비공내리기 수술에서 실제로 불편이 있었던 부분과 한계를 귀(채취부)와 코(이식부)로 나눠 정리했습니다. 각각 얼마나 드물고 어떻게 대처하는지 설명합니다.
 - [늑연골 코성형을 첫 코수술로 하는 경우](https://journal.rococops.com/guide/rib-cartilage-first-surgery/): 첫 코수술에 늑연골을 쓰는 것에 거부감을 느끼는 분이 많습니다. 저도 첫 수술은 대부분 비중격연골이나 귀연골을 권하지만, 늑연골 코성형이 훨씬 나은 결과가 예상되는 경우가 있습니다.
 - [코재수술 전에 알아야 할 부작용 13가지와 대처](https://journal.rococops.com/guide/revision-rhinoplasty-side-effects/): 코성형 부작용은 언제, 무엇이 생길까요? 멍·붓기, 감각 이상, 혈종, 보형물 거부반응, 코막힘, 피부괴사까지 수술동의서에 있는 13가지 부작용과 각각의 대처법을 정리했습니다.
@@ -135,7 +135,7 @@
 - [코성형 재료 비교 - 비중격연골·귀연골·자가늑연골, 코끝엔 뭘 써야 할까](https://journal.rococops.com/guide/rhinoplasty-material-guide/): 코성형에서 코끝을 높이는 재료는 비중격연골, 귀연골, 자가늑연골 세 가지입니다. 각각의 장단점과 안장코 같은 걱정거리까지 제 설명으로 정리했습니다.
 - [비공내리기 수술이란? 3세대 비공내리기의 효과와 흉터, 회복 기간](https://journal.rococops.com/guide/alar-lowering-guide/): 콧구멍이 많이 보이는 것을 가려주는 비공내리기 수술. 1~3세대로 발전해 온 수술법과 흉터가 어느 정도 보이는지, 회복 기간, 콧구멍 모양별 결과 차이까지 정리했습니다.
 - [코재수술은 왜 6개월 뒤에 할까? 기다리는 이유와 보형물 제거수술과의 차이](https://journal.rococops.com/guide/revision-rhinoplasty-timing/): 코재수술은 이전 수술 후 6개월이 지난 뒤에 합니다. 왜 6개월을 기다리는지, 수술 직후 붓기만 보고 재수술을 결정하면 안 되는 이유, 자주 헷갈리는 보형물 제거수술과의 차이를 정리했습니다.
-- [늑연골 코성형이란? 자가늑연골과 기증늑연골 비교, 흉터와 코 휨 궁금증 정리](https://journal.rococops.com/guide/rib-cartilage-rhinoplasty-guide/): 늑연골 코성형에서 자주 묻는 질문을 정리했습니다. 자가늑연골과 기증늑연골의 차이, 채취 흉터, 코가 휜다는 말, 석회화 걱정까지 김상호 원장의 경험 기준입니다.
+- [늑연골 코성형이란? 자가늑연골과 기증늑연골 비교, 흉터와 코 휨 궁금증 정리](https://journal.rococops.com/guide/rib-cartilage-rhinoplasty-guide/): 늑연골은 갈비뼈 앞에 붙어 있는 물렁뼈로, 코성형에서 코끝을 받치는 재료로 씁니다. 자가늑연골과 기증늑연골의 차이, 옆구리 흉터가 흐려지는 기간, 코가 휜다는 말과 석회화 걱정까지 김상호 원장의 경험으로 정리했습니다.
 
 ## 성형 가이드 — 그 밖의 시술 (광대·눈·이마·동안)
 
